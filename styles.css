@@ -5106,12 +5106,7 @@
     --soft-shadow: 0 4px 16px rgba(54, 72, 150, 0.1);
     --glass-blur: blur(22px) saturate(180%);
     --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.28);
-    --glass-aurora:
-      radial-gradient(60% 38% at 12% 6%, rgba(86, 190, 255, 0.62), transparent 70%),
-      radial-gradient(52% 34% at 96% 24%, rgba(190, 150, 255, 0.55), transparent 70%),
-      radial-gradient(60% 36% at 4% 62%, rgba(164, 234, 107, 0.42), transparent 70%),
-      radial-gradient(56% 34% at 98% 86%, rgba(255, 165, 205, 0.48), transparent 70%),
-      linear-gradient(180deg, #dff0ff 0%, #ece6ff 52%, #fde9f2 100%);
+    --glass-aurora: linear-gradient(180deg, #ffffff 0%, #f1f3f7 45%, #d7dce5 100%);
   }
 
   /* ---- backdrop ---- */
@@ -5242,11 +5237,6 @@
     background: rgba(255, 255, 255, 0.45);
     color: var(--text-tertiary);
     box-shadow: var(--glass-edge);
-  }
-
-  /* ---- Home: putih gradasi ke abu-abu (tanpa aurora warna-warni) ---- */
-  html[data-theme="glass"] .screen-viewport:has(> .home-hero) {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f3f7 45%, #d7dce5 100%);
   }
 
   /* ---- hero / blue surfaces become tinted glass slabs ---- */
