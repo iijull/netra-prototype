@@ -251,9 +251,8 @@ export function renderGiftCard(g, ICONS, ring) {
           <p style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:5px">${ICONS.clock} ${g.days} days left · until ${g.until}</p>
         </div>
       </div>
-      <div class="active-esim-actions">
+      <div class="active-esim-actions pw-one">
         <button type="button" class="btn btn--lime btn--sm" data-action="pw-gift-topup" data-gift="${g.id}">${ICONS.plus} Top up</button>
-        <button type="button" class="btn btn--neutral btn--sm" data-action="pw-gift-detail" data-gift="${g.id}">Manage eSIM</button>
       </div>
     </section>`;
 }
