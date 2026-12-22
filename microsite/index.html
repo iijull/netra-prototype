@@ -56,7 +56,7 @@ input,textarea{font:inherit;color:var(--ink)}
 /* real phone: full screen, no fake frame */
 body.native{background:var(--bg)}
 body.native .stage{background:var(--bg);display:block}
-body.native .side{display:none}
+body.native .side{display:none!important}
 body.native .iphone{width:100vw;height:100dvh;border-radius:0;padding:0;background:none;box-shadow:none}
 body.native .iphone::before,body.native .btn-side,body.native .island,body.native .statusbar,body.native .home-ind{display:none}
 body.native .screen{width:100vw;height:100dvh;border-radius:0}
@@ -1475,7 +1475,7 @@ document.addEventListener('change',e=>{if(e.target&&(e.target.id==='fpa'||e.targ
 
 /* clock + scale */
 function tick(){const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');}tick();setInterval(tick,15000);
-function fit(){const native=window.innerWidth<=500&&matchMedia('(pointer:coarse)').matches;document.body.classList.toggle('native',native);if(native)return;
+function fit(){const native=window.innerWidth<=500&&matchMedia('(pointer:coarse)').matches;document.body.classList.toggle('native',native);if(native){const dw=$('#deviceWrap');dw.style.transform='';dw.style.margin='';document.querySelector('.side').style.display='';return;}
  const h=956+28,w=440+28;const side=window.innerWidth>900?400:0;const s=Math.min(1,(window.innerHeight-40)/h,(window.innerWidth-side-40)/w);$('#deviceWrap').style.transform=`scale(${s})`;$('#deviceWrap').style.margin=`${-(h*(1-s))/2}px ${-(w*(1-s))/2}px`;document.querySelector('.side').style.display=side?'block':'none';}
 window.addEventListener('resize',fit);fit();
 render();
