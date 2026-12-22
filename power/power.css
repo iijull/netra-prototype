@@ -125,3 +125,7 @@
 .pw-gift-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); font-size: 14px; }
 .pw-gift-rows small { color: var(--text-secondary); font-size: 13px; }
 html[data-theme="dark"] .pw-gift-ico { background: rgba(164,234,107,.16); color: var(--brand-lime); }
+
+.pw-one { grid-template-columns: 1fr !important; }
+.pw-gift-card { cursor: pointer; }
+.pw-gift-rows b { text-align: right; }
