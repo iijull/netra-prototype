@@ -27,6 +27,7 @@ const state = {
 
   // Onboarding
   obSlide: 0,
+  deviceChipSeen: false,
 
   // Promo Code & Voucher Redemption (Redesigned from Live NETRA App)
   promo: {
@@ -1151,7 +1152,11 @@ function renderOnboarding() {
   `;
 }
 
+/* Perangkat terdeteksi (simulasi prototype — browser tidak bisa membaca dukungan eSIM sungguhan) */
+const DEVICE = { name: 'iPhone 15 Pro', esim: true };
+
 function renderHome() {
+  if (!state.deviceChipSeen) setTimeout(() => { state.deviceChipSeen = true; }, 2600);
   const activeEsim = state.esims.find((e) => e.status === 'Active') || state.esims[0];
   const pct = Math.min(100, Math.round((activeEsim.quotaLeftGB / activeEsim.quotaTotalGB) * 100));
   const unreadNotifs = state.notifications.filter((n) => n.unread).length;
@@ -1188,6 +1193,12 @@ function renderHome() {
 
       <h1 class="home-headline">${state.signedIn ? 'Where to<br>next?' : 'Travel data,<br>sorted in a minute.'}</h1>
       <p class="home-sub">${state.signedIn ? '190+ countries · Travel smarter with your squad' : 'No SIM swap. No roaming bill shock.'}</p>
+
+      <button type="button" class="device-chip ${state.deviceChipSeen ? '' : 'is-new'}" data-action="go" data-target="phone-check" aria-label="${DEVICE.name} mendukung eSIM. Lihat detail">
+        <span class="device-chip-icon">${ICONS.phone}<i>${ICONS.check}</i></span>
+        <span class="device-chip-text"><strong>${DEVICE.name}</strong> mendukung eSIM</span>
+        <span class="device-chip-go">${ICONS.chevronRight}</span>
+      </button>
 
       <button type="button" class="search-trigger" data-action="go" data-target="search">
         <span style="color:var(--brand-primary-strong);display:grid">${ICONS.search}</span>
