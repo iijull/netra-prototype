@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NETRA 2027 V2 — Interactive Prototype</title>
+  <meta name="claude:search" content="Interactive iPhone-frame prototype of the NETRA travel eSIM app: browse countries, compare and check out eSIM plans, apply vouchers, manage My eSIM, NETRA Card and TripSync group trips. Click through the phone screen or jump to end-to-end flows from the side navigator. Looks like a bright blue and lime mobile app inside an iPhone mockup.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=55">
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = q || localStorage.getItem('netra-theme');
+      if (t === 'glass' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Desktop Prototype Controls Sidebar -->
+  <aside class="proto-rail" aria-label="Prototype flow navigator">
+    <div class="proto-brand">
+      <img src="./assets/netra-logo.svg" alt="NETRA" class="proto-logo" width="88" height="56">
+      <div>
+        <span class="proto-badge">NETRA 2027 V2</span>
+        <h1 class="proto-title">Interactive Prototype</h1>
+      </div>
+    </div>
+
+    <p class="proto-desc">Klik langsung di layar iPhone seperti aplikasi asli, atau loncat ke flow E2E di bawah:</p>
+
+    <div class="proto-state-bar">
+      <button type="button" class="proto-pill" id="toggle-auth-btn" data-proto-action="toggle-auth">
+        <span class="dot"></span> Signed in: Raka
+      </button>
+      <button type="button" class="proto-pill" id="toggle-currency-btn" data-proto-action="toggle-currency">
+        IDR
+      </button>
+    </div>
+
+    <div class="proto-theme" role="group" aria-label="Tema tampilan">
+      <small>Tema tampilan</small>
+      <div class="proto-seg">
+        <button type="button" data-set-theme="default" aria-pressed="true"><span class="sw"></span> Default</button>
+        <button type="button" data-set-theme="glass" aria-pressed="false"><span class="sw sw--glass"></span> Glass</button>
+        <button type="button" data-set-theme="dark" aria-pressed="false"><span class="sw sw--dark"></span> Dark</button>
+      </div>
+    </div>
+
+    <nav class="proto-flows" aria-label="End-to-end flows">
+      <div class="proto-group-label">Core E2E Journeys</div>
+      <button type="button" class="proto-flow-btn" data-jump="splash">
+        <span class="flow-tag">E2E 01</span>
+        <span class="flow-text"><strong>Onboarding &amp; Auth</strong><small>Splash, Welcome, Cek eSIM, Login</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn is-active" data-jump="home">
+        <span class="flow-tag">E2E 02</span>
+        <span class="flow-text"><strong>Home &amp; Travel eSIM</strong><small>Search, Bandingkan, Checkout, Pasang</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="tripmix">
+        <span class="flow-tag">Track E</span>
+        <span class="flow-text"><strong>TripMix Builder</strong><small>Rakit paket multi-negara custom</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="tripsync">
+        <span class="flow-tag">Track F</span>
+        <span class="flow-text"><strong>TripSync · Host mulai</strong><small>Buat trip, undang squad, itinerary, peta</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="tripsync-invite">
+        <span class="flow-tag">Track F</span>
+        <span class="flow-text"><strong>TripSync · Teman buka link</strong><small>Gabung sebagai Yoga, pilih mode lokasi</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="tripsync-lock">
+        <span class="flow-tag">Track F</span>
+        <span class="flow-text"><strong>TripSync · Pengingat &amp; peta</strong><small>Dari layar kunci, titik kumpul</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="indonesia">
+        <span class="flow-tag">E2E 03</span>
+        <span class="flow-text"><strong>eSIM Indonesia (WNI)</strong><small>Telkomsel, XL, IM3, pilih nomor</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="my-esim">
+        <span class="flow-tag">E2E 04</span>
+        <span class="flow-text"><strong>My eSIM &amp; Top Up</strong><small>Usage ring, Top up, Received, Sent</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="cart">
+        <span class="flow-tag">E2E 06</span>
+        <span class="flow-text"><strong>Cart &amp; Voucher</strong><small>Mixed cart, NETRA10, undo remove</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="promo">
+        <span class="flow-tag">Promo</span>
+        <span class="flow-text"><strong>Promo Code &amp; Redeem</strong><small>Claim free eSIM, NATARU20, error state</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="netra-card">
+        <span class="flow-tag">E2E 07</span>
+        <span class="flow-text"><strong>Netra Card &amp; Profiles</strong><small>Adapter Android &amp; switch 5 profil</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="profile">
+        <span class="flow-tag">E2E 08</span>
+        <span class="flow-text"><strong>Profile, Invoice &amp; Notif</strong><small>Account hub, transaksi, notifikasi</small></span>
+      </button>
+    </nav>
+
+    <div class="proto-footer">
+      <div class="proto-tech">Built with native View Transitions, <code>&lt;dialog&gt;</code> sheets, <code>&lt;progress&gt;</code> ring, <code>&lt;details&gt;</code> accordions &amp; Popover toasts.</div>
+    </div>
+  </aside>
+
+  <!-- Device Showcase Area -->
+  <main class="stage">
+    <div class="device-frame" id="device-frame">
+      <i class="dev-btn dev-btn--action" aria-hidden="true"></i>
+      <i class="dev-btn dev-btn--volup" aria-hidden="true"></i>
+      <i class="dev-btn dev-btn--voldown" aria-hidden="true"></i>
+      <i class="dev-btn dev-btn--power" aria-hidden="true"></i>
+      <i class="dev-btn dev-btn--camera" aria-hidden="true"></i>
+    <div class="device-shell" id="device-shell">
+      <!-- Fixed iOS Status Bar -->
+      <header class="ios-statusbar" id="ios-statusbar" data-theme="light" aria-hidden="true">
+        <span class="sb-time" id="sb-time">9:41</span>
+        <div class="dynamic-island"></div>
+        <div class="sb-icons">
+          <span class="sb-signal"><i></i><i></i><i></i><i></i></span>
+          <svg class="sb-wifi" width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M8 9.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Zm-3.1-2.1a4.7 4.7 0 0 1 6.2 0 .75.75 0 1 1-1.02 1.1 3.2 3.2 0 0 0-4.16 0 .75.75 0 1 1-1.02-1.1Zm-2.6-2.7a8.3 8.3 0 0 1 11.4 0 .75.75 0 1 1-1.04 1.08 6.8 6.8 0 0 0-9.32 0A.75.75 0 1 1 2.3 4.8ZM.25 2.15a11.4 11.4 0 0 1 15.5 0 .75.75 0 1 1-1.04 1.08 9.9 9.9 0 0 0-13.42 0A.75.75 0 1 1 .25 2.15Z" fill="currentColor"/>
+          </svg>
+          <span class="sb-battery"><i></i></span>
+        </div>
+      </header>
+
+      <!-- Active Screen Viewport (View-Transitioned) -->
+      <div class="screen-viewport" id="screen-viewport" tabindex="-1"></div>
+
+      <!-- Floating Bottom Tab Bar (5-Tab Nav: Icon-only inactive, Icon+Label active) -->
+      <nav class="floating-tabbar floating-tabbar--5" id="floating-tabbar" aria-label="Main navigation">
+        <button type="button" class="tab-item" data-tab="home" aria-label="Home" aria-current="page">
+          <span class="tab-icon" data-icon="home"></span>
+          <span class="tab-label">Home</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="promo" aria-label="Promo">
+          <span class="tab-icon" data-icon="tag"></span>
+          <span class="tab-label">Promo</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="my-esim" aria-label="My eSIM">
+          <span class="tab-icon" data-icon="sim"></span>
+          <span class="tab-label">My eSIM</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="netra-card" aria-label="Netra Card">
+          <span class="tab-icon tab-icon--logo"><img class="logo-color" src="./assets/netra-tab-mark.svg" alt="" width="40" height="16" draggable="false"><i class="logo-mono" aria-hidden="true"></i></span>
+          <span class="tab-label">Netra Card</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="profile" aria-label="Profile">
+          <span class="tab-icon" data-icon="user"></span>
+          <span class="tab-label">Profile</span>
+        </button>
+      </nav>
+
+      <!-- Home Indicator -->
+      <div class="ios-home-indicator" id="ios-home-indicator" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <!-- Native <dialog> Bottom Sheet (Modal with light dismiss & @starting-style) -->
+      <dialog id="app-sheet" class="bottom-sheet" closedby="any" aria-labelledby="sheet-title">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </dialog>
+    </div>
+    </div>
+  </main>
+
+  <!-- Native Popover Manual Toast Region (Top Layer) -->
+  <div role="region" aria-label="Notifications" class="toast-region" id="toast-region"></div>
+
+  <!-- Accessible Live Region Fallback for browsers without ariaNotify() -->
+  <p class="visually-hidden">Screen reader announcements</p>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js?v=48"></script>
+</body>
+</html>

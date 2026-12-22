@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NETRA — Prototype</title>
+  <meta name="claude:search" content="One link with two clickable iPhone prototypes of the NETRA travel eSIM product: the NETRA 2027 V2 app (eSIM plans, vouchers, NETRA Card, TripSync group trips) and the NETRA Microsite embedded in a partner app (buy eSIM, compare plans, pay with QRIS/VA/card, top up)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+  <script>try{var q=new URLSearchParams(location.search).get("theme")||localStorage.getItem("netra-theme");if(q==="glass"||q==="dark")document.documentElement.setAttribute("data-theme",q);if(q)localStorage.setItem("netra-theme",q)}catch(e){}</script>
+  <style>
+    :root { --blue: #0089d0; --blue-strong: #0072b1; --ink: #0a1a3c; --lime: #a4ea6b; --bg: #f4f6fb; --line: #e1e7f0; --bar-h: 56px; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: "Nunito Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: var(--bar-h); flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { height: 28px; width: auto; display: block; }
+    .brand b { font-weight: 900; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
+    .tabs { margin-left: auto; margin-right: auto; display: inline-flex; padding: 4px; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+    .tab { appearance: none; border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 14px; color: #5b6b86; padding: 8px 18px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background .18s, color .18s; }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { background: var(--blue-strong); color: #fff; box-shadow: 0 2px 8px rgba(0, 114, 177, .3); }
+    .tab small { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--lime); color: var(--ink); }
+    .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .spacer { width: 190px; flex: none; }
+    html[data-theme="dark"] { --bg: #0a101d; --line: #27334d; --ink: #eef3fb; color-scheme: dark; }
+    html[data-theme="dark"] .topbar { background: #0f1830; }
+    html[data-theme="dark"] .tab { color: #aeb9cf; } html[data-theme="dark"] .tab:hover { color: #fff; }
+    html[data-theme="dark"] .brand img { filter: brightness(1.15); }
+    html[data-theme="glass"] { --bg: #eef0fb; }
+    html[data-theme="glass"] .topbar { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+    .views { flex: 1; position: relative; min-height: 0; }
+    .views iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+    .views iframe[hidden] { display: none; }
+    @media (max-width: 860px) { .spacer, .brand b { display: none; } .tabs { margin-left: auto; } .tab { padding: 8px 12px; font-size: 13px; } .tab small { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/netra-tab-logo.svg" alt="NETRA"><b>Prototype</b></div>
+    <div class="tabs" role="tablist" aria-label="Pilih prototype">
+      <button class="tab" role="tab" id="tab-netra2027" data-view="netra2027" aria-selected="true" aria-controls="view-netra2027">NETRA 2027 <small>App</small></button>
+      <button class="tab" role="tab" id="tab-microsite" data-view="microsite" aria-selected="false" aria-controls="view-microsite">Microsite <small>Web</small></button>
+    </div>
+    <div class="spacer" aria-hidden="true"></div>
+  </header>
+  <main class="views">
+    <iframe id="view-netra2027" title="NETRA 2027 V2 — aplikasi" src="netra.html?v=24"></iframe>
+    <iframe id="view-microsite" title="NETRA Microsite di aplikasi rekanan" data-src="microsite/index.html?v=12" hidden></iframe>
+  </main>
+  <script>
+    (function () {
+      function apply(t) {
+        t = (t === 'glass' || t === 'dark') ? t : 'default';
+        if (t === 'default') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+        document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === t)); });
+      }
+      apply(document.documentElement.getAttribute('data-theme') || 'default');
+      window.addEventListener('storage', function (e) { if (e.key === 'netra-theme') apply(e.newValue); });
+    })();
+    (function () {
+      var views = ['netra2027', 'microsite'];
+      function show(name, fromHash) {
+        if (views.indexOf(name) < 0) name = 'netra2027';
+        views.forEach(function (v) {
+          var f = document.getElementById('view-' + v), t = document.getElementById('tab-' + v), on = v === name;
+          if (on && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+          f.hidden = !on;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (!fromHash) { try { history.replaceState(null, '', '#' + name); } catch (e) { location.hash = name; } }
+      }
+      document.querySelector('.tabs').addEventListener('click', function (e) {
+        var b = e.target.closest('.tab'); if (b) show(b.getAttribute('data-view'));
+      });
+      document.querySelector('.tabs').addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var cur = views.indexOf(document.querySelector('.tab[aria-selected="true"]').getAttribute('data-view'));
+        var next = views[(cur + (e.key === 'ArrowRight' ? 1 : views.length - 1)) % views.length];
+        show(next); document.getElementById('tab-' + next).focus();
+      });
+      window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+      show(location.hash.slice(1), true);
+    })();
+  </script>
+</body>
+</html>
