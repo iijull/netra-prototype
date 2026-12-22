@@ -140,9 +140,12 @@ V.trip=()=>{const t=T();const body={plan:tabPlan,explore:tabExplore,map:tabMap,m
  ${body.html}`,body.bar||'');};
 
 function tabPlan(t){const n=nDays(t);if(S.day>n)S.day=1;const ev=t.days[S.day]||[],next=t.id==='jpkr'?kumpul(t):null;
+ const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>u.by!==S.me&&!(S.seen||{})[u.k]).slice(-1)[0];
  const tap=(e,i)=>canPlan()?`data-act="editEv" data-i="${i}"`:e.pl?`data-act="go" data-to="place" data-id="${e.pl}"`:'';
  return {html:`
- <div class="hscroll days">${Array.from({length:n},(_,i)=>{const d=dayDate(t,i+1);return `<button class="${S.day===i+1?'on':''}" data-act="day" data-v="${i+1}">Hari ${i+1}<small>${DAYNAME[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</small></button>`;}).join('')}</div>
+ ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:''}
+ <div class="hscroll days">${Array.from({length:n},(_,i)=>{const d=dayDate(t,i+1);return `<button class="${S.day===i+1?'on':''}" data-act="day" data-v="${i+1}">Hari ${i+1}<small>${DAYNAME[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</small></button>`;}).join('')}${canPlan()&&n<30?`<button class="addday" data-act="addDay" aria-label="Tambah hari">+<small>Hari</small></button>`:''}</div>
+ ${canPlan()?`<div style="text-align:right;margin-top:-6px"><button class="link t-foot" data-act="editDates">Ubah tanggal trip</button></div>`:''}
  ${ev.length?`<div class="list">${ev.map((e,i)=>`<div class="ev" ${tap(e,i)}><time>${e.t}</time>${ib(e.i,1)}<span class="grow"><span class="t-sub b" style="display:block">${esc(e.n)}</span><span class="t-cap c2 clip">${esc(e.note||e.s)}</span>${e.spot&&e.spot!==e.s?`<span class="t-cap clip cp b">Ketemu di ${esc(e.spot)}</span>`:''}${next&&next.e===e?`<span class="flagtag">${ic(P.flag,'#2f6b17',11,2.6)}Tujuan berikutnya</span>`:''}</span><button class="rowbtn" data-act="bell" data-i="${i}" aria-label="Pengingat">${ic(P.bell,e.bell?'#0089d0':'#c5cddb',18)}</button></div>`).join('')}</div>
   <div class="t-cap c3" style="text-align:center">Jam dalam ${zona(t,S.day)}.${canPlan()?' Ketuk kegiatan untuk mengubah.':''}</div>`
   :`<div class="card">${empty('cal','Belum ada kegiatan di Hari '+S.day,canPlan()?'Tambahkan beberapa tempat sekaligus, atau cari ide di tab Jelajah.':'Usulkan tempat, lalu host yang memasukkannya ke itinerary.')}</div>`}
@@ -216,6 +219,7 @@ function tabSquad(t){const me=S.me;return {html:`
 const ESIM={ok:['eSIM terpasang','cok'],bought:['Sudah beli · belum dipasang',''],gift:['Hadiah terkirim · belum dipasang',''],none:['Belum punya eSIM untuk trip ini','c2']};
 V.ready=()=>{const t=T();const buyer=t.members.find(k=>k!==S.me&&t.esim[k]==='none');return page(hdr('Kesiapan squad'),`
  <div class="es-hero"><div class="es-big">${readyN(t)} dari ${t.members.length} anggota siap</div><div class="t-foot">Pastikan semua sudah punya eSIM untuk ${new Intl.ListFormat('id').format(t.countries.map(c=>CN[c]))} sebelum berangkat.</div><div class="es-bar dark"><i style="width:${readyN(t)/t.members.length*100}%"></i></div></div>
+ ${t.n0&&nDays(t)>t.n0?note('Trip diperpanjang jadi '+nDays(t)+' hari (awalnya '+t.n0+'). Cek masa aktif eSIM tiap anggota. Paket yang lebih pendek dari trip perlu diperpanjang.',P.alert):''}
  <div class="list">${t.members.map(k=>{const st=t.esim[k]||'none';let r='';
   if(st==='ok')r=ic(P.check,'#0e8a45',18,3);
   else if(k===S.me)r=st==='none'?`<button class="mini pri" data-act="buyStart" data-for="self">Beli eSIM</button>`:`<button class="mini" data-act="installed">Sudah pasang</button>`;

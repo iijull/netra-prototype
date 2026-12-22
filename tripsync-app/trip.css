@@ -173,3 +173,7 @@ body.native .tchips{padding-left:0;gap:6px}
 .clip{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flagtag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:99px;background:var(--lime-soft);color:#2f6b17;font-size:11px;font-weight:800}
 .tchip.need{background:var(--warning-soft);color:var(--warning);box-shadow:inset 0 0 0 1.5px currentColor}
+
+.days .addday{min-width:52px;border-style:dashed;color:var(--link-strong);font-size:20px;line-height:20px;padding:6px 12px}
+.days .addday small{font-size:11px;font-weight:700;color:var(--link-strong);line-height:14px}
+.banner .link{margin-left:auto;flex:none}

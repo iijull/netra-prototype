@@ -118,7 +118,7 @@ const A={
    S.stack=S.stack.filter(r=>!['packs','checkout','paying'].includes(r.n));S.stack.push({n:'done'});animating=false;render('push');setTimeout(confetti,250);island(g?'Hadiah terkirim':'Pembayaran berhasil');},1500);},
  afterBuy(){pop();}
 };
-Object.assign(A,DP,PLANNER,TPLA);
+Object.assign(A,DP,PLANNER,TPLA,HARI_A);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=A[t.dataset.act];if(!f)return;if(animating&&!['reset','flow'].includes(t.dataset.act))return;f(t.dataset,t);});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sc=r.width/b.offsetWidth||1,sp=document.createElement('span');sp.className='ripple';sp.style.width=sp.style.height=s/sc+'px';sp.style.left=((e.clientX-r.left)/sc-s/sc/2)+'px';sp.style.top=((e.clientY-r.top)/sc-s/sc/2)+'px';b.appendChild(sp);setTimeout(()=>sp.remove(),650);});
 

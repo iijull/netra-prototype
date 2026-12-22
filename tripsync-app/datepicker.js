@@ -4,6 +4,8 @@ const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const ROW=40; /* tinggi satu baris roda */
 const toIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const todayIso=()=>toIso(new Date());
+/* saat mengubah tanggal trip yang sudah berjalan, kalender boleh mundur sampai tanggal berangkat lama */
+const dpNow=()=>{const n=new Date();return S.form&&S.form.edit&&S.form.start&&dt(S.form.start)<n?dt(S.form.start):n;};
 const span=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const dShort=s=>`${dt(s).getDate()} ${MON[dt(s).getMonth()]}`;
 const dLong=s=>s?`${DAYNAME[dt(s).getDay()]}, ${dShort(s)} ${dt(s).getFullYear()}`:'Pilih tanggal';
@@ -17,7 +19,7 @@ function dateField(){const f=S.form;
  const side=(k,label)=>`<button data-act="openDates" data-v="${k}"><small>${label}</small><b>${f[k]?dShort(f[k]):'Pilih'}</b><small>${f[k]?HARI[dt(f[k]).getDay()]+' · '+dt(f[k]).getFullYear():'tanggal'}</small></button>`;
  return `<div class="field"><label>Tanggal trip</label><div class="datecard">${side('start','Berangkat')}<span class="nights">${f.start&&f.end?span(f.start,f.end)+1+' hari':ic(P.cal,'#0072b1',16)}</span>${side('end','Pulang')}</div></div>`;}
 
-function dpGrid(){const p=S.dp,min=todayIso(),first=new Date(p.y,p.m,1).getDay(),len=new Date(p.y,p.m+1,0).getDate();
+function dpGrid(){const p=S.dp,min=toIso(dpNow()),first=new Date(p.y,p.m,1).getDay(),len=new Date(p.y,p.m+1,0).getDate();
  const range=p.start&&p.end&&p.start!==p.end;let cells='';
  for(let i=0;i<42;i++){const d=i-first+1;if(d<1||d>len){cells+='<span></span>';continue;}
   const s=toIso(new Date(p.y,p.m,d)),a=s===p.start,b=s===p.end;
@@ -29,7 +31,7 @@ function dpWheel(){return `<div class="wheel"><div class="band"></div>
  <div class="col" data-wheel="m">${BULAN.map((x,i)=>`<button data-act="dpSpin" data-v="${i}">${x}</button>`).join('')}</div>
  <div class="col" data-wheel="y">${years().map((x,i)=>`<button data-act="dpSpin" data-v="${i}">${x}</button>`).join('')}</div></div>`;}
 
-SH.dates=()=>{const p=S.dp,now=new Date(),atMin=p.y*12+p.m<=now.getFullYear()*12+now.getMonth();
+SH.dates=()=>{const p=S.dp,now=dpNow(),atMin=p.y*12+p.m<=now.getFullYear()*12+now.getMonth();
  const end=(k,label)=>S.form.tpl&&k==='end'?`<button class="" disabled style="opacity:.6"><small>${label} · otomatis</small><b>${p.end?dLong(p.end):'Ikut durasi'}</b></button>`:`<button class="${p.mode===k?'on':''}" data-act="dpMode" data-v="${k}"><small>${label}</small><b>${dLong(p[k])}</b></button>`;
  return {title:p.mode==='start'?'Kapan berangkat?':'Kapan pulang?',sub:p.start&&p.end?lama(p.start,p.end):p.start?'Sekarang pilih tanggal pulang':'Pilih tanggal berangkat',body:`
  <div class="dp-ends">${end('start','Berangkat')}${end('end','Pulang')}</div>
@@ -53,7 +55,7 @@ function bindWheel(col,start,onPick){col.scrollTop=start*ROW;paintWheel(col);
 function initWheel(){document.querySelectorAll('#sheet .wheel .col').forEach(col=>{const k=col.dataset.wheel;
  bindWheel(col,k==='m'?S.dp.m:Math.max(0,years().indexOf(S.dp.y)),i=>{S.dp[k]=k==='m'?i:years()[i];const t=$('#dpTitle');if(t)t.textContent=`${BULAN[S.dp.m]} ${S.dp.y}`;});});}
 function dpDraw(){drawSheet();if(S.dp.wheel)initWheel();}
-function dpMove(step){const p=S.dp,now=new Date(),d=new Date(p.y,p.m+step,1);if(d<new Date(now.getFullYear(),now.getMonth(),1))return;p.y=d.getFullYear();p.m=d.getMonth();p.dir=step>0?'next':'prev';dpDraw();}
+function dpMove(step){const p=S.dp,now=dpNow(),d=new Date(p.y,p.m+step,1);if(d<new Date(now.getFullYear(),now.getMonth(),1))return;p.y=d.getFullYear();p.m=d.getMonth();p.dir=step>0?'next':'prev';dpDraw();}
 function dpShow(k){const p=S.dp;p.mode=k;const s=p[k]||p.start;if(s){p.y=dt(s).getFullYear();p.m=dt(s).getMonth();}p.wheel=false;p.dir='';}
 
 const DP={
@@ -66,7 +68,7 @@ const DP={
   if(S.form.tpl){p.start=v;p.end=addDays(v,S.form.tn-1);p.mode='start';dpDraw();return;}
   if(p.mode==='start'||!p.start||v<p.start){p.start=v;if(p.end&&p.end<v)p.end='';p.mode='end';if(S.form.tpl)p.end=addDays(v,S.form.tn-1);}else p.end=v;
   dpDraw();},
- dpApply(){S.form.start=S.dp.start;S.form.end=S.dp.end;closeSheet();refresh();}
+ dpApply(){if(S.form.edit){const a=S.dp.start,b=S.dp.end;closeSheet();applyDates(T(),a,b);return;}S.form.start=S.dp.start;S.form.end=S.dp.end;closeSheet();refresh();}
 };
 
 /* geser kiri/kanan di kalender untuk ganti bulan */
