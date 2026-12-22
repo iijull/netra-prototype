@@ -1249,6 +1249,8 @@
     color: #fff;
     cursor: pointer;
 
+    &.is-returning { cursor: default; }
+
     & .splash-logo {
       width: 178px;
       height: auto;

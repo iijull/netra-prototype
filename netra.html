@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=261222010908">
+  <link rel="stylesheet" href="./styles.css?v=261222011237">
   <script>
     try {
       var q = new URLSearchParams(location.search).get('theme');
@@ -52,9 +52,13 @@
       <div class="proto-group-label">Core E2E Journeys</div>
       <button type="button" class="proto-flow-btn" data-jump="splash">
         <span class="flow-tag">E2E 01</span>
-        <span class="flow-text"><strong>Onboarding &amp; Auth</strong><small>Splash, Welcome, Cek eSIM, Login</small></span>
+        <span class="flow-text"><strong>Onboarding &amp; Auth</strong><small>Install pertama: Splash, Welcome, Cek eSIM, Login</small></span>
       </button>
-      <button type="button" class="proto-flow-btn is-active" data-jump="home">
+      <button type="button" class="proto-flow-btn" data-jump="splash-returning">
+        <span class="flow-tag">E2E 01b</span>
+        <span class="flow-text"><strong>Buka app (sudah login)</strong><small>Hanya splash, lalu langsung Home</small></span>
+      </button>
+      <button type="button" class="proto-flow-btn" data-jump="home">
         <span class="flow-tag">E2E 02</span>
         <span class="flow-text"><strong>Home &amp; Travel eSIM</strong><small>Search, Bandingkan, Checkout, Pasang</small></span>
       </button>
@@ -175,6 +179,6 @@
   <p class="visually-hidden">Screen reader announcements</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js?v=261222010908"></script>
+  <script type="module" src="./app.js?v=261222011237"></script>
 </body>
 </html>
