@@ -80,7 +80,7 @@ const hostModeCard=t=>`<div class="caps">Perananmu sebagai host</div><div class=
 function crewSection(t){const host=isHost(),me=S.me;const list=(t.guests||[]).filter(g=>host||g.for===me);
  return `<div class="caps">${host?'Home Crew':'Dipantau oleh'}</div>
  ${list.length?`<div class="list">${list.map(g=>`<div class="li">${av(g.k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[g.k].n}</span><span class="t-cap c2">Home Crew · memantau ${g.for===me?'kamu':PEOPLE[g.for].n}</span></span><button class="mini danger" data-act="crewRevoke" data-id="${g.k}">Cabut</button></div>`).join('')}</div>`:`<div class="t-cap c2">${host?'Belum ada Home Crew.':'Belum ada yang memantau kamu.'}</div>`}
- <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="sheet" data-s="crew">${ic(P.users,'#0072b1',16)}${host?'Undang Home Crew':'Undang keluarga untuk memantau aku'}</button>
+ <button class="es-btn es-pri mpadd" style="flex:none" data-act="sheet" data-s="crew">${ic(P.users,'#fff',18)}${host?'Undang Home Crew':'Undang keluarga untuk memantau aku'}</button>
  ${note('Home Crew tidak ikut perjalanan. Mereka hanya melihat posisi, riwayat, baterai, dan kegiatan hari ini dari orang yang mereka pantau, dan tidak bisa meneruskan peta.',P.eyeOff)}`;}
 
 SH.crew=()=>{const t=T(),host=isHost();const opts=crew(t).filter(k=>!t.pending.includes(k));
@@ -98,7 +98,7 @@ const demoRow=t=>t.id==='jpkr'?`<div class="caps">Demo prototype · lihat sebaga
 
 /* ---------- tab Squad (menggantikan versi lama) ---------- */
 function privacyBlock(t){const me=S.me;return `<div class="caps">Privasi lokasi kamu</div>
- <div class="list">${[['live','Live','Posisi diperbarui otomatis selama trip berlangsung'],['checkin','Check-in saja','Posisi hanya dibagikan saat kamu menekan Check-in'],['off','Jeda berbagi lokasi','Squad tidak melihat posisimu']].map(o=>`<button class="li" data-act="share" data-v="${o[0]}"><span class="grow"><span class="t-sub b" style="display:block">${o[1]}</span><span class="t-cap c2">${o[2]}</span></span><span class="radio ${t.share[me]===o[0]?'on':''}"></span></button>`).join('')}</div>
+ <div class="list">${[['live','Live Location','Posisi diperbarui otomatis selama trip berlangsung'],['checkin','Check-in saja','Posisi hanya dibagikan saat kamu menekan Check-in'],['off','Jeda berbagi lokasi','Squad tidak melihat posisimu']].map(o=>`<button class="li" data-act="share" data-v="${o[0]}"><span class="grow"><span class="t-sub b" style="display:block">${o[1]}</span><span class="t-cap c2">${o[2]}</span></span><span class="radio ${t.share[me]===o[0]?'on':''}"></span></button>`).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="histClear">${ic(P.out,'#0072b1',16)}Hapus riwayat lokasiku</button>
  ${note('Lokasi hanya terlihat oleh anggota trip ini dan berhenti dibagikan otomatis saat trip selesai. Riwayat hanya bisa dilihat host dan Home Crew yang kamu undang.',P.lock)}`;}
 function tabSquad(t){const me=S.me,rm=remote(t,me);return {html:`
