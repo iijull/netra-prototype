@@ -1,7 +1,7 @@
 /* NETRA Power — gaya tambahan (konsep trip-first). Memakai variabel tema yang sama dengan NETRA 2027, jadi Glass/Dark ikut. */
 
-/* strip demo fase trip */
-.pw-demo { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; border: 1.5px dashed var(--surface-border); border-radius: 14px; background: var(--surface-card); }
+/* strip demo fase trip: di layar lebar pindah ke panel samping; strip dalam layar HP hanya tampil saat panel tersembunyi (<= 860px) */
+.pw-demo { display: none; flex-direction: column; gap: 6px; padding: 8px 10px 10px; border: 1.5px dashed var(--surface-border); border-radius: 14px; background: var(--surface-card); }
 .pw-demo small { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--text-tertiary); }
 .pw-demo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .pw-chip { min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-ink); background: var(--surface-subtle); border: 1px solid var(--surface-border); }
@@ -90,3 +90,7 @@
 .pw-sheet .sheet-option { text-align: left; }
 .pw-sheet .opt-text { display: flex; flex-direction: column; gap: 2px; }
 .pw-sheet .opt-text small { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); font-weight: 500; }
+
+@media (max-width: 860px) { .pw-demo { display: flex; } }
+.pw-seg { grid-template-columns: repeat(2, 1fr); }
+.pw-seg button { font-size: 12.5px; }

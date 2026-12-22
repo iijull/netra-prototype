@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=261222081548">
-  <link rel="stylesheet" href="./power.css?v=261222081548">
+  <link rel="stylesheet" href="./styles.css?v=261222082035">
+  <link rel="stylesheet" href="./power.css?v=261222082035">
   <script>
     try {
       var q = new URLSearchParams(location.search).get('theme');
@@ -46,6 +46,16 @@
         <button type="button" data-set-theme="default" aria-pressed="true"><span class="sw"></span> Default</button>
         <button type="button" data-set-theme="glass" aria-pressed="false"><span class="sw sw--glass"></span> Glass</button>
         <button type="button" data-set-theme="dark" aria-pressed="false"><span class="sw sw--dark"></span> Dark</button>
+      </div>
+    </div>
+
+    <div class="proto-theme pw-rail" role="group" aria-label="Fase trip (demo Home)">
+      <small>Fase trip · demo Home</small>
+      <div class="proto-seg pw-seg">
+        <button type="button" data-action="pw-phase" data-phase="none" aria-pressed="false">Belum ada trip</button>
+        <button type="button" data-action="pw-phase" data-phase="soon" aria-pressed="true">Akan datang</button>
+        <button type="button" data-action="pw-phase" data-phase="live" aria-pressed="false">Sedang trip</button>
+        <button type="button" data-action="pw-phase" data-phase="after" aria-pressed="false">Selesai</button>
       </div>
     </div>
 
@@ -180,6 +190,6 @@
   <p class="visually-hidden">Screen reader announcements</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js?v=261222081548"></script>
+  <script type="module" src="./app.js?v=261222082035"></script>
 </body>
 </html>
