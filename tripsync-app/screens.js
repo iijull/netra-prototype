@@ -187,16 +187,17 @@ function tabMap(t){
  const me=S.me,mine=modeOf(t,me);const mem=joined(t).filter(k=>!remote(t,k));const hk=isHost()?histKey(t):null;const cnt=m=>mem.filter(k=>modeOf(t,k)===m).length;
  const pins=mem.map(k=>{const m=modeOf(t,k);const chk=S.checkin[k];if(m==='off'&&k!==me)return '';
   const tg=k===me?'Kamu':k===t.host?'Tour Leader':m==='live'?DIST[k]:chk||'13.20';
-  return `<span class="pin ${k===me?'me':''} ${m==='checkin'&&k!==me?'old':''}" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${av(k)}<span class="tg">${tg}</span></span>`;}).join('');
+  return `<span class="pin ${k===me?'me':''} ${m==='checkin'&&k!==me?'old':''}" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${stBubble(t,k)}${av(k)}<span class="tg">${tg}</span></span>`;}).join('');
  const banner=remote(t,me)?`<div class="es-note" style="background:var(--primary-soft);color:var(--link-strong)">${ic(P.eyeOff,'#0072b1',16)}Kamu Remote Host · posisimu tidak dibagikan</div>`:mine==='live'?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.target,'#0e8a45',16)}Kamu pakai Live · posisimu diperbarui otomatis</div>`
   :mine==='checkin'?(S.checkin[me]?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.check,'#0e8a45',16,3)}Kamu check-in pukul ${S.checkin[me]}</div>`:`<div class="ts-banner" style="gap:10px"><div><div class="t-head">Kamu belum check-in</div><div class="t-cap" style="opacity:.8">Posisimu baru dibagikan setelah tombol ditekan.</div></div><button class="es-btn es-lime" data-act="checkin">${ic(P.pin,'#0a1a3c',18)}Check-in di sini</button></div>`)
   :`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.eyeOff,'#b25e00',16)}<span class="grow">Lokasimu tidak dibagikan</span><button class="link t-foot" data-act="tab" data-v="squad">Ubah</button></div>`;
  return {html:`<div class="t-cap b c2">${cnt('live')} Live · ${cnt('checkin')} Check-in · ${cnt('off')} tidak berbagi</div>
  ${banner}
+ ${myStatusCard(t)}
  ${destCard(t)}
  <div class="map">${mapBg}${kumpul(t)?meetPin(kumpul(t).n):''}${pins}${hk?trailSvg(t,hk,hs().ago)+ghost(t,hk,hs().ago):''}</div>
  ${hk?histCard(t,hk):''}
- <div class="list">${mem.filter(k=>k!==me).map(k=>{const m=modeOf(t,k);return `<div class="li">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2">${m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi'}</span></span><span class="t-cap c3 b">${m==='live'?'baru saja':m==='checkin'?(S.checkin[k]||'13.20'):'—'}</span></div>`;}).join('')}</div>
+ <div class="list">${mem.filter(k=>k!==me).map(k=>{const m=modeOf(t,k);return `<div class="li">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2">${m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi'}</span>${stLine(t,k)}</span><span class="t-cap c3 b">${m==='live'?'baru saja':m==='checkin'?(S.checkin[k]||'13.20'):'—'}</span></div>`;}).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="toast" data-msg="Permintaan check-in dikirim ke squad.">${ic(P.flag,'#0072b1',16)}Minta squad check-in</button>`,
  bar:remote(t,me)?'':`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="goWay">${ic(P.nav,'#fff',18)}Ke titik kumpul</button></div>`};}
 

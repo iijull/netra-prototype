@@ -8,6 +8,7 @@ const crew=t=>t.members.filter(k=>!remote(t,k));
 const roleOf=(t,k)=>k===t.host?(t.hostMode==='remote'?'Remote Host':'Tour Leader'):t.co.includes(k)?'Co-host':'Anggota';
 const guestRow=(t=T(),k=S.me)=>(t.guests||[]).find(g=>g.k===k);
 const isGuest=()=>!!guestRow();
+const watchersOf=(t,k)=>(t.guests||[]).filter(g=>g.for===k);
 const GUESTS=['G','H','J'];
 
 /* ---------- data simulasi riwayat (menit yang lalu, "sekarang" = 13.20 hari 1) ---------- */
@@ -55,6 +56,7 @@ function histCard(t,k){
     :p?`<div class="t-sub b">${cap(agoTxt(ago))} · ${p.n}${p.out?' <span class="t-cap c2">(di luar area peta)</span>':''}</div>`
     :`<div class="t-sub b">${cap(agoTxt(ago))} · belum ada data</div>`;
   const items=[...hpts(t,k).filter(x=>x.a<=ago||x===p).map(x=>({a:x.a,h:`<div class="tl"><span class="tm">${hm(x.a)}</span><span class="grow"><span class="t-sub b" style="display:block">${x.n}</span><span class="t-cap c2">${x.out?'Di luar area peta':x.ck?'Check-in':'Live'}</span></span></div>`})),
+   ...stList(t,k).filter(x=>x.a<=ago).map(x=>({a:x.a+.25,h:`<div class="tl st"><span class="tm">${hm(x.a)}</span><span class="grow"><span class="t-sub b" style="display:block">“${esc(x.text)}”</span><span class="t-cap c2">Status</span></span></div>`})),
    ...g.filter(x=>x[0]<=ago).map(x=>({a:x[0]+.5,h:`<div class="tl gap"><span class="tm">${hm(x[1])}–${hm(x[0]).replace('Kemarin ','')}</span><span class="grow"><span class="t-sub b" style="display:block">Berbagi dijeda</span><span class="t-cap c2">Tidak ada data di rentang ini</span></span></div>`}))]
    .sort((a,b)=>a.a-b.a);
   rows=items.length?items.map(x=>x.h).join(''):`<div class="t-cap c2">${m==='checkin'?'Belum ada check-in.':'Belum ada data.'}</div>`;
@@ -97,8 +99,9 @@ function privacyBlock(t){const me=S.me;return `<div class="caps">Privasi lokasi 
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="histClear">${ic(P.out,'#0072b1',16)}Hapus riwayat lokasiku</button>
  ${note('Lokasi hanya terlihat oleh anggota trip ini dan berhenti dibagikan otomatis saat trip selesai. Riwayat hanya bisa dilihat host dan Home Crew yang kamu undang.',P.lock)}`;}
 function tabSquad(t){const me=S.me,rm=remote(t,me);return {html:`
+ ${myStatusCard(t)}
  <div class="list">${t.members.map(k=>{const wait=t.pending.includes(k);const role=roleOf(t,k);
-  return `<button class="li" ${isHost()&&k!==me?`data-act="sheet" data-s="member" data-id="${k}"`:k!==me&&!wait&&!remote(t,k)?`data-act="call" data-id="${k}"`:''}>${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${nm(k)}</span><span class="t-cap c2">${wait?'Diundang · belum membuka link':remote(t,k)?role+' · tidak ikut jalan':role+' · '+ML[t.share[k]]}</span></span>${k===t.host?'<span class="pill warn">Host</span>':ic(isHost()?P.chev:P.phone,'#8a92a6',18)}</button>`;}).join('')}</div>
+  return `<button class="li" ${isHost()&&k!==me?`data-act="sheet" data-s="member" data-id="${k}"`:k!==me&&!wait&&!remote(t,k)?`data-act="call" data-id="${k}"`:''}>${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${nm(k)}</span><span class="t-cap c2">${wait?'Diundang · belum membuka link':remote(t,k)?role+' · tidak ikut jalan':role+' · '+ML[t.share[k]]}</span>${k===me?'':stLine(t,k)}</span>${k===t.host?'<span class="pill warn">Host</span>':ic(isHost()?P.chev:P.phone,'#8a92a6',18)}</button>`;}).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="copyLink">${ic(P.link,'#0072b1',16)}Salin link undangan</button>
  ${isHost()?hostModeCard(t):''}
  ${crewSection(t)}
@@ -110,11 +113,13 @@ function tabSquad(t){const me=S.me,rm=remote(t,me);return {html:`
 /* ---------- tampilan Home Crew ---------- */
 function guestView(t){const g=guestRow(t),k=g.for,m=modeOf(t,k),h=hs();h.k=k;
  const ev=t.days[1]||[],nxt=ev.find(e=>e.t>'13.20');
- const pin=m==='off'?'':`<span class="pin" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span></span>`;
+ const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>(u.to||[]).includes(S.me)&&!(S.seen||{})[u.k]).slice(-1)[0];
+ const pin=m==='off'?'':`<span class="pin" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${stBubble(t,k)}${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span></span>`;
  const st=m==='live'?'Live · '+WHERE[k]:m==='checkin'?'Check-in · '+WHERE[k]:'Menjeda berbagi lokasi';
  return page(hdr(esc(t.name)),`
  <div class="trip-hero cv${t.cover}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">Home Crew</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(t)}</span><span class="t-cap">· Hari 1 dari ${nDays(t)}</span></div><div class="t-cap" style="opacity:.9">Kamu memantau ${PEOPLE[k].n} dari rumah.</div></div>
- <div class="card row" style="gap:12px">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2" style="display:block">${st}</span><span class="t-cap c2">${m==='off'?'Posisi tidak diperbarui':'Terakhir update '+UPD[k]}</span></span>${BAT[k]!=null?`<span class="batw"><span class="bat ${BAT[k]<=30?'low':''}"><i style="width:${BAT[k]}%"></i></span><span class="t-cap b">${BAT[k]}%</span></span>`:''}</div>
+ ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:''}
+ <div class="card row" style="gap:12px">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2" style="display:block">${st}</span><span class="t-cap c2">${m==='off'?'Posisi tidak diperbarui':'Terakhir update '+UPD[k]}</span>${stLine(t,k)}</span>${BAT[k]!=null?`<span class="batw"><span class="bat ${BAT[k]<=30?'low':''}"><i style="width:${BAT[k]}%"></i></span><span class="t-cap b">${BAT[k]}%</span></span>`:''}</div>
  ${BAT[k]!=null&&BAT[k]<=30?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Baterai ${PEOPLE[k].n} tinggal ${BAT[k]}%.</div>`:''}
  <div class="map">${mapBg}${pin}${trailSvg(t,k,h.ago)}${ghost(t,k,h.ago)}</div>
  ${histCard(t,k)}

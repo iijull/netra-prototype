@@ -194,3 +194,13 @@ body.native .tchips{padding-left:0;gap:6px}
 .bat::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:6px;border-radius:0 2px 2px 0;background:#8a92a6}
 .bat i{display:block;height:100%;border-radius:2px;background:var(--success)}
 .bat.low i{background:var(--error)}
+
+/* status peserta */
+.pin .sbub{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);max-width:112px;padding:4px 9px;border-radius:12px;background:#222a3b;color:#fff;font-size:11px;font-weight:700;line-height:1.25;box-shadow:0 3px 10px rgba(10,26,60,.3);z-index:3}
+.pin .sbub>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin .sbub::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:#222a3b;transform:rotate(45deg);border-radius:0 0 2px 0}
+.pin .sbub.old{opacity:.55}
+.stline{display:block;font-size:12px;font-weight:700;color:var(--link-strong);margin-top:2px;word-break:break-word}
+.stline.old{color:var(--tertiary);font-weight:500}
+.tl.st .t-sub{color:var(--link-strong)}
+.stcard .mini{pointer-events:none}

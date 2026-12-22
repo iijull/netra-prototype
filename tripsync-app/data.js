@@ -83,6 +83,8 @@ const S0=()=>({
  trips:{
   jpkr:{id:'jpkr',name:'Trip Jepang–Korea',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,host:'R',co:['D'],
    hostMode:'tour',guests:[{k:'G',for:'B'}],
+   status:{D:[{a:5,text:'Lagi antre Senso-ji'},{a:95,text:'Lagi makan ramen'}],B:[{a:45,text:'Lagi ngopi di Nakamise'},{a:60,text:'Aku aman'}],S:[{a:240,text:'Lagi istirahat di hotel'}],R:[{a:25,text:'Kumpul di Kaminarimon jam 14.00 ya'}]},
+   updates:[{by:'B',text:'mengabari “Aku aman”',to:['G']}],
    members:['R','D','B','S','Y'],pending:['Y'],
    share:{R:'live',D:'live',B:'live',S:'checkin',Y:'off'},
    esim:{R:'ok',D:'ok',B:'ok',S:'bought',Y:'none'},
