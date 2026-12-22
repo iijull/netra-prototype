@@ -31,6 +31,11 @@
     html[data-theme="dark"] .brand img { filter: brightness(1.15); }
     html[data-theme="glass"] { --bg: #eef0fb; }
     html[data-theme="glass"] .topbar { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+    .theme-cycle { display: none; appearance: none; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; align-items: center; justify-content: center; padding: 0; }
+    .theme-cycle i { width: 18px; height: 18px; border-radius: 50%; display: block; background: #0072b1; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #0072b1; }
+    html[data-theme="glass"] .theme-cycle i { background: linear-gradient(135deg,#7dd3fc,#c4b5fd 60%,#f9a8d4); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #a78bfa; }
+    html[data-theme="dark"] .theme-cycle i { background: #0a101d; box-shadow: 0 0 0 2px #0f1830, 0 0 0 3.5px #8793ad; }
+    @media (max-width: 900px) { .theme-cycle { display: inline-flex; } }
     .views { flex: 1; position: relative; min-height: 0; }
     .views iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
     .views iframe[hidden] { display: none; }
@@ -45,6 +50,7 @@
       <button class="tab" role="tab" id="tab-microsite" data-view="microsite" aria-selected="false" aria-controls="view-microsite">Microsite <small>Web</small></button>
     </div>
     <div class="spacer" aria-hidden="true"></div>
+    <button type="button" class="theme-cycle" id="themeCycle" aria-label="Ganti tema (Default)" title="Ganti tema"><i></i></button>
   </header>
   <main class="views">
     <iframe id="view-netra2027" title="NETRA 2027 V2 — aplikasi" src="netra.html?v=24"></iframe>
@@ -58,7 +64,17 @@
         document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === t)); });
       }
       apply(document.documentElement.getAttribute('data-theme') || 'default');
-      window.addEventListener('storage', function (e) { if (e.key === 'netra-theme') apply(e.newValue); });
+      var order = ['default', 'glass', 'dark'], names = { default: 'Default', glass: 'Glass', dark: 'Dark' };
+      var cyc = document.getElementById('themeCycle');
+      function label(t) { t = (t === 'glass' || t === 'dark') ? t : 'default'; cyc.setAttribute('aria-label', 'Tema: ' + names[t] + '. Ketuk untuk ganti'); cyc.title = 'Tema: ' + names[t]; }
+      label(document.documentElement.getAttribute('data-theme'));
+      cyc.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') || 'default';
+        var next = order[(order.indexOf(cur) + 1) % 3];
+        try { localStorage.setItem('netra-theme', next); } catch (e) {}
+        apply(next); label(next);
+      });
+      window.addEventListener('storage', function (e) { if (e.key === 'netra-theme') { apply(e.newValue); label(e.newValue); } });
     })();
     (function () {
       var views = ['netra2027', 'microsite'];
