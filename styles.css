@@ -1305,12 +1305,49 @@
     width: 100%;
     height: 100%;
 
+    --mx: 0;
+    --my: 0;
+
     & .ob-flag {
       position: absolute;
       border-radius: 50%;
-      box-shadow: 0 10px 24px rgba(10, 26, 60, 0.2);
+      box-shadow: 0 12px 26px rgba(10, 26, 60, 0.26), inset 0 0 0 1px rgba(10, 26, 60, 0.06);
       border: 3px solid #ffffff;
-      animation: float-flag 4s ease-in-out infinite alternate;
+      z-index: 2;
+      /* parallax follows the pointer (individual `translate` so it never fights the drift transform) */
+      translate: calc(var(--mx) * var(--depth) * -1px) calc(var(--my) * var(--depth) * -1px);
+      transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation:
+        flag-pop 0.8s cubic-bezier(0.2, 1.5, 0.4, 1) var(--pop, 0s) both,
+        flag-drift var(--dur, 6s) ease-in-out var(--off, 0s) infinite;
+      will-change: transform;
+    }
+
+    & .ob-glow {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 320px;
+      height: 320px;
+      margin: -160px 0 0 -160px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+      animation: ob-breathe 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    & .ob-ring {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 360px;
+      height: 360px;
+      margin: -180px 0 0 -180px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      opacity: 0;
+      animation: ob-ring 4s cubic-bezier(0.2, 0.6, 0.3, 1) var(--rd, 0s) infinite;
+      pointer-events: none;
     }
 
     & .ob-pill {
@@ -1329,7 +1366,37 @@
       gap: 6px;
       white-space: nowrap;
       box-shadow: 0 8px 20px rgba(10, 26, 60, 0.18);
+      z-index: 3;
+      animation: ob-pill-in 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.75s both;
     }
+  }
+
+  @keyframes flag-pop {
+    from { scale: 0.2; opacity: 0; }
+    to { scale: 1; opacity: 1; }
+  }
+
+  @keyframes flag-drift {
+    0%, 100% { transform: translate(0, 0) rotate(calc(var(--rot) * -0.6)); }
+    25% { transform: translate(var(--ax), calc(var(--ay) * -0.7)) rotate(calc(var(--rot) * 0.5)); }
+    50% { transform: translate(calc(var(--ax) * 0.3), var(--ay)) rotate(var(--rot)); }
+    75% { transform: translate(calc(var(--ax) * -0.9), calc(var(--ay) * 0.4)) rotate(calc(var(--rot) * -0.3)); }
+  }
+
+  @keyframes ob-ring {
+    0% { transform: scale(0.25); opacity: 0.55; }
+    80% { opacity: 0; }
+    100% { transform: scale(1.25); opacity: 0; }
+  }
+
+  @keyframes ob-breathe {
+    0%, 100% { transform: scale(0.92); opacity: 0.7; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+
+  @keyframes ob-pill-in {
+    from { transform: translateX(-50%) translateY(18px) scale(0.8); opacity: 0; }
+    to { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
   }
 
   @keyframes float-flag {
@@ -1338,7 +1405,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ob-flags-stage .ob-flag { animation: none; }
+    .ob-flags-stage .ob-flag, .ob-flags-stage .ob-pill, .ob-flags-stage .ob-glow { animation: none; }
+    .ob-flags-stage .ob-ring { display: none; }
   }
 
   .ob-body {

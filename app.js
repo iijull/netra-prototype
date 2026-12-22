@@ -1124,12 +1124,14 @@ function renderOnboarding() {
       <div class="ob-hero">
         <button type="button" class="ob-skip" data-action="jump-home">Skip</button>
         <div class="ob-flags-stage">
-          <img src="${FLAGS.jp}" alt="Japan" class="ob-flag" style="width:92px;height:92px;left:64px;top:108px;animation-delay:0s">
-          <img src="${FLAGS.sg}" alt="Singapore" class="ob-flag" style="width:72px;height:72px;right:68px;top:86px;animation-delay:.4s">
-          <img src="${FLAGS.kr}" alt="Korea" class="ob-flag" style="width:82px;height:82px;right:34px;top:196px;animation-delay:.8s">
-          <img src="${FLAGS.tw}" alt="Taiwan" class="ob-flag" style="width:74px;height:74px;left:134px;top:226px;animation-delay:1.1s">
-          <img src="${FLAGS.my}" alt="Malaysia" class="ob-flag" style="width:62px;height:62px;left:36px;top:270px;animation-delay:.6s">
-          <img src="${FLAGS.cn}" alt="China" class="ob-flag" style="width:68px;height:68px;right:108px;top:296px;animation-delay:.2s">
+          <span class="ob-glow" aria-hidden="true"></span>
+          <span class="ob-ring" aria-hidden="true"></span><span class="ob-ring" aria-hidden="true" style="--rd:1.3s"></span><span class="ob-ring" aria-hidden="true" style="--rd:2.6s"></span>
+          <img src="${FLAGS.jp}" alt="Japan" class="ob-flag" style="width:92px;height:92px;left:64px;top:108px;--pop:0.12s;--dur:6.5s;--off:-0.0s;--ax:10px;--ay:12px;--rot:4deg;--depth:14">
+          <img src="${FLAGS.sg}" alt="Singapore" class="ob-flag" style="width:72px;height:72px;right:68px;top:86px;--pop:0.21s;--dur:5.2s;--off:-1.7s;--ax:8px;--ay:10px;--rot:6deg;--depth:8">
+          <img src="${FLAGS.kr}" alt="Korea" class="ob-flag" style="width:82px;height:82px;right:34px;top:196px;--pop:0.30s;--dur:7.0s;--off:-3.4s;--ax:9px;--ay:13px;--rot:5deg;--depth:12">
+          <img src="${FLAGS.tw}" alt="Taiwan" class="ob-flag" style="width:74px;height:74px;left:134px;top:226px;--pop:0.39s;--dur:5.8s;--off:-5.1s;--ax:12px;--ay:9px;--rot:7deg;--depth:18">
+          <img src="${FLAGS.my}" alt="Malaysia" class="ob-flag" style="width:62px;height:62px;left:36px;top:270px;--pop:0.48s;--dur:6.2s;--off:-6.8s;--ax:8px;--ay:11px;--rot:6deg;--depth:6">
+          <img src="${FLAGS.cn}" alt="China" class="ob-flag" style="width:68px;height:68px;right:108px;top:296px;--pop:0.57s;--dur:7.4s;--off:-8.5s;--ax:11px;--ay:8px;--rot:5deg;--depth:10">
           <div class="ob-pill">${ICONS.check} ${s.pill}</div>
         </div>
       </div>
@@ -5771,3 +5773,21 @@ window.addEventListener('message', (e) => {
   // Warna status bar mengikuti halaman TripSync (putih di atas header biru / layar kunci)
   if (e.data.type === 'tripsync-theme') statusbar.dataset.theme = e.data.light ? 'light' : 'dark';
 });
+
+/* Onboarding hero: flags follow the pointer a little (parallax) */
+(() => {
+  const reset = (stage) => { stage.style.setProperty('--mx', 0); stage.style.setProperty('--my', 0); };
+  document.addEventListener('pointermove', (e) => {
+    const hero = e.target instanceof Element ? e.target.closest('.ob-hero') : null;
+    if (!hero) return;
+    const stage = hero.querySelector('.ob-flags-stage');
+    if (!stage) return;
+    const r = hero.getBoundingClientRect();
+    stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+    stage.style.setProperty('--my', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+  }, { passive: true });
+  document.addEventListener('pointerleave', (e) => {
+    const stage = document.querySelector('.ob-flags-stage');
+    if (stage) reset(stage);
+  }, true);
+})();
