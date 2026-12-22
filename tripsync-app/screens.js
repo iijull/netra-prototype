@@ -195,7 +195,7 @@ function tabMap(t){
  ${banner}
  ${myStatusCard(t)}
  ${destCard(t)}
- <div class="map">${mapBg}${kumpul(t)?meetPin(kumpul(t).n):''}${pins}${hk?trailSvg(t,hk,hs().ago)+ghost(t,hk,hs().ago):''}</div>
+ <div class="map" data-rm>${(rmSet(rmTab(t,hk)),'')}${mapBg}${kumpul(t)?meetPin(kumpul(t).n):''}${pins}${hk?trailSvg(t,hk,hs().ago)+ghost(t,hk,hs().ago):''}</div>
  ${hk?histCard(t,hk):''}
  <div class="list">${mem.filter(k=>k!==me).map(k=>{const m=modeOf(t,k);return `<div class="li" data-act="pinOpen" data-id="${k}" style="cursor:pointer">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2">${m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi'}</span>${stLine(t,k)}</span><span class="t-cap c3 b">${m==='live'?'baru saja':m==='checkin'?(S.checkin[k]||'13.20'):'—'}</span></div>`;}).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="toast" data-msg="Permintaan check-in dikirim ke squad.">${ic(P.flag,'#0072b1',16)}Minta squad check-in</button>`,

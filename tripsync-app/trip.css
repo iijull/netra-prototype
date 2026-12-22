@@ -211,3 +211,25 @@ body.native .tchips{padding-left:0;gap:6px}
 
 /* tombol di dalam banner kolom: jangan menciut (flex:1 membuat tingginya ikut isi) */
 .ts-banner>.es-btn{flex:none;width:100%;height:52px;min-height:52px;font-size:16px}
+
+/* ===== peta nyata (Leaflet) ===== */
+.map .lf{position:absolute;inset:0;z-index:0;display:none;background:#e8eef2;font:inherit}
+.map.real .lf{display:block}
+.map.real>:not(.lf){display:none!important}
+.lf .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
+.lf .leaflet-control-zoom a{width:30px;height:30px;line-height:30px;color:#0a1a3c}
+.lf .leaflet-top.leaflet-left{top:4px;left:4px}
+.lpin{pointer-events:none}
+.lpin .pin,.lpin .mlabel{left:0;top:0;pointer-events:auto;transition:none}
+.lpin .mlabel{pointer-events:none;max-width:none}
+.lpin .pin.ghost{pointer-events:none}
+.lf .leaflet-marker-icon{overflow:visible}
+.rm-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000;background:rgba(10,26,60,.82);color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.rm-hint.on{opacity:1}
+html[data-theme="dark"] .map .lf{background:#1b2230}
+html[data-theme="dark"] .lf .leaflet-control-attribution{background:rgba(20,26,40,.8);color:#9aa4bb}
+html[data-theme="dark"] .lf .leaflet-control-attribution a{color:#9ec5ff}
+html[data-theme="dark"] .lf .leaflet-control-zoom a{background:#242c3d;color:#e8ecf6;border-color:#38425a}
+.leaflet-layer.tl-dark{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.7)}
+.lpin .pin .tg{color:#0a1a3c}
+html[data-theme="dark"] .lpin .mlabel:not(.dark){color:#0a1a3c}

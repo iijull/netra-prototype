@@ -12,7 +12,7 @@ function refresh(){const el=app.lastElementChild;if(!el)return;const top=el.quer
  const xs=[...el.querySelectorAll('.hscroll')].map(h=>h.scrollLeft);
  el.innerHTML=V[cur().n](cur());decorate(el,false);const sc=el.querySelector('.scroll');if(sc)sc.scrollTop=top;
  el.querySelectorAll('.hscroll').forEach((h,i)=>h.scrollLeft=xs[i]||0);}
-function decorate(el,anim){el.classList.toggle('has-hdr',!!el.querySelector('.hdr'));
+function decorate(el,anim){if(typeof mountMaps==='function')try{mountMaps(el);}catch(e){}el.classList.toggle('has-hdr',!!el.querySelector('.hdr'));
  if(EMBED)try{parent.postMessage({type:'tripsync-theme',light:!!el.querySelector('.lock,.web')},'*');}catch(e){}const sc=el.querySelector('.scroll'),bb=el.querySelector('.bottombar');
  if(sc&&bb){sc.style.paddingBottom=(bb.offsetHeight+12)+'px';requestAnimationFrame(()=>sc.style.paddingBottom=(bb.offsetHeight+12)+'px');}
  if(anim&&sc){const st=sc.querySelector('.stack');if(st)st.classList.add('anim');}}

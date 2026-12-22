@@ -121,7 +121,7 @@ function guestView(t){const g=guestRow(t),k=g.for,m=modeOf(t,k),h=hs();h.k=k;
  ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:''}
  <div class="card row" style="gap:12px">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2" style="display:block">${st}</span><span class="t-cap c2">${m==='off'?'Posisi tidak diperbarui':'Terakhir update '+UPD[k]}</span>${stLine(t,k)}</span>${BAT[k]!=null?`<span class="batw"><span class="bat ${BAT[k]<=30?'low':''}"><i style="width:${BAT[k]}%"></i></span><span class="t-cap b">${BAT[k]}%</span></span>`:''}</div>
  ${BAT[k]!=null&&BAT[k]<=30?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Baterai ${PEOPLE[k].n} tinggal ${BAT[k]}%.</div>`:''}
- <div class="map">${mapBg}${pin}${trailSvg(t,k,h.ago)}${ghost(t,k,h.ago)}</div>
+ <div class="map" data-rm>${(rmSet(rmGuest(t,k)),'')}${mapBg}${pin}${trailSvg(t,k,h.ago)}${ghost(t,k,h.ago)}</div>
  ${histCard(t,k)}
  <div class="caps">Kegiatan hari ini · Hari 1</div>
  <div class="list">${ev.length?ev.map(e=>`<div class="li"><span class="t-sub b" style="width:54px;flex:none">${e.t}</span><span class="grow"><span class="t-sub b" style="display:block">${esc(e.n)}</span><span class="t-cap c2">${esc(e.s||'')}</span></span>${e.t<='13.20'?ic(P.check,'#0e8a45',18,3):e===nxt?'<span class="pill soft">Berikutnya</span>':''}</div>`).join(''):`<div class="li t-cap c2">Belum ada kegiatan.</div>`}</div>
