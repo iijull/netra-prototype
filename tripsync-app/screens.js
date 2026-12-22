@@ -47,7 +47,7 @@ V.home=()=>{const mine=S.order.map(i=>S.trips[i]).filter(Boolean)[0];return `<di
  <div class="pad stack">
   <div class="ts-banner" data-act="go" data-to="trips">
    <div class="row"><span class="ts-ic">${ic(P.route,'#0a1a3c',22)}</span><span class="grow"><span class="t-head" style="display:block">TripSync</span><span class="t-cap" style="opacity:.8">Rencanakan trip bersama squad</span></span><span class="pill lime">Baru</span></div>
-   ${mine?`<div class="row" style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12)">${flags(mine.countries)}<span class="grow"><span class="t-sub b" style="display:block">${esc(mine.name)}</span><span class="t-cap" style="opacity:.8">${range(mine)}</span></span>${ic(P.chev,'#fff',18)}</div>`:`<div class="t-foot" style="opacity:.85">Itinerary bersama, posisi teman di peta, dan momen perjalanan dalam satu tempat.</div>`}
+   ${mine?`<div class="row" style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12)">${flags(mine.countries)}<span class="grow"><span class="t-sub b" style="display:block">${esc(mine.name)}</span><span class="t-cap" style="opacity:.8">${range(viewOf(mine))}</span></span>${ic(P.chev,'#fff',18)}</div>`:`<div class="t-foot" style="opacity:.85">Itinerary bersama, posisi teman di peta, dan momen perjalanan dalam satu tempat.</div>`}
    <div class="row">${avs(['R','D','B','S'])}<span class="grow"></span><button class="mini lime" data-act="newTrip">${ic(P.plus,'#0a1a3c',16,2.6)}Buat trip</button></div>
   </div>
   <div class="t-head">Destinasi populer</div>
@@ -59,7 +59,7 @@ V.home=()=>{const mine=S.order.map(i=>S.trips[i]).filter(Boolean)[0];return `<di
 V.trips=()=>{const list=S.order.map(i=>S.trips[i]).filter(Boolean);return page(hdr('TripSync'),`
  <div class="caps">Trip berjalan &amp; akan datang</div>
  ${list.length?list.map(t=>`<div class="trip-hero cv${t.cover}" data-act="openTrip" data-id="${t.id}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div>
-   <div class="t-title2">${esc(t.name)}</div><div class="t-foot" style="opacity:.9">${range(t)} · ${t.countries.length} negara</div>
+   <div class="t-title2">${esc(t.name)}</div><div class="t-foot" style="opacity:.9">${range(viewOf(t))} · ${t.countries.length} negara</div>
    <div class="row">${avs(joined(t))}<span class="grow"></span><span class="t-cap b">${t.host===S.me?'Kamu host':'Host: '+PEOPLE[t.host].n}</span></div>
    <div class="row t-cap b" style="gap:6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14)">${ic(P.check,'#a4ea6b',15,3)}${readyN(t)} dari ${t.members.length} anggota sudah siap eSIM</div></div>`).join('')
   :`<div class="card">${empty('route','Belum ada trip','Buat trip pertamamu, lalu ajak squad lewat link.')}</div>`}
@@ -135,16 +135,17 @@ V.join=()=>{const t=S.trips.jpkr;const has=t.esim.Y!=='none';return page(hdr('Ga
 /* ---------- Trip (5 tab) ---------- */
 V.trip=()=>{const t=T();const body={plan:tabPlan,explore:tabExplore,map:tabMap,moment:tabMoment,squad:tabSquad}[S.tab](t);
  return page(hdr(esc(t.name),`<button class="back" data-act="sheet" data-s="tplshare" aria-label="Bagikan sebagai template">${ic(P.share,'#fff',19)}</button><button class="back" data-act="go" data-to="ready" aria-label="Kesiapan eSIM">${ic(P.sim,'#fff',20)}</button>`),
- `${S.tab==='plan'?`<div class="trip-hero cv${t.cover}" data-act="go" data-to="ready"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(t)}</span><span class="t-cap">· ${nDays(t)} hari</span></div><div class="row">${avs(joined(t))}<span class="grow"></span><span class="t-cap b">${readyN(t)}/${t.members.length} siap eSIM</span></div><div class="es-bar dark"><i style="width:${readyN(t)/t.members.length*100}%"></i></div></div>`:''}
+ `${S.tab==='plan'?`<div class="trip-hero cv${t.cover}" data-act="go" data-to="ready"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(viewOf(t))}</span><span class="t-cap">· ${visDays(t).length} hari</span></div><div class="row">${avs(joined(t))}<span class="grow"></span><span class="t-cap b">${readyN(t)}/${t.members.length} siap eSIM</span></div><div class="es-bar dark"><i style="width:${readyN(t)/t.members.length*100}%"></i></div></div>`:''}
  <div class="tabs">${[['plan','Rencana'],['explore','Jelajah'],['map','Peta'],['moment','Momen'],['squad','Squad']].map(x=>`<button class="${S.tab===x[0]?'on':''}" data-act="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
  ${body.html}`,body.bar||'');};
 
-function tabPlan(t){const n=nDays(t);if(S.day>n)S.day=1;const ev=t.days[S.day]||[],next=t.id==='jpkr'?kumpul(t):null;
- const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>u.by!==S.me&&!(S.seen||{})[u.k]).slice(-1)[0];
+function tabPlan(t){const vis=visDays(t);const n=nDays(t);if(!vis.includes(S.day))S.day=vis[0];const ev=t.days[S.day]||[],next=t.id==='jpkr'?kumpul(t):null;
+ const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>u.by!==S.me&&(!u.to||u.to.includes(S.me))&&!(S.seen||{})[u.k]).slice(-1)[0];
  const tap=(e,i)=>canPlan()?`data-act="editEv" data-i="${i}"`:e.pl?`data-act="go" data-to="place" data-id="${e.pl}"`:'';
  return {html:`
  ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:''}
- <div class="hscroll days">${Array.from({length:n},(_,i)=>{const d=dayDate(t,i+1);return `<button class="${S.day===i+1?'on':''}" data-act="day" data-v="${i+1}">Hari ${i+1}<small>${DAYNAME[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</small></button>`;}).join('')}${canPlan()&&n<30?`<button class="addday" data-act="addDay" aria-label="Tambah hari">+<small>Hari</small></button>`:''}</div>
+ <div class="hscroll days">${vis.map(day=>{const d=dayDate(t,day),lim=canPlan()&&t.only&&t.only[day];return `<button class="${S.day===day?'on':''}" data-act="day" data-v="${day}">Hari ${day}<small>${DAYNAME[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</small>${lim?`<em title="Hanya anggota terpilih">${t.only[day].length}</em>`:''}</button>`;}).join('')}${canPlan()&&n<30?`<button class="addday" data-act="addDay" aria-label="Tambah hari">+<small>Hari</small></button>`:''}</div>
+ ${canPlan()&&t.members.length>1&&((t.n0&&S.day>t.n0)||(t.only&&t.only[S.day]))?`<button class="card row" style="text-align:left" data-act="who">${ib('users',1)}<span class="grow"><span class="t-sub b" style="display:block">Peserta Hari ${S.day}</span><span class="t-cap c2">${whoNames(t,t.only&&t.only[S.day]?t.only[S.day]:t.members)}</span></span><span class="link t-foot">Ubah</span></button>`:''}
  ${canPlan()?`<div style="text-align:right;margin-top:-6px"><button class="link t-foot" data-act="editDates">Ubah tanggal trip</button></div>`:''}
  ${ev.length?`<div class="list">${ev.map((e,i)=>`<div class="ev" ${tap(e,i)}><time>${e.t}</time>${ib(e.i,1)}<span class="grow"><span class="t-sub b" style="display:block">${esc(e.n)}</span><span class="t-cap c2 clip">${esc(e.note||e.s)}</span>${e.spot&&e.spot!==e.s?`<span class="t-cap clip cp b">Ketemu di ${esc(e.spot)}</span>`:''}${next&&next.e===e?`<span class="flagtag">${ic(P.flag,'#2f6b17',11,2.6)}Tujuan berikutnya</span>`:''}</span><button class="rowbtn" data-act="bell" data-i="${i}" aria-label="Pengingat">${ic(P.bell,e.bell?'#0089d0':'#c5cddb',18)}</button></div>`).join('')}</div>
   <div class="t-cap c3" style="text-align:center">Jam dalam ${zona(t,S.day)}.${canPlan()?' Ketuk kegiatan untuk mengubah.':''}</div>`
@@ -212,6 +213,7 @@ function tabSquad(t){const me=S.me;return {html:`
  <div class="caps">Privasi lokasi kamu</div>
  <div class="list">${[['live','Live','Posisi diperbarui otomatis selama trip berlangsung'],['checkin','Check-in saja','Posisi hanya dibagikan saat kamu menekan Check-in'],['off','Jeda berbagi lokasi','Squad tidak melihat posisimu']].map(o=>`<button class="li" data-act="share" data-v="${o[0]}"><span class="grow"><span class="t-sub b" style="display:block">${o[1]}</span><span class="t-cap c2">${o[2]}</span></span><span class="radio ${t.share[me]===o[0]?'on':''}"></span></button>`).join('')}</div>
  ${note('Lokasi hanya terlihat oleh anggota trip ini dan berhenti dibagikan otomatis saat trip selesai.',P.lock)}
+ ${t.id==='jpkr'?`<div class="caps">Demo prototype · lihat sebagai</div><div class="row" style="flex-wrap:wrap;gap:8px">${['R','D','B','S'].map(k=>`<button class="selchip ${S.me===k?'on':''}" data-act="viewAs" data-id="${k}">${PEOPLE[k].n}</button>`).join('')}</div>`:''}
  ${t.id==='jpkr'&&!t.pending.includes('Y')?`<button class="card row" style="text-align:left;border-style:dashed" data-act="switchMe">${ib('users',1)}<span class="grow"><span class="t-sub b" style="display:block">Demo: lihat sebagai ${me==='R'?'Yoga (anggota)':'Raka (host)'}</span><span class="t-cap c2">Hanya untuk prototype</span></span></button>`:''}`,
  bar:`<button class="btn" style="background:var(--error-soft);color:var(--error)" data-act="sheet" data-s="leave">${ic(P.out,'#d92d2d',18)}Keluar dari trip</button>`};}
 
