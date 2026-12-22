@@ -2935,7 +2935,13 @@
       opacity: 0.78;
     }
 
+    position: relative;
+
     & .vt-stub {
+      position: absolute; /* absolute + body margin: <button> flex children don't stretch on iOS Safari */
+      top: 0;
+      bottom: 0;
+      left: 0;
       width: 78px;
       flex-shrink: 0;
       display: flex;
@@ -2954,6 +2960,7 @@
 
     & .vt-body {
       flex: 1;
+      margin-left: 78px;
       padding: 13px 14px;
       display: flex;
       align-items: center;
@@ -5326,6 +5333,7 @@
     --text-ink: #0a1a3c;
     color: #0a1a3c;
   }
+  html[data-theme="dark"] .voucher-ticket.is-selected { background: var(--brand-primary-soft); border-color: var(--brand-primary); color: var(--text-ink); }
   html[data-theme="dark"] .vt-stub.muted { background: var(--surface-subtle); color: var(--text-secondary); }
 
   /* ---- inputs ---- */
