@@ -38,7 +38,7 @@ function rmTab(t,hk){const me=S.me,mem=joined(t).filter(k=>!remote(t,k)),pins=[]
   pins.push({k,ll,cls:(k===me?'me ':'')+(m==='checkin'&&k!==me?'old':''),html:`${stBubble(t,k)}${av(k)}<span class="tg">${tg}</span>`});});
  const kp=kumpul(t);
  const nv=rmNavState(t);
- return {pins,meet:kp&&(kp.ll||PLACES[kp.n])?{ll:kp.ll||PLACES[kp.n],n:kp.mp?kp.n+' · '+kp.t:kp.n}:null,trail:hk?rmTrail(t,hk,hs().ago):null,nav:nv,key:'tab'+(hk||'')+':'+(hs().ago)+(nv?'|'+nv.key+(nv.route?'r':'p'):'')};}
+ return {pins,meet:kp&&(kp.ll||PLACES[kp.n])?{ll:kp.ll||PLACES[kp.n],n:kp.mp?kp.n+' · '+kp.t:kp.n}:null,trail:hk?rmTrail(t,hk,hs().ago):null,nav:nv,pickMode:!!S.mpPick,pick:(S.mpPick&&S.mpPick.ll)||null,key:'tab'+(hk||'')+':'+(hs().ago)+(nv?'|'+nv.key+(nv.route?'r':'p'):'')+(S.mpPick?'|pk'+(S.mpPick.focus||0):'')+(kp&&(kp.ll||PLACES[kp.n])?'|m'+(kp.ll||PLACES[kp.n]).join(','):'')};}
 /* tampilan Home Crew */
 function rmGuest(t,k){const m=modeOf(t,k),ll=PLACES[WHERE[k]],pins=[];
  if(m!=='off'&&ll)pins.push({k,ll,cls:'',html:`${stBubble(t,k)}${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span>`});
@@ -63,10 +63,11 @@ function rmRender(box){const d=RM.d;if(!d)return;
  if(first){
   LM.map=L.map(LM.el,{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,attributionControl:true}).setView(PLACES['Kaminarimon Gate'],16);
   LM.layer=L.layerGroup().addTo(LM.map);
+  LM.map.on('click',e=>{if(RM.d&&RM.d.pickMode&&typeof mpPicked==='function')mpPicked([e.latlng.lat,e.latlng.lng]);});
   LM.hint=document.createElement('div');LM.hint.className='rm-hint';LM.hint.textContent='Pakai dua jari untuk menggeser peta';LM.el.appendChild(LM.hint);
   let ht=null;LM.el.addEventListener('touchmove',e=>{if(e.touches.length===1){LM.hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>LM.hint.classList.remove('on'),1400);}},{passive:true});}
  if(LM.broken)return;
- box.classList.add('real');
+ box.classList.add('real');box.classList.toggle('picking',!!d.pickMode);
  const dark=document.documentElement.getAttribute('data-theme')==='dark';
  if(LM.tl!==dark){if(LM.tile)LM.map.removeLayer(LM.tile);
   LM.tile=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:dark?'tl-dark':'',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LM.map);
@@ -86,9 +87,11 @@ function rmRender(box){const d=RM.d;if(!d)return;
   d.trail.dots.forEach(p=>{bounds.push(p);L.circleMarker(p,{radius:4.5,color:'#0089d0',weight:2.5,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(LM.layer);});
   if(d.trail.ghost){bounds.push(d.trail.ghost.ll);L.marker(d.trail.ghost.ll,{icon:rmIcon(`<span class="pin old ghost">${d.trail.ghost.html}</span>`),interactive:false,keyboard:false,zIndexOffset:300}).addTo(LM.layer);}}
  d.pins.forEach(p=>{bounds.push(p.ll);L.marker(p.ll,{icon:rmIcon(`<span class="pin ${p.cls}" data-act="pinOpen" data-id="${p.k}">${p.html}</span>`),interactive:false,keyboard:false,zIndexOffset:p.cls.includes('me')?1000:500}).addTo(LM.layer);});
+ if(d.pickMode&&d.pick){bounds.push(d.pick);const mk=L.marker(d.pick,{icon:rmIcon('<span class="pickpin"></span>','pk'),draggable:true,zIndexOffset:2000}).addTo(LM.layer);mk.on('dragend',()=>{const p=mk.getLatLng();if(typeof mpPicked==='function')mpPicked([p.lat,p.lng]);});}
  if(LM.key!==d.key){LM.key=d.key;
   if(bounds.length>1)LM.map.fitBounds(L.latLngBounds(bounds),{padding:[44,44],maxZoom:17,animate:false});
-  else if(bounds.length===1)LM.map.setView(bounds[0],16,{animate:false});}}
+  else if(bounds.length===1)LM.map.setView(bounds[0],16,{animate:false});
+  if(d.pickMode&&d.pick)LM.map.setView(d.pick,Math.max(LM.map.getZoom(),16),{animate:false});}}
 
 /* ganti tema (terang/gelap) saat peta sedang tampil: tukar tile tanpa menunggu render ulang */
 new MutationObserver(()=>{if(LM&&!LM.broken&&LM.el.parentElement&&LM.el.parentElement.isConnected)rmRender(LM.el.parentElement);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

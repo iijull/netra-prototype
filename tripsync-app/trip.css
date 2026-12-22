@@ -247,3 +247,12 @@ html[data-theme="dark"] .lpin .mlabel:not(.dark){color:#0a1a3c}
 .mpcard{border:1.5px solid rgba(31,111,235,.35)}
 .mpcard .selchip{height:36px;font-size:13px;padding:0 12px}
 .mpmini{gap:8px;align-items:center;border:1.5px dashed rgba(31,111,235,.35)}
+
+/* ===== pilih lokasi di peta ===== */
+.lpin.pk{pointer-events:auto}
+.pickpin{position:absolute;left:0;top:0;width:34px;height:34px;margin:-42px 0 0 -17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1f6feb;border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(10,26,60,.6);cursor:grab;pointer-events:auto}
+.pickpin::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+.map.picking .lf{cursor:crosshair}
+.map.picking .lpin .pin{pointer-events:none}
+.mppick .li{padding:10px 12px;border-radius:12px;background:var(--primary-soft)}
+.map[data-rm]{scroll-margin-top:72px}
