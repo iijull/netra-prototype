@@ -19,7 +19,7 @@ function mpEta(k,m){const a=PLACES[WHERE[k]];if(!a||!m.ll)return null;const d=rm
 function mpSt(t,m,k){if((m.rs||{})[k]==='tiba')return 'tiba';const e=mpEta(k,m);if(modeOf(t,k)==='live'&&e&&e.d<60)return 'tiba';return (m.rs||{})[k]||null;}
 const mpCur=()=>{const c=kumpul(T());return c&&c.mp?c.mp:null;};
 
-const mpAdd=()=>canPlan()?`<button class="es-btn es-soft" data-act="mpOpen">${ic(P.flag,'#0072b1',18)}Buat Meeting Point</button>`:'';
+const mpAdd=()=>canPlan()?`<button class="es-btn es-pri mpadd" data-act="mpOpen">${ic(P.flag,'#fff',18)}Buat Meeting Point</button>`:'';
 function mpCard(t,m){const me=S.me,by=PEOPLE[m.by].n,who=mpWho(t,m),mine=who.includes(me)&&!isGuest(),st=mine?mpSt(t,m,me):null;
  const cnt=s=>who.filter(k=>mpSt(t,m,k)===s).length,none=who.filter(k=>!mpSt(t,m,k)).length;
  const btn=(v,l)=>`<button class="selchip ${st===v?'on':''}" data-act="mpRs" data-v="${v}">${l}</button>`;
