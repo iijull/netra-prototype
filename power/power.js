@@ -80,12 +80,6 @@ function heroStart(ICONS) {
 function heroSoon(pw, ICONS) {
   const done = readyCount(), total = SQUAD.length, pct = Math.round((done / total) * 100);
   const row = (cls, icon, t, s, btn = '') => `<li class="pw-ck pw-ck--${cls}"><span class="pw-ck-i">${icon}</span><span class="pw-ck-t"><b>${t}</b><small>${s}</small></span>${btn}</li>`;
-  const yoga = pw.yoga === 'paid' ? row('ok', ICONS.check, 'Yoga sudah dapat eSIM', 'Dibelikan kamu · tinggal dipasang')
-    : pw.yoga === 'link' ? row('wait', ICONS.clock, 'Link beli dikirim ke Yoga', 'Menunggu Yoga memilih paket', `<button type="button" class="pw-mini" data-action="pw-sheet" data-sheet="pw-bantu">Belikan saja</button>`)
-    : row('warn', ICONS.alert, 'Yoga belum menyiapkan koneksi', 'Belum ada eSIM NETRA atau jawaban paket lain', `<button type="button" class="pw-mini pw-mini--lime" data-action="pw-sheet" data-sheet="pw-bantu">Bantu Yoga</button>`);
-  const nudges = pw.hide ? '' : `
-        ${row('wait', ICONS.clock, 'Sasa sudah beli eSIM', 'Belum dipasang', `<button type="button" class="pw-mini" data-action="pw-remind" data-who="Sasa">Ingatkan</button>`)}
-        ${yoga}`;
   return `
     <section class="pw-hero pw-hero--soon" aria-label="Kesiapan trip">
       <div class="pw-top">
@@ -99,10 +93,7 @@ function heroSoon(pw, ICONS) {
       <ul class="pw-checks">
         ${row('ok', ICONS.check, 'eSIM TripMix kamu siap', 'Jepang + Korea · aktif otomatis saat mendarat')}
         ${row('ok', ICONS.check, 'Itinerary 8 hari tersusun', 'Hari 1: Asakusa · Senso-ji')}
-        ${nudges}
       </ul>
-      <p class="pw-src">Status dari pembelian eSIM di NETRA dan jawaban anggota saat gabung.
-        ${pw.hide ? `<button type="button" class="pw-link" data-action="pw-hide" data-on="0">Tampilkan pengingat</button>` : `<button type="button" class="pw-link" data-action="pw-hide" data-on="1">Sembunyikan pengingat</button>`}</p>
       <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="tripsync-trip">Buka trip</button>
     </section>`;
 }
