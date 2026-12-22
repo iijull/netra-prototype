@@ -1237,6 +1237,29 @@
      ======================================================================== */
 
   /* Splash Screen (OB-01) */
+  .theme-swatch {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(10, 26, 60, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 7px;
+  }
+  .theme-swatch i { display: block; height: 7px; border-radius: 4px; }
+  .theme-swatch i:first-child { width: 70%; }
+  .theme-swatch--default { background: linear-gradient(160deg, #0072b1 0 46%, #f3f6fd 46%); }
+  .theme-swatch--default i { background: #ffffff; box-shadow: 0 1px 3px rgba(10, 26, 61, 0.2); }
+  .theme-swatch--glass { background: linear-gradient(135deg, #7cc8f2, #c9a8f5 55%, #f4b8d8); }
+  .theme-swatch--glass i { background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.8); }
+  .theme-swatch--dark { background: linear-gradient(160deg, #0a5f94 0 46%, #0b1424 46%); border-color: rgba(255, 255, 255, 0.18); }
+  .theme-swatch--dark i { background: #1b2a44; }
+
   .splash-screen {
     min-height: 100%;
     background: var(--brand-primary-strong);
