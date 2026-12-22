@@ -42,7 +42,7 @@ SH.pin=p=>{const t=T(),k=p.id,me=S.me,self=k===me,m=modeOf(t,k),s=stNow(t,k);
   ${s?`<div class="card stack" style="gap:6px"><span class="t-cap c2">Status${s.a>=180?' · mungkin sudah tidak berlaku':''}</span><span class="t-body b" style="word-break:break-word">“${esc(s.text)}”</span><span class="t-cap c2">${stAgo(s.a)} · ${hm(s.a)}</span></div>`:`<div class="card t-cap c2">${self?'Kamu belum menulis status.':PEOPLE[k].n+' belum menulis status.'}</div>`}
   ${m!=='off'?`<div class="row t-cap c2" style="gap:6px">${ic(P.pin,'#8a92a6',14)}Terakhir update ${UPD[k]||'baru saja'}${seeBat?` · Baterai ${BAT[k]}%`:''}</div>`:`<div class="row t-cap c2" style="gap:6px">${ic(P.eyeOff,'#8a92a6',14)}${PEOPLE[k].n} menjeda berbagi lokasi</div>`}
   ${self?`<button class="es-btn es-pri" data-act="stOpen">${ic(P.chat,'#fff',18)}${s?'Ubah status':'Tulis status'}</button>`
-   :`<div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="call" data-id="${k}">${ic(P.phone,'#0072b1',18)}Telepon</button>${m!=='off'?`<button class="es-btn es-soft" data-act="closeToast" data-msg="Rute ke posisi ${PEOPLE[k].n} dibuka di Maps (simulasi).">${ic(P.nav,'#0072b1',18)}Rute ke sini</button>`:''}</div>
+   :`<div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="call" data-id="${k}">${ic(P.phone,'#0072b1',18)}Telepon</button>${m!=='off'&&!isGuest()?`<button class="es-btn es-soft" data-act="navTo" data-id="${k}">${ic(P.nav,'#0072b1',18)}Arah ke sini</button>`:''}</div>
    ${canH?`<button class="es-btn es-lime" data-act="pinHist" data-id="${k}">${ic(P.route,'#0a1a3c',18)}Lihat riwayat ${PEOPLE[k].n}</button>`:''}`}
   </div>`};};
 

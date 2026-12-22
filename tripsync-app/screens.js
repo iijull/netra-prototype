@@ -196,10 +196,11 @@ function tabMap(t){
  ${myStatusCard(t)}
  ${destCard(t)}
  <div class="map" data-rm>${(rmSet(rmTab(t,hk)),'')}${mapBg}${kumpul(t)?meetPin(kumpul(t).n):''}${pins}${hk?trailSvg(t,hk,hs().ago)+ghost(t,hk,hs().ago):''}</div>
+ ${rmNavCard(t)}
  ${hk?histCard(t,hk):''}
  <div class="list">${mem.filter(k=>k!==me).map(k=>{const m=modeOf(t,k);return `<div class="li" data-act="pinOpen" data-id="${k}" style="cursor:pointer">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2">${m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi'}</span>${stLine(t,k)}</span><span class="t-cap c3 b">${m==='live'?'baru saja':m==='checkin'?(S.checkin[k]||'13.20'):'—'}</span></div>`;}).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="toast" data-msg="Permintaan check-in dikirim ke squad.">${ic(P.flag,'#0072b1',16)}Minta squad check-in</button>`,
- bar:remote(t,me)?'':`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="goWay">${ic(P.nav,'#fff',18)}Ke titik kumpul</button></div>`};}
+ bar:remote(t,me)?'':`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="navTo" data-id="meet">${ic(P.nav,'#fff',18)}Ke titik kumpul</button></div>`};}
 
 function tabMoment(t){return {html:t.moments.length?`
  <div class="row"><span class="caps grow">${t.id==='jpkr'?'Hari 1 · Minggu, 20 Des · Tokyo':'Momen squad'}</span>${t.id==='jpkr'?'<button class="link t-foot" data-act="go" data-to="recap" data-id="jpkr">Contoh recap ›</button>':''}</div>
