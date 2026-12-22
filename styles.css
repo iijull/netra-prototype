@@ -5244,6 +5244,11 @@
     box-shadow: var(--glass-edge);
   }
 
+  /* ---- Home: putih gradasi ke abu-abu (tanpa aurora warna-warni) ---- */
+  html[data-theme="glass"] .screen-viewport:has(> .home-hero) {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3f7 45%, #d7dce5 100%);
+  }
+
   /* ---- hero / blue surfaces become tinted glass slabs ---- */
   html[data-theme="glass"] .home-hero {
     background:
