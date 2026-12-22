@@ -208,3 +208,6 @@ body.native .tchips{padding-left:0;gap:6px}
 .pin.ghost{cursor:default;pointer-events:none}
 .pin .sbub{width:max-content;max-width:118px}
 .pin .sbub>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* tombol di dalam banner kolom: jangan menciut (flex:1 membuat tingginya ikut isi) */
+.ts-banner>.es-btn{flex:none;width:100%;height:52px;min-height:52px;font-size:16px}
