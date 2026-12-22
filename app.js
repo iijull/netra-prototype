@@ -4021,9 +4021,11 @@ function openNamedSheet(sheetName, extra = {}) {
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
         ${VOUCHERS.map((v) => renderVoucherTicket(v, 'select')).join('')}
       </div>
-      <button type="button" class="btn btn--primary btn--full" data-action="apply-voucher" data-code="${activeV.code}">
-        Use ${activeV.code} · save ${formatPrice(voucherDiscount(activeV, getCheckoutSummary().subtotal))}
-      </button>
+      <div class="sheet-cta-sticky">
+        <button type="button" class="btn btn--primary btn--full" data-action="apply-voucher" data-code="${activeV.code}">
+          Use ${activeV.code} · save ${formatPrice(voucherDiscount(activeV, getCheckoutSummary().subtotal))}
+        </button>
+      </div>
     `;
   } else if (sheetName === 'payment-method') {
     const groups = [...new Set(PAYMENT_METHODS.map((m) => m.group))];
