@@ -123,7 +123,6 @@ function rmFetch(nv){if(RM.routes[nv.key]||RM.pend[nv.key])return;
 
 const rmMin=s=>Math.max(1,Math.round(s/60));
 function rmNavCard(t){const nv=rmNavState(t);if(!nv)return '';rmFetch(nv);const r=nv.route;
- const gm='https://www.google.com/maps/dir/?api=1&origin='+nv.from.join(',')+'&destination='+nv.to.join(',')+'&travelmode=walking';
  const head=`<div class="row" style="gap:10px"><span class="navic">${ic(P.nav,'#fff',18)}</span><span class="grow"><span class="t-sub b" style="display:block">Ke ${esc(nv.name)}</span><span class="t-cap c2">${!r?'Mencari rute jalan kaki…':r.near?'Kamu sudah di lokasi ini':rmFmt(r.dist)+' · jalan kaki ± '+rmMin(r.dur)+' menit'}</span></span><button class="link t-foot" data-act="navOff">Selesai</button></div>`;
  if(!r)return `<div class="card stack navcard">${head}<div class="skel"></div></div>`;
  if(r.near)return `<div class="card stack navcard">${head}</div>`;
@@ -132,7 +131,7 @@ function rmNavCard(t){const nv=rmNavState(t);if(!nv)return '';rmFetch(nv);const 
  return `<div class="card stack navcard">${head}
   ${r.fail?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Rute detail belum bisa dimuat. Garis lurus ditampilkan sebagai perkiraan.</div>`:''}
   ${st.length?`<div class="nsteps">${shown.map(li).join('')}</div>${st.length>2?`<button class="link t-foot" data-act="navSteps">${open?'Ringkas':'Lihat semua langkah ('+st.length+')'}</button>`:''}`:''}
-  <a class="es-btn es-soft" href="${gm}" target="_blank" rel="noopener" style="text-decoration:none">${ic(P.nav,'#0072b1',18)}Buka di Google Maps</a></div>`;}
+</div>`;}
 
 const RM_A={
  navTo(d){const t=T();if(d.id==='meet'&&!kumpul(t)){toast('Belum ada tujuan. Tambahkan kegiatan di tab Rencana.');return;}
