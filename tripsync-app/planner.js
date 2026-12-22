@@ -20,12 +20,17 @@ const schedule=t=>Object.keys(t.days).map(Number).sort((a,b)=>a-b).flatMap(day=>
 function nowOf(t){if(t.id==='jpkr')return {day:1,t:'13.30'};/* data contoh: Hari 1 pukul 13.30 */
  const d=new Date(),day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-dt(t.start))/864e5)+1;
  return {day,t:`${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`};}
-function kumpul(t=T()){const all=schedule(t),now=nowOf(t);if(!all.length)return null;
+function kumpulSched(t=T()){const all=schedule(t),now=nowOf(t);if(!all.length)return null;
  let i=all.findIndex(x=>x.day>now.day||(x.day===now.day&&x.e.t>=now.t));if(i<0)i=all.length-1;
  const g=all.findIndex(x=>x.e===t.goto);if(g>=0)i=g;
  /* kegiatan tanpa tempat: tetap di tempat sebelumnya */
  let j=i;while(j>=0&&!hasPlace(all[j].e))j--;if(j<0)j=all.findIndex(x=>hasPlace(x.e));if(j<0)return null;
- const m=all[j];return {e:m.e,n:esc(m.e.spot||m.e.n),s:esc(m.e.addr||''),a:esc(m.e.n),t:m.e.t,day:m.day,manual:g>=0,demo:!!m.e.demo,waiting:j!==i?esc(all[i].e.n):''};}
+ const m=all[j];return {e:m.e,n:esc(m.e.spot||m.e.n),s:esc(m.e.addr||''),a:esc(m.e.n),t:m.e.t,day:m.day,manual:g>=0,demo:!!m.e.demo,waiting:j!==i?esc(all[i].e.n):'',nday:all[i].day,nt:all[i].e.t};}
+/* Meeting Point (meeting.js) bersaing dengan kegiatan berikutnya: yang jamnya paling dekat jadi tujuan */
+function kumpul(t=T()){const s=kumpulSched(t),m=typeof mpActive==='function'?mpActive(t)[0]:null;if(!m)return s;
+ const n=nowOf(t),up=s&&(s.nday>n.day||(s.nday===n.day&&mpTm(s.nt)>=mpTm(n.t)));
+ if(!up||m.day<s.nday||(m.day===s.nday&&mpTm(m.t)<=mpTm(s.nt)))return {e:null,n:esc(m.n),s:esc(m.note||''),a:esc(m.n),t:m.t,day:m.day,manual:false,demo:false,waiting:'',mp:m,ll:m.ll||null};
+ return s;}
 
 /* ---------- form ---------- */
 const tchip=(act,id,on,icon,label,cls='')=>`<button class="tchip ${cls} ${on?'on':''}" data-act="${act}" data-id="${id}">${ic(P[icon],on?'#fff':cls==='need'?'#b25e00':'#0072b1',15,2.4)}${label}</button>`;

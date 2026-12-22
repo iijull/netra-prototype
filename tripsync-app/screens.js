@@ -140,11 +140,13 @@ V.trip=()=>{const t=T();if(isGuest())return guestView(t);const body={plan:tabPla
  <div class="tabs">${[['plan','Rencana'],['explore','Jelajah'],['map','Peta'],['moment','Momen'],['squad','Squad']].map(x=>`<button class="${S.tab===x[0]?'on':''}" data-act="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
  ${body.html}`,body.bar||'');};
 
+/* pembaruan dari host/co-host (mis. Meeting Point baru): tampil di tab Rencana dan Peta sampai di-Oke */
+function updBanner(t){const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>u.by!==S.me&&(!u.to||u.to.includes(S.me))&&!(S.seen||{})[u.k]).slice(-1)[0];
+ return upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:'';}
 function tabPlan(t){const vis=visDays(t);const n=nDays(t);if(!vis.includes(S.day))S.day=vis[0];const ev=t.days[S.day]||[],next=t.id==='jpkr'?kumpul(t):null;
- const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>u.by!==S.me&&(!u.to||u.to.includes(S.me))&&!(S.seen||{})[u.k]).slice(-1)[0];
  const tap=(e,i)=>canPlan()?`data-act="editEv" data-i="${i}"`:e.pl?`data-act="go" data-to="place" data-id="${e.pl}"`:'';
  return {html:`
- ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:''}
+ ${updBanner(t)}
  <div class="hscroll days">${vis.map(day=>{const d=dayDate(t,day),lim=canPlan()&&t.only&&t.only[day];return `<button class="${S.day===day?'on':''}" data-act="day" data-v="${day}">Hari ${day}<small>${DAYNAME[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</small>${lim?`<em title="Hanya anggota terpilih">${t.only[day].length}</em>`:''}</button>`;}).join('')}${canPlan()&&n<30?`<button class="addday" data-act="addDay" aria-label="Tambah hari">+<small>Hari</small></button>`:''}</div>
  ${canPlan()&&t.members.length>1&&((t.n0&&S.day>t.n0)||(t.only&&t.only[S.day]))?`<button class="card row" style="text-align:left" data-act="who">${ib('users',1)}<span class="grow"><span class="t-sub b" style="display:block">Peserta Hari ${S.day}</span><span class="t-cap c2">${whoNames(t,t.only&&t.only[S.day]?t.only[S.day]:t.members)}</span></span><span class="link t-foot">Ubah</span></button>`:''}
  ${canPlan()?`<div style="text-align:right;margin-top:-6px"><button class="link t-foot" data-act="editDates">Ubah tanggal trip</button></div>`:''}
@@ -180,10 +182,10 @@ const DIST={D:'120 m',B:'240 m',S:'300 m',R:'650 m',Y:'1,2 km'};
 const mapBg=`<i class="park" style="left:55%;top:6%;width:30%;height:26%"></i><i class="park" style="left:6%;top:70%;width:24%;height:22%"></i><i class="blk" style="left:8%;top:6%;width:17%;height:18%"></i><i class="blk" style="left:38%;top:4%;width:12%;height:22%"></i><i class="blk" style="left:75%;top:36%;width:19%;height:18%"></i><i class="blk" style="left:36%;top:34%;width:16%;height:12%"></i><i class="river" style="left:-10%;top:66%;width:120%;height:17%"></i><i class="road" style="left:0;top:28%;width:100%;height:14px"></i><i class="road" style="left:0;top:52%;width:100%;height:10px"></i><i class="road" style="left:30%;top:0;width:15px;height:100%"></i><i class="road" style="left:72%;top:0;width:12px;height:100%;transform:rotate(-7deg)"></i>`;
 const meetPin=name=>`<i class="zone" style="left:57%;top:41%"></i><span class="mlabel dark" style="left:57%;top:56%">${ic(P.flag,'#a4ea6b',13)}<span class="mname">${name}</span></span>`;
 function modeOf(t,k){return remote(t,k)||t.pending.includes(k)?'off':t.share[k];}
-function destCard(t){const k=kumpul(t);if(!k)return note('Belum ada tujuan. Tambahkan kegiatan di tab Rencana.',P.flag);
+function destCard0(t){const k=kumpul(t);if(!k)return note('Belum ada tujuan. Tambahkan kegiatan di tab Rencana.',P.flag);
  return `<div class="card row">${ib('flag',1)}<span class="grow" style="min-width:0"><span class="t-cap c2" style="display:block">Tujuan sekarang${k.manual?' · diganti manual':''}</span><span class="t-sub b" style="display:block">${k.n}</span><span class="t-cap c2">Hari ${k.day} · ${k.t}${k.a!==k.n?' · '+k.a:''}</span>${k.waiting?`<span class="t-cap" style="display:block;color:var(--warning)">Tempat “${k.waiting}” belum diisi.</span>`:''}</span>${canPlan()?'<button class="mini" data-act="changeGoto">Ganti</button>':''}</div>`;}
 function tabMap(t){
- if(t.id!=='jpkr')return {html:`${kumpul(t)?destCard(t):''}<div class="card">${empty('pin','Peta aktif saat trip berjalan','Posisi squad muncul setelah anggota bergabung dan memilih cara berbagi lokasi.')}</div>`};
+ if(t.id!=='jpkr')return {html:`${kumpul(t)?destCard(t):mpAdd()}<div class="card">${empty('pin','Peta aktif saat trip berjalan','Posisi squad muncul setelah anggota bergabung dan memilih cara berbagi lokasi.')}</div>`};
  const me=S.me,mine=modeOf(t,me);const mem=joined(t).filter(k=>!remote(t,k));const hk=isHost()?histKey(t):null;const cnt=m=>mem.filter(k=>modeOf(t,k)===m).length;
  const pins=mem.map(k=>{const m=modeOf(t,k);const chk=S.checkin[k];if(m==='off'&&k!==me)return '';
   const tg=k===me?'Kamu':k===t.host?'Tour Leader':m==='live'?DIST[k]:chk||'13.20';
@@ -191,7 +193,7 @@ function tabMap(t){
  const banner=remote(t,me)?`<div class="es-note" style="background:var(--primary-soft);color:var(--link-strong)">${ic(P.eyeOff,'#0072b1',16)}Kamu Remote Host · posisimu tidak dibagikan</div>`:mine==='live'?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.target,'#0e8a45',16)}Kamu pakai Live · posisimu diperbarui otomatis</div>`
   :mine==='checkin'?(S.checkin[me]?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.check,'#0e8a45',16,3)}Kamu check-in pukul ${S.checkin[me]}</div>`:`<div class="ts-banner" style="gap:10px"><div><div class="t-head">Kamu belum check-in</div><div class="t-cap" style="opacity:.8">Posisimu baru dibagikan setelah tombol ditekan.</div></div><button class="es-btn es-lime" data-act="checkin">${ic(P.pin,'#0a1a3c',18)}Check-in di sini</button></div>`)
   :`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.eyeOff,'#b25e00',16)}<span class="grow">Lokasimu tidak dibagikan</span><button class="link t-foot" data-act="tab" data-v="squad">Ubah</button></div>`;
- return {html:`<div class="t-cap b c2">${cnt('live')} Live · ${cnt('checkin')} Check-in · ${cnt('off')} tidak berbagi</div>
+ return {html:`${updBanner(t)}<div class="t-cap b c2">${cnt('live')} Live · ${cnt('checkin')} Check-in · ${cnt('off')} tidak berbagi</div>
  ${banner}
  ${myStatusCard(t)}
  ${destCard(t)}
@@ -200,7 +202,7 @@ function tabMap(t){
  ${hk?histCard(t,hk):''}
  <div class="list">${mem.filter(k=>k!==me).map(k=>{const m=modeOf(t,k);return `<div class="li" data-act="pinOpen" data-id="${k}" style="cursor:pointer">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2">${m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi'}</span>${stLine(t,k)}</span><span class="t-cap c3 b">${m==='live'?'baru saja':m==='checkin'?(S.checkin[k]||'13.20'):'—'}</span></div>`;}).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="toast" data-msg="Permintaan check-in dikirim ke squad.">${ic(P.flag,'#0072b1',16)}Minta squad check-in</button>`,
- bar:remote(t,me)?'':`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="navTo" data-id="meet">${ic(P.nav,'#fff',18)}Ke titik kumpul</button></div>`};}
+ bar:remote(t,me)?'':`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="navTo" data-id="meet">${ic(P.nav,'#fff',18)}${kumpul(t)&&kumpul(t).mp?'Ke Meeting Point':'Ke titik kumpul'}</button></div>`};}
 
 function tabMoment(t){return {html:t.moments.length?`
  <div class="row"><span class="caps grow">${t.id==='jpkr'?'Hari 1 · Minggu, 20 Des · Tokyo':'Momen squad'}</span>${t.id==='jpkr'?'<button class="link t-foot" data-act="go" data-to="recap" data-id="jpkr">Contoh recap ›</button>':''}</div>

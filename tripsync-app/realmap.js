@@ -13,7 +13,11 @@ const PLACES={
  'Asakusa Station':[35.71043,139.79786],
  'Hotel Asakusa':[35.7089,139.7931],
  'Stasiun Ueno':[35.71378,139.77741],
- 'Ueno Park':[35.7148,139.7742]
+ 'Ueno Park':[35.7148,139.7742],
+ 'Senso-ji':[35.71476,139.79662],
+ 'Pusat Informasi Wisata Asakusa':[35.70967,139.79679],
+ 'Taman Sumida':[35.7123,139.8009],
+ 'Tokyo Skytree':[35.71006,139.8107]
 };
 const RM={d:null,p:null,failed:false};
 let LM=null;
@@ -34,7 +38,7 @@ function rmTab(t,hk){const me=S.me,mem=joined(t).filter(k=>!remote(t,k)),pins=[]
   pins.push({k,ll,cls:(k===me?'me ':'')+(m==='checkin'&&k!==me?'old':''),html:`${stBubble(t,k)}${av(k)}<span class="tg">${tg}</span>`});});
  const kp=kumpul(t);
  const nv=rmNavState(t);
- return {pins,meet:kp&&PLACES[kp.n]?{ll:PLACES[kp.n],n:kp.n}:null,trail:hk?rmTrail(t,hk,hs().ago):null,nav:nv,key:'tab'+(hk||'')+':'+(hs().ago)+(nv?'|'+nv.key+(nv.route?'r':'p'):'')};}
+ return {pins,meet:kp&&(kp.ll||PLACES[kp.n])?{ll:kp.ll||PLACES[kp.n],n:kp.mp?kp.n+' · '+kp.t:kp.n}:null,trail:hk?rmTrail(t,hk,hs().ago):null,nav:nv,key:'tab'+(hk||'')+':'+(hs().ago)+(nv?'|'+nv.key+(nv.route?'r':'p'):'')};}
 /* tampilan Home Crew */
 function rmGuest(t,k){const m=modeOf(t,k),ll=PLACES[WHERE[k]],pins=[];
  if(m!=='off'&&ll)pins.push({k,ll,cls:'',html:`${stBubble(t,k)}${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span>`});
@@ -107,7 +111,7 @@ function rmStep(s,dest){const m=s.maneuver||{},ty=m.type,md=m.modifier,nm=(s.nam
 
 function rmNavState(t){const nv=S.nav;if(!nv||nv.trip!==t.id||nv.me!==S.me||isGuest())return null;
  const from=PLACES[WHERE[S.me]];if(!from)return null;let to,name,meet=false;
- if(nv.to==='meet'){const kp=kumpul(t);if(!kp||!PLACES[kp.n])return null;to=PLACES[kp.n];name=kp.n;meet=true;}
+ if(nv.to==='meet'){const kp=kumpul(t);if(!kp||!(kp.ll||PLACES[kp.n]))return null;to=kp.ll||PLACES[kp.n];name=kp.n;meet=true;}
  else{if(!PLACES[WHERE[nv.to]]||modeOf(t,nv.to)==='off'||remote(t,nv.to))return null;to=PLACES[WHERE[nv.to]];name=PEOPLE[nv.to].n;}
  const key=from.join(',')+'|'+to.join(',');return {from,to,name,meet,who:meet?null:nv.to,key,route:RM.routes[key]||null};}
 
