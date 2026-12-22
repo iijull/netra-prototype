@@ -34,7 +34,7 @@ function rmTrail(t,k,ago){if(!ago||(t.cleared||{})[k])return null;const g=(HIST[
 /* tab Peta (host/peserta) */
 function rmTab(t,hk){const me=S.me,mem=joined(t).filter(k=>!remote(t,k)),pins=[],my=PLACES[WHERE[me]];
  mem.forEach(k=>{const m=modeOf(t,k);if(m==='off'&&k!==me)return;const ll=PLACES[WHERE[k]];if(!ll)return;
-  const tg=k===me?'Kamu':k===t.host?'Tour Leader':m==='live'?(my?rmFmt(rmDist(my,ll)):DIST[k]):(S.checkin[k]||'13.20');
+  const tg=k===me?'Kamu':k===t.host?'Tour Leader':m==='live'?(my?rmFmt(rmDist(my,ll)):DIST[k]):(S.checkin[k]||'11.45');
   pins.push({k,ll,cls:(k===me?'me ':'')+(m==='checkin'&&k!==me?'old':''),html:`${stBubble(t,k)}${av(k)}<span class="tg">${tg}</span>`});});
  const kp=kumpul(t);
  const nv=rmNavState(t);
@@ -42,7 +42,7 @@ function rmTab(t,hk){const me=S.me,mem=joined(t).filter(k=>!remote(t,k)),pins=[]
 /* tampilan Home Crew */
 function rmGuest(t,k){const m=modeOf(t,k),ll=PLACES[WHERE[k]],pins=[];
  if(m!=='off'&&ll)pins.push({k,ll,cls:'',html:`${stBubble(t,k)}${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span>`});
- return {pins,meet:null,trail:rmTrail(t,k,hs().ago),key:'guest'+k+':'+hs().ago};}
+ return {pins,meet:null,trail:rmTrail(t,k,S.ghOpen?hs().ago:0),key:'guest'+k+':'+(S.ghOpen?hs().ago:0)};}
 
 function rmLoad(){if(RM.p)return RM.p;
  RM.p=new Promise((res,rej)=>{if(window.L)return res();
@@ -87,6 +87,7 @@ function rmRender(box){const d=RM.d;if(!d)return;
   d.trail.dots.forEach(p=>{bounds.push(p);L.circleMarker(p,{radius:4.5,color:'#0089d0',weight:2.5,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(LM.layer);});
   if(d.trail.ghost){bounds.push(d.trail.ghost.ll);L.marker(d.trail.ghost.ll,{icon:rmIcon(`<span class="pin old ghost">${d.trail.ghost.html}</span>`),interactive:false,keyboard:false,zIndexOffset:300}).addTo(LM.layer);}}
  d.pins.forEach(p=>{bounds.push(p.ll);L.marker(p.ll,{icon:rmIcon(`<span class="pin ${p.cls}" data-act="pinOpen" data-id="${p.k}">${p.html}</span>`),interactive:false,keyboard:false,zIndexOffset:p.cls.includes('me')?1000:500}).addTo(LM.layer);});
+ (d.fit||[]).forEach(p=>bounds.push(p));
  if(d.pickMode&&d.pick){bounds.push(d.pick);const mk=L.marker(d.pick,{icon:rmIcon('<span class="pickpin"></span>','pk'),draggable:true,zIndexOffset:2000}).addTo(LM.layer);mk.on('dragend',()=>{const p=mk.getLatLng();if(typeof mpPicked==='function')mpPicked([p.lat,p.lng]);});}
  if(LM.key!==d.key){LM.key=d.key;
   if(bounds.length>1)LM.map.fitBounds(L.latLngBounds(bounds),{padding:[44,44],maxZoom:17,animate:false});

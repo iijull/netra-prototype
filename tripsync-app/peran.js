@@ -13,12 +13,12 @@ const GUESTS=['G','H','J'];
 
 /* ---------- data simulasi riwayat (menit yang lalu, "sekarang" = 13.20 hari 1) ---------- */
 const NOW_MIN=13*60+20;
-const BAT={R:77,D:84,B:62,S:31};
-const UPD={R:'1 menit lalu',D:'2 menit lalu',B:'3 menit lalu',S:'13.20 (check-in)'};
+const BAT={R:77,D:84,B:62,S:28};
+const UPD={R:'1 menit lalu',D:'2 menit lalu',B:'3 menit lalu',S:'11.45 (check-in)'};
 const HIST={
  D:{p:[{a:0,x:58,y:31,n:'Kaminarimon Gate'},{a:15,x:45,y:31,n:'Jl. Kaminarimon'},{a:40,x:32,y:31,n:'Persimpangan Asakusa'},{a:60,x:32,y:48,n:'Stasiun Asakusa'},{a:110,x:27,y:70,n:'Hotel Asakusa'},{a:180,x:84,y:54,n:'Stasiun Ueno'},{a:330,out:1,n:'Bandara Narita'},{a:1440,out:1,n:'Jakarta'}],g:[]},
  B:{p:[{a:0,x:82,y:50,n:'Nakamise-dori'},{a:20,x:76,y:44,n:'Nakamise-dori utara'},{a:110,x:27,y:70,n:'Hotel Asakusa'},{a:180,x:84,y:54,n:'Stasiun Ueno'},{a:330,out:1,n:'Bandara Narita'},{a:1440,out:1,n:'Jakarta'}],g:[[30,95]]},
- S:{p:[{a:0,x:20,y:39,n:'Stasiun Asakusa',ck:1},{a:110,x:27,y:70,n:'Hotel Asakusa',ck:1},{a:330,out:1,n:'Bandara Narita',ck:1},{a:1440,out:1,n:'Jakarta',ck:1}],g:[]},
+ S:{p:[{a:95,x:20,y:39,n:'Stasiun Asakusa',ck:1},{a:110,x:27,y:70,n:'Hotel Asakusa',ck:1},{a:330,out:1,n:'Bandara Narita',ck:1},{a:1440,out:1,n:'Jakarta',ck:1}],g:[]},
  R:{p:[{a:0,x:27,y:70,n:'Hotel Asakusa'},{a:110,x:27,y:70,n:'Hotel Asakusa'},{a:180,x:84,y:54,n:'Stasiun Ueno'},{a:330,out:1,n:'Bandara Narita'},{a:1440,out:1,n:'Jakarta'}],g:[]}
 };
 const AG=[[0,'Sekarang'],[60,'1 jam lalu'],[180,'3 jam lalu'],[1440,'Kemarin']];
@@ -42,11 +42,9 @@ function trailSvg(t,k,ago){if(!ago||(t.cleared||{})[k])return '';
 function ghost(t,k,ago){if(!ago||(t.cleared||{})[k]||gapAt(k,ago))return '';const p=posAt(t,k,ago);if(!p||p.out)return '';
  return `<span class="pin old ghost" style="left:${p.x}%;top:${p.y}%">${av(k)}<span class="tg">${agoTxt(ago)}</span></span>`;}
 
-function histCard(t,k){
+/* isi riwayat: ringkasan posisi pada waktu terpilih + daftar jam (dipakai layar riwayat host & kartu Home Crew) */
+function histBody(t,k){
  const h=hs(),ago=h.ago,cleared=(t.cleared||{})[k],m=modeOf(t,k),nm_=PEOPLE[k].n;
- const who=histWho(t);
- const pick=who.length>1?`<div class="row" style="flex-wrap:wrap;gap:8px">${who.map(x=>`<button class="selchip ${x===k?'on':''}" data-act="histWho" data-id="${x}">${PEOPLE[x].n}</button>`).join('')}</div>`:'';
- const chips=`<div class="row" style="flex-wrap:wrap;gap:8px">${AG.map(a=>`<button class="selchip ${ago===a[0]?'on':''}" data-act="histAgo" data-v="${a[0]}">${a[1]}</button>`).join('')}</div>`;
  let at='',rows='';
  if(cleared){rows=`<div class="t-cap c2">${nm_} menghapus riwayat lokasinya.</div>`;}
  else{
@@ -61,11 +59,16 @@ function histCard(t,k){
    .sort((a,b)=>a.a-b.a);
   rows=items.length?items.map(x=>x.h).join(''):`<div class="t-cap c2">${m==='checkin'?'Belum ada check-in.':'Belum ada data.'}</div>`;
  }
- return `<div class="card stack" style="gap:10px"><div class="row"><span class="t-head grow">Riwayat lokasi · ${nm_}</span>${m==='checkin'?'<span class="pill soft">Check-in saja</span>':m==='off'?'<span class="pill warn">Dijeda</span>':'<span class="pill ok">Live</span>'}</div>
- ${pick}${chips}${at}
- ${m==='off'&&!cleared?`<div class="t-cap" style="color:var(--warning)">${nm_} sedang menjeda berbagi lokasi. Yang tampil hanya titik sebelum dijeda.</div>`:''}
- <div class="tls">${rows}</div>
- <div class="t-cap c3">Riwayat disimpan sampai 7 hari setelah trip selesai, lalu dihapus otomatis. Titik yang tertunda karena sinyal lemah masuk belakangan saat HP tersambung.</div></div>`;}
+ return `${at}${m==='off'&&!cleared?`<div class="t-cap" style="color:var(--warning)">${nm_} sedang menjeda berbagi lokasi. Yang tampil hanya titik sebelum dijeda.</div>`:''}<div class="tls">${rows}</div>`;}
+
+/* kartu riwayat versi Home Crew: bisa dilipat (lihat ghClosed di riwayat.js) */
+function histCard(t,k){
+ const h=hs(),ago=h.ago,m=modeOf(t,k),nm_=PEOPLE[k].n,who=histWho(t);
+ const pick=who.length>1?`<div class="row" style="flex-wrap:wrap;gap:8px">${who.map(x=>`<button class="selchip ${x===k?'on':''}" data-act="histWho" data-id="${x}">${PEOPLE[x].n}</button>`).join('')}</div>`:'';
+ const chips=`<div class="row" style="flex-wrap:wrap;gap:8px">${AG.map(a=>`<button class="selchip ${ago===a[0]?'on':''}" data-act="histAgo" data-v="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+ return `<div class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="t-head grow">Riwayat lokasi · ${nm_}</span>${modePill(m)}${histInfo}</div>
+ ${pick}${chips}<div class="stack" style="gap:10px">${histBody(t,k)}</div>
+ ${isGuest()?`<button class="link t-foot" data-act="ghToggle">Tutup riwayat</button>`:''}</div>`;}
 
 /* ---------- pilihan peran host saat buat trip ---------- */
 const HM=[['tour','Tour Leader','Ikut perjalanan. Posisimu terlihat oleh peserta.'],['remote','Remote Host','Mengatur dari jauh. Posisimu tidak dibagikan.']];
@@ -121,8 +124,8 @@ function guestView(t){const g=guestRow(t),k=g.for,m=modeOf(t,k),h=hs();h.k=k;
  ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">Oke</button></div>`:''}
  <div class="card row" style="gap:12px">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2" style="display:block">${st}</span><span class="t-cap c2">${m==='off'?'Posisi tidak diperbarui':'Terakhir update '+UPD[k]}</span>${stLine(t,k)}${mpFor(t,k)}</span>${BAT[k]!=null?`<span class="batw"><span class="bat ${BAT[k]<=30?'low':''}"><i style="width:${BAT[k]}%"></i></span><span class="t-cap b">${BAT[k]}%</span></span>`:''}</div>
  ${BAT[k]!=null&&BAT[k]<=30?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Baterai ${PEOPLE[k].n} tinggal ${BAT[k]}%.</div>`:''}
- <div class="map" data-rm>${(rmSet(rmGuest(t,k)),'')}${mapBg}${pin}${trailSvg(t,k,h.ago)}${ghost(t,k,h.ago)}</div>
- ${histCard(t,k)}
+ <div class="map" data-rm>${(rmSet(rmGuest(t,k)),'')}${mapBg}${pin}${trailSvg(t,k,S.ghOpen?h.ago:0)}${ghost(t,k,S.ghOpen?h.ago:0)}</div>
+ ${S.ghOpen?histCard(t,k):ghClosed(t,k)}
  <div class="caps">Kegiatan hari ini · Hari 1</div>
  <div class="list">${ev.length?ev.map(e=>`<div class="li"><span class="t-sub b" style="width:54px;flex:none">${e.t}</span><span class="grow"><span class="t-sub b" style="display:block">${esc(e.n)}</span><span class="t-cap c2">${esc(e.s||'')}</span></span>${e.t<='13.20'?ic(P.check,'#0e8a45',18,3):e===nxt?'<span class="pill soft">Berikutnya</span>':''}</div>`).join(''):`<div class="li t-cap c2">Belum ada kegiatan.</div>`}</div>
  ${note('Posisimu tidak dibagikan, dan peta ini tidak bisa diteruskan ke orang lain. Pemantauan berhenti otomatis saat trip selesai.',P.eyeOff)}
