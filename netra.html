@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=261222094342">
-  <link rel="stylesheet" href="./esim-deck.css?v=261222094342">
+  <link rel="stylesheet" href="./styles.css?v=261222102357">
+  <link rel="stylesheet" href="./esim-deck.css?v=261222102357">
   <script>
     try {
       var q = new URLSearchParams(location.search).get('theme');
@@ -46,6 +46,15 @@
         <button type="button" data-set-theme="default" aria-pressed="true"><span class="sw"></span> Default</button>
         <button type="button" data-set-theme="glass" aria-pressed="false"><span class="sw sw--glass"></span> Glass</button>
         <button type="button" data-set-theme="dark" aria-pressed="false"><span class="sw sw--dark"></span> Dark</button>
+      </div>
+    </div>
+
+    <div class="proto-theme" role="group" aria-label="Jumlah eSIM aktif (demo Home)">
+      <small>eSIM aktif · demo Home</small>
+      <div class="proto-seg">
+        <button type="button" data-proto-action="ed-active" data-n="3" aria-pressed="true">3 eSIM</button>
+        <button type="button" data-proto-action="ed-active" data-n="4" aria-pressed="false">4 eSIM</button>
+        <button type="button" data-proto-action="ed-active" data-n="5" aria-pressed="false">5 eSIM</button>
       </div>
     </div>
 
@@ -180,6 +189,6 @@
   <p class="visually-hidden">Screen reader announcements</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js?v=261222094342"></script>
+  <script type="module" src="./app.js?v=261222102357"></script>
 </body>
 </html>

@@ -102,7 +102,7 @@
 .pw-rail-sub { display: block; margin-top: 10px; }
 .pw-seg--n { grid-template-columns: repeat(2, 1fr); }
 .pw-car { margin: 0 -16px; }
-.pw-car-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 2px 16px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pw-car-track { scroll-padding-right: 16px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 2px 16px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
 .pw-car-track::-webkit-scrollbar { display: none; }
 .pw-slide { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; display: flex; }
 .pw-slide > .pw-hero { height: 100%; }
@@ -129,3 +129,15 @@ html[data-theme="dark"] .pw-gift-ico { background: rgba(164,234,107,.16); color:
 .pw-one { grid-template-columns: 1fr !important; }
 .pw-gift-card { cursor: pointer; }
 .pw-gift-rows b { text-align: right; }
+
+/* Tile setengah ukuran "Lihat semua" di ujung carousel eSIM (muncul kalau aktif > 3) */
+.pw-more { margin-right: 16px; flex: 0 0 42%; min-width: 0; scroll-snap-align: end; display: flex; }
+.pw-more-btn { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 10px; border-radius: 28px; text-align: center; background: var(--brand-primary-soft); border: 1.5px dashed rgba(0, 137, 208, 0.4); color: var(--brand-primary-strong); }
+.pw-more-btn:active { transform: scale(0.98); }
+.pw-more-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-primary-strong); color: #fff; margin-bottom: 4px; }
+.pw-more-btn strong { font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--text-ink); }
+.pw-more-count { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.pw-more-chip { margin-top: 4px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: var(--surface-card); color: var(--brand-primary-strong); }
+.pw-more-warn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: #b45309; }
+.pw-more-warn i { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; flex: none; }
+.pw-seg--a { grid-template-columns: repeat(3, 1fr); }

@@ -4,13 +4,42 @@
 const GIFTS = [
   { id: 'rafi', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
   { id: 'sasa', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
+  { id: 'dina', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Dina', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '24 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
+  { id: 'bima', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '30 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
 ];
 const giftPct = (g) => Math.round((g.left / g.total) * 100);
 export const giftById = (id) => GIFTS.find((g) => g.id === id);
 
-/* eSIM sendiri di depan, lalu dua eSIM yang kamu belikan untuk orang lain. Total maksimal 3. */
-export function esimDeck() {
-  return { order: ['own', ...GIFTS.filter((g) => !g.needsPaid).slice(0, 2).map((g) => g.id)], hidden: 0 };
+/* eSIM sendiri di depan, lalu hadiah. Maks 3 kartu; kalau aktif > 3, sisanya masuk tile "Lihat semua". n = jumlah eSIM aktif (demo). */
+export function esimDeck(n = 3) {
+  const core = GIFTS.filter((g) => !g.needsPaid && !g.extra);
+  const extras = GIFTS.filter((g) => g.extra).slice(0, Math.max(0, n - 3));
+  return pickDeck([...core, ...extras]);
+}
+
+/* Kartu yang mendesak (data tinggal <= 20{'p': 'ed'}tau masa aktif <= 3 hari) naik lebih dulu. */
+const urgent = (g) => g.left / g.total <= 0.2 || g.days <= 3;
+function pickDeck(list) {
+  const total = list.length + 1;
+  if (total <= 3) return { order: ['own', ...list.map((g) => g.id)], hidden: 0, attention: 0, total };
+  const ranked = [...list].sort((a, b) => (urgent(b) - urgent(a)) || a.days - b.days);
+  const rest = ranked.slice(2);
+  return { order: ['own', ...ranked.slice(0, 2).map((g) => g.id)], hidden: rest.length, attention: rest.filter(urgent).length, total };
+}
+
+/* Tile setengah ukuran di ujung carousel, hanya ada kalau eSIM aktif lebih dari 3. */
+function moreTile(deck, ICONS, p, action) {
+  if (!deck || deck.hidden < 1) return '';
+  return `
+    <div class="ed-more" role="group" aria-label="More eSIMs">
+      <button type="button" class="ed-more-btn" data-action="${action}" aria-label="Lihat semua eSIM (${deck.total})">
+        <span class="ed-more-ico">${ICONS.chevronRight}</span>
+        <strong>Lihat semua</strong>
+        <span class="ed-more-count">(${deck.total})</span>
+        <span class="ed-more-chip">+${deck.hidden} lagi</span>
+        ${deck.attention ? `<span class="ed-more-warn"><i></i>${deck.attention} hampir habis</span>` : ''}
+      </button>
+    </div>`;
 }
 
 /* Model sama dengan kartu eSIM default (ring, Active, Top up), paket berbeda. */
@@ -35,11 +64,11 @@ export function renderGiftCard(g, ICONS, ring) {
     </section>`;
 }
 
-export function esimCarousel(cards, hidden) {
+export function esimCarousel(cards, deck, ICONS) {
   if (cards.length < 2) return cards[0];
   return `
     <div class="ed-car ed-car--esim" role="region" aria-roledescription="carousel" aria-label="Your eSIMs">
-      <div class="ed-car-track">${cards.map((c, i) => `<div class="ed-slide" role="group" aria-label="eSIM ${i + 1} of ${cards.length}">${c}</div>`).join('')}</div>
+      <div class="ed-car-track">${cards.map((c, i) => `<div class="ed-slide" role="group" aria-label="eSIM ${i + 1} of ${cards.length}">${c}</div>`).join('')}${moreTile(deck, ICONS, 'ed', 'ed-see-all')}</div>
       <div class="ed-dots" role="tablist" aria-label="Choose eSIM">${cards.map((_, i) => `<button type="button" role="tab" class="ed-dot" aria-selected="${i === 0}" aria-label="eSIM ${i + 1}" data-action="ed-slide" data-i="${i}"></button>`).join('')}</div>
     </div>`;
 }

@@ -6,7 +6,7 @@
 .ed-sheet .opt-text { display: flex; flex-direction: column; gap: 2px; }
 .ed-sheet .opt-text small { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); font-weight: 500; }
 .ed-car { margin: 0 -16px; }
-.ed-car-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 2px 16px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ed-car-track { scroll-padding-right: 16px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 2px 16px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
 .ed-car-track::-webkit-scrollbar { display: none; }
 .ed-slide { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; display: flex; }
 .ed-dots { display: flex; justify-content: center; gap: 6px; padding-top: 6px; }
@@ -22,3 +22,14 @@
 .ed-one { grid-template-columns: 1fr !important; }
 .ed-gift-card { cursor: pointer; }
 .ed-gift-rows b { text-align: right; }
+
+/* Tile setengah ukuran "Lihat semua" di ujung carousel eSIM (muncul kalau aktif > 3) */
+.ed-more { margin-right: 16px; flex: 0 0 42%; min-width: 0; scroll-snap-align: end; display: flex; }
+.ed-more-btn { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 10px; border-radius: 28px; text-align: center; background: var(--brand-primary-soft); border: 1.5px dashed rgba(0, 137, 208, 0.4); color: var(--brand-primary-strong); }
+.ed-more-btn:active { transform: scale(0.98); }
+.ed-more-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-primary-strong); color: #fff; margin-bottom: 4px; }
+.ed-more-btn strong { font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--text-ink); }
+.ed-more-count { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.ed-more-chip { margin-top: 4px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: var(--surface-card); color: var(--brand-primary-strong); }
+.ed-more-warn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: #b45309; }
+.ed-more-warn i { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; flex: none; }
