@@ -1,0 +1,92 @@
+/* NETRA Power — gaya tambahan (konsep trip-first). Memakai variabel tema yang sama dengan NETRA 2027, jadi Glass/Dark ikut. */
+
+/* strip demo fase trip */
+.pw-demo { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; border: 1.5px dashed var(--surface-border); border-radius: 14px; background: var(--surface-card); }
+.pw-demo small { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--text-tertiary); }
+.pw-demo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pw-chip { min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-ink); background: var(--surface-subtle); border: 1px solid var(--surface-border); }
+.pw-chip.is-on { background: var(--brand-primary-strong); border-color: var(--brand-primary-strong); color: #fff; }
+
+/* hero dasar */
+.pw-hero { width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; border-radius: 24px; padding: 18px 16px; background: var(--surface-card); box-shadow: var(--card-shadow); color: var(--text-ink); }
+.pw-hero h2 { font-size: 22px; font-weight: 900; line-height: 1.18; letter-spacing: -.01em; margin: 0; }
+.pw-hero p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--text-secondary); }
+.pw-hero .btn--full { margin-top: 2px; }
+.pw-eyebrow { align-self: flex-start; font-size: 10.5px; font-weight: 900; letter-spacing: .1em; color: var(--brand-primary-strong); background: var(--brand-primary-soft); padding: 4px 9px; border-radius: 999px; }
+.pw-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pw-meta { font-size: 13px !important; }
+.pw-pill { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; color: var(--text-ink); background: var(--brand-lime); padding: 5px 10px; border-radius: 999px; }
+.pw-av { display: inline-flex; }
+.pw-av i { width: 28px; height: 28px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--surface-card); color: #fff; font-style: normal; font-weight: 800; font-size: 12px; display: grid; place-items: center; }
+.pw-av i:first-child { margin-left: 0; }
+
+/* fase: belum ada trip */
+.pw-hero--start { background: linear-gradient(160deg, var(--brand-primary-soft), var(--surface-card) 70%); }
+.pw-flow { list-style: none; margin: 2px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pw-flow li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface-card); border: 1px solid var(--surface-border); }
+.pw-flow b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--brand-primary-strong); color: #fff; }
+.pw-flow span { font-size: 13.5px; font-weight: 800; display: flex; flex-direction: column; }
+.pw-flow small { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+
+/* fase: akan datang */
+.pw-prog { height: 8px; border-radius: 99px; background: var(--surface-subtle); overflow: hidden; margin-top: 2px; }
+.pw-prog i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand-primary), var(--brand-lime)); transition: width .4s; }
+.pw-prog-t { font-size: 13px !important; }
+.pw-checks { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pw-ck { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: var(--surface-bg); }
+.pw-ck-i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--status-success-soft); color: var(--status-success); }
+.pw-ck--warn { background: var(--status-warn-soft); }
+.pw-ck--warn .pw-ck-i { background: #fff; color: var(--status-warn); }
+.pw-ck--wait .pw-ck-i { background: var(--surface-subtle); color: var(--text-secondary); }
+.pw-ck-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pw-ck-t b { font-size: 14px; font-weight: 800; }
+.pw-ck-t small { font-size: 12px; line-height: 1.3; color: var(--text-secondary); }
+.pw-mini { flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: var(--surface-card); color: var(--brand-primary-strong); border: 1.5px solid var(--brand-primary-strong); }
+.pw-mini--lime { background: var(--brand-lime); border-color: var(--brand-lime); color: #0a1a3c; box-shadow: 0 4px 12px -4px rgba(80, 160, 30, .55); }
+
+/* fase: sedang trip */
+.pw-hero--live { background: linear-gradient(155deg, #0b1e46 0%, #102a5c 100%); color: #fff; box-shadow: 0 10px 26px rgba(10, 26, 60, .2); transition: transform .12s; }
+.pw-hero--live:active { transform: scale(.99); }
+.pw-hero--live .pw-av i { border-color: #0e2452; }
+.pw-title { font-size: 21px; font-weight: 900; letter-spacing: -.01em; }
+.pw-mini-map { position: relative; height: 96px; border-radius: 16px; overflow: hidden; background:
+  linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 24px,
+  linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 100%,
+  linear-gradient(160deg, #173a78, #12306a); }
+.pw-mini-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pw-mini-map .rd { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 6; stroke-linecap: round; }
+.pw-mini-map .rd.r2 { stroke-width: 4; stroke: rgba(255,255,255,.2); }
+.pw-mini-map .pn { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 2px solid #fff; color: #fff; font-style: normal; font-weight: 800; font-size: 11px; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(0,0,0,.35); animation: pw-pulse 2.4s ease-in-out infinite; }
+.pw-mini-map .pn:nth-of-type(2) { animation-delay: .5s; }
+.pw-mini-map .pn:nth-of-type(3) { animation-delay: 1s; }
+.pw-mini-map .mp { position: absolute; right: 8px; top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--brand-lime); color: #0a1a3c; font-size: 11.5px; font-weight: 800; }
+.pw-mini-map .mp b { display: grid; color: #0a1a3c; }
+@keyframes pw-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .pw-mini-map .pn { animation: none; } }
+.pw-lines { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: rgba(255,255,255,.85); }
+.pw-lines b { color: #fff; }
+.pw-live-cta { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; font-size: 14px; font-weight: 800; color: var(--brand-lime); }
+
+/* fase: selesai */
+.pw-hero--after { background: linear-gradient(160deg, var(--brand-lime-soft), var(--surface-card) 70%); }
+.pw-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pw-stats div { padding: 10px 4px; border-radius: 14px; background: var(--surface-card); border: 1px solid var(--surface-border); display: flex; flex-direction: column; align-items: center; }
+.pw-stats b { font-size: 20px; font-weight: 900; }
+.pw-stats small { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); text-align: center; }
+
+/* serah-terima di halaman sukses */
+.pw-handoff { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: linear-gradient(155deg, #0b1e46 0%, #102a5c 100%); color: #fff; box-shadow: 0 10px 26px rgba(10, 26, 60, .2); }
+.pw-handoff .pw-eyebrow { background: var(--brand-lime); color: #0a1a3c; }
+.pw-handoff strong { font-size: 19px; font-weight: 900; line-height: 1.2; }
+.pw-handoff p { margin: 0; font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.8); }
+.pw-handoff small { font-size: 12px; color: rgba(255,255,255,.65); text-align: center; }
+.pw-ho-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pw-ho-chips span { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.14); }
+
+/* sheet Bantu Sasa */
+.pw-sheet { display: flex; flex-direction: column; gap: 10px; }
+.pw-sheet-note { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.4; background: var(--status-warn-soft); color: var(--status-warn); }
+.pw-sheet-note svg { flex: none; margin-top: 2px; }
+.pw-sheet .sheet-option { text-align: left; }
+.pw-sheet .opt-text { display: flex; flex-direction: column; gap: 2px; }
+.pw-sheet .opt-text small { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); font-weight: 500; }
