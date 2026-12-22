@@ -61,7 +61,7 @@ const DP={
  dpToggle(){const p=S.dp,now=new Date();p.wheel=!p.wheel;p.dir='';if(!p.wheel&&p.y*12+p.m<now.getFullYear()*12+now.getMonth())p.m=now.getMonth();dpDraw();},
  dpSpin(d,el){el.parentElement.scrollTo({top:+d.v*ROW,behavior:'smooth'});},
  dpDay(d){const p=S.dp,v=d.v;p.dir='';
-  if(p.mode==='start'||!p.start||v<p.start){p.start=v;if(p.end&&p.end<v)p.end='';p.mode='end';}else p.end=v;
+  if(p.mode==='start'||!p.start||v<p.start){p.start=v;if(p.end&&p.end<v)p.end='';p.mode='end';if(S.form.tpl)p.end=addDays(v,S.form.tn-1);}else p.end=v;
   dpDraw();},
  dpApply(){S.form.start=S.dp.start;S.form.end=S.dp.end;closeSheet();refresh();}
 };

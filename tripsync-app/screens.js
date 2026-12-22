@@ -65,11 +65,13 @@ V.trips=()=>{const list=S.order.map(i=>S.trips[i]).filter(Boolean);return page(h
   :`<div class="card">${empty('route','Belum ada trip','Buat trip pertamamu, lalu ajak squad lewat link.')}</div>`}
  ${S.invite==='open'?`<div class="caps">Undangan</div><div class="card stack"><div class="row">${flags(['th'],32)}<span class="grow"><span class="t-body b" style="display:block">Liburan Bangkok</span><span class="t-cap c2">Dari Yoga · 14–18 Jan 2027 · 3 anggota</span></span></div>
    <div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="invite" data-v="no">Tolak</button><button class="es-btn es-pri" data-act="invite" data-v="yes">Gabung</button></div></div>`:''}
+ <button class="card row" style="text-align:left" data-act="go" data-to="tpl" data-id="UMRAH9">${ib('copy')}<span class="grow"><span class="t-body b" style="display:block">Punya link template?</span><span class="t-cap c2">Pakai itinerary dari penyelenggara atau teman. Contoh: Umrah 9 Hari.</span></span>${ic(P.chev,'#8a92a6',18)}</button>
  <div class="caps">Selesai</div>
  <button class="card row" style="text-align:left" data-act="go" data-to="recap" data-id="sg">${flags(['sg'],32)}<span class="grow"><span class="t-body b" style="display:block">Weekend Singapura</span><span class="t-cap c2">7–9 Nov 2026 · 4 anggota · 86 foto</span></span><span class="link t-foot">Lihat recap</span></button>`,
  bp(ic(P.plus,'#fff',20,2.6)+'Buat trip baru','data-act="newTrip"'));};
 
-V.create=()=>{const f=S.form;return page(hdr('Buat trip'),`
+V.create=()=>{const f=S.form;const tp=f.tpl&&tpls()[f.tpl];return page(hdr(tp?'Trip dari template':'Buat trip'),`
+ ${tp?note('Itinerary <b>'+esc(tp.name)+'</b> ('+f.tn+' hari, '+tplEv(tp)+' kegiatan) ikut tersalin. Pilih tanggal berangkat, semua hari bergeser otomatis.',P.copy):''}
  <div class="t-sub c2">Beri nama trip, pilih negara tujuan, dan tanggalnya. Kamu otomatis menjadi host.</div>
  ${field('Nama trip','form.name',f.name,'maxlength="40"')}
  <div class="field"><label>Negara tujuan</label><div class="row" style="flex-wrap:wrap;gap:8px">${[...POPULER,...f.countries.filter(c=>!POPULER.includes(c))].map(c=>`<button class="selchip ${f.countries.includes(c)?'on':''}" data-act="country" data-v="${c}">${flags([c],18)}${CN[c]}</button>`).join('')}<button class="selchip" style="border-style:dashed;color:var(--link-strong)" data-act="openCountries">${ic(P.search,'#0072b1',16)}Cari negara lain</button></div></div>
@@ -132,7 +134,7 @@ V.join=()=>{const t=S.trips.jpkr;const has=t.esim.Y!=='none';return page(hdr('Ga
 
 /* ---------- Trip (5 tab) ---------- */
 V.trip=()=>{const t=T();const body={plan:tabPlan,explore:tabExplore,map:tabMap,moment:tabMoment,squad:tabSquad}[S.tab](t);
- return page(hdr(esc(t.name),`<button class="back" data-act="go" data-to="ready" aria-label="Kesiapan eSIM">${ic(P.sim,'#fff',20)}</button>`),
+ return page(hdr(esc(t.name),`<button class="back" data-act="sheet" data-s="tplshare" aria-label="Bagikan sebagai template">${ic(P.share,'#fff',19)}</button><button class="back" data-act="go" data-to="ready" aria-label="Kesiapan eSIM">${ic(P.sim,'#fff',20)}</button>`),
  `${S.tab==='plan'?`<div class="trip-hero cv${t.cover}" data-act="go" data-to="ready"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(t)}</span><span class="t-cap">· ${nDays(t)} hari</span></div><div class="row">${avs(joined(t))}<span class="grow"></span><span class="t-cap b">${readyN(t)}/${t.members.length} siap eSIM</span></div><div class="es-bar dark"><i style="width:${readyN(t)/t.members.length*100}%"></i></div></div>`:''}
  <div class="tabs">${[['plan','Rencana'],['explore','Jelajah'],['map','Peta'],['moment','Momen'],['squad','Squad']].map(x=>`<button class="${S.tab===x[0]?'on':''}" data-act="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
  ${body.html}`,body.bar||'');};
