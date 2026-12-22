@@ -177,3 +177,20 @@ body.native .tchips{padding-left:0;gap:6px}
 .days .addday{min-width:52px;border-style:dashed;color:var(--link-strong);font-size:20px;line-height:20px;padding:6px 12px}
 .days .addday small{font-size:11px;font-weight:700;color:var(--link-strong);line-height:14px}
 .banner .link{margin-left:auto;flex:none}
+
+/* riwayat lokasi, baterai, Home Crew */
+.map .trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.map .trail line{stroke:var(--primary);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.map .tdot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;border:2.5px solid var(--primary);z-index:1}
+.pin.ghost{opacity:.85}
+.pin.ghost .av{outline:3px dashed rgba(0,137,208,.55);outline-offset:2px}
+.tls{display:flex;flex-direction:column}
+.tl{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}
+.tl:first-child{border-top:0}
+.tl .tm{width:84px;flex:none;font-size:13px;font-weight:800;color:var(--ink);padding-top:1px}
+.tl.gap .t-sub{color:var(--warning)}
+.batw{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.bat{position:relative;display:block;width:30px;height:15px;border:2px solid #8a92a6;border-radius:5px;padding:1px;box-sizing:border-box}
+.bat::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:6px;border-radius:0 2px 2px 0;background:#8a92a6}
+.bat i{display:block;height:100%;border-radius:2px;background:var(--success)}
+.bat.low i{background:var(--error)}

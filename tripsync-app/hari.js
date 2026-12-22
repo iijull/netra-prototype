@@ -58,7 +58,6 @@ const HARI_A={
   const all=sel.length>=t.members.length;if(all){if(t.only)delete t.only[w.day];}else{(t.only=t.only||{})[w.day]=sel;}
   logUpdate(t,`mengubah peserta Hari ${w.day}: ${whoNames(t,sel)}`,all?undefined:sel);
   closeSheet();refresh();toast('Peserta Hari '+w.day+' diperbarui.');},
- viewAs(d){S.me=d.id;S.day=1;refresh();toast('Sekarang melihat sebagai '+PEOPLE[d.id].n+'.');},
  editDates(){if(!canPlan())return;const t=T();S.form={edit:t.id,name:t.name,countries:t.countries,cover:t.cover,start:t.start,end:t.end};A.openDates({v:'start'});},
  trimYes(){const z=S.trim,t=T();const gone=Object.keys(t.days).map(Number).filter(d=>d>z.n);commitDates(t,z.ns,z.ne,z.n,z.old,gone);},
  ackUpdate(d){(S.seen=S.seen||{})[d.k]=true;refresh();}

@@ -59,12 +59,12 @@ const A={
  closeSheet(){closeSheet();},
  closeToast(d){closeSheet();toast(d.msg);},
  sheet(d){openSheet(d.s,{id:d.id});},
- newTrip(d){S.form={name:'',countries:[],start:'2027-01-14',end:'2027-01-18',cover:1};S.squadAgain=!!d.squad;if(d.squad){S.form.name='Trip squad berikutnya';S.form.countries=['jp'];}push('create');},
+ newTrip(d){S.form={name:'',countries:[],start:'2027-01-14',end:'2027-01-18',cover:1,mode:'tour'};S.squadAgain=!!d.squad;if(d.squad){S.form.name='Trip squad berikutnya';S.form.countries=['jp'];}push('create');},
  country(d){const c=S.form.countries,i=c.indexOf(d.v);i<0?c.push(d.v):c.splice(i,1);refresh();},
  openCountries(){S.cq='';push('countries');},
  cover(d){S.form.cover=+d.v;refresh();},
  createTrip(){if(!createOk())return;const id='t'+Date.now();const f=S.form,me=S.me;const members=S.squadAgain?[me,...['R','D','B','S','Y'].filter(k=>k!==me)]:[me];
-  S.trips[id]={id,name:f.name.trim(),countries:[...f.countries],start:f.start,end:f.end,cover:f.cover,host:me,co:[],members,pending:members.slice(1),share:Object.fromEntries(members.map(k=>[k,'off'])),esim:Object.fromEntries(members.map(k=>[k,'none'])),days:{},props:[],moments:[],important:[]};
+  S.trips[id]={id,name:f.name.trim(),countries:[...f.countries],start:f.start,end:f.end,cover:f.cover,host:me,hostMode:f.mode==='remote'?'remote':'tour',guests:[],co:[],members,pending:members.slice(1),share:Object.fromEntries(members.map(k=>[k,'off'])),esim:Object.fromEntries(members.map(k=>[k,'none'])),days:{},props:[],moments:[],important:[]};
   if(f.tpl&&tpls()[f.tpl]){S.trips[id].days=cloneDays(tpls()[f.tpl].days,nDays(S.trips[id]));}
   S.order.unshift(id);S.tid=id;S.tab='plan';S.day=1;S.stack=S.stack.filter(r=>!['create','recap','tpl'].includes(r.n));push('invitePage');if(f.tpl)toast('Itinerary dari template tersalin ke trip barumu.');},
  copyLink(){navigator.clipboard?.writeText('netra.app/t/JPKR7H2Q').catch(()=>{});toast('Link undangan disalin.');},
@@ -118,7 +118,7 @@ const A={
    S.stack=S.stack.filter(r=>!['packs','checkout','paying'].includes(r.n));S.stack.push({n:'done'});animating=false;render('push');setTimeout(confetti,250);island(g?'Hadiah terkirim':'Pembayaran berhasil');},1500);},
  afterBuy(){pop();}
 };
-Object.assign(A,DP,PLANNER,TPLA,HARI_A);
+Object.assign(A,DP,PLANNER,TPLA,HARI_A,PERAN_A);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=A[t.dataset.act];if(!f)return;if(animating&&!['reset','flow'].includes(t.dataset.act))return;f(t.dataset,t);});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sc=r.width/b.offsetWidth||1,sp=document.createElement('span');sp.className='ripple';sp.style.width=sp.style.height=s/sc+'px';sp.style.left=((e.clientX-r.left)/sc-s/sc/2)+'px';sp.style.top=((e.clientY-r.top)/sc-s/sc/2)+'px';b.appendChild(sp);setTimeout(()=>sp.remove(),650);});
 

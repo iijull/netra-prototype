@@ -13,7 +13,7 @@ const dt=s=>new Date(s+'T00:00:00');
 const nDays=t=>Math.max(1,Math.round((dt(t.end)-dt(t.start))/864e5)+1);
 const range=t=>{const a=dt(t.start),b=dt(t.end);return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MON[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]} ${b.getFullYear()}`;};
 const dayDate=(t,i)=>{const d=dt(t.start);d.setDate(d.getDate()+i-1);return d;};
-const readyN=t=>t.members.filter(k=>t.esim[k]==='ok').length;
+const readyN=t=>crew(t).filter(k=>t.esim[k]==='ok').length;
 
 const hdr=(title,right='')=>`<div class="status-pad"></div><div class="hdr"><button class="back" data-act="back" aria-label="Kembali">${ic(P.back,'#fff',22,2.4)}</button><div class="title">${title}</div>${right}</div>`;
 const page=(head,body,bottom='')=>`${head}<div class="scroll"><div class="pad stack">${body}</div><div style="height:16px"></div></div>${bottom?`<div class="bottombar">${bottom}</div>`:''}`;
@@ -60,8 +60,8 @@ V.trips=()=>{const list=S.order.map(i=>S.trips[i]).filter(Boolean);return page(h
  <div class="caps">Trip berjalan &amp; akan datang</div>
  ${list.length?list.map(t=>`<div class="trip-hero cv${t.cover}" data-act="openTrip" data-id="${t.id}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div>
    <div class="t-title2">${esc(t.name)}</div><div class="t-foot" style="opacity:.9">${range(viewOf(t))} · ${t.countries.length} negara</div>
-   <div class="row">${avs(joined(t))}<span class="grow"></span><span class="t-cap b">${t.host===S.me?'Kamu host':'Host: '+PEOPLE[t.host].n}</span></div>
-   <div class="row t-cap b" style="gap:6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14)">${ic(P.check,'#a4ea6b',15,3)}${readyN(t)} dari ${t.members.length} anggota sudah siap eSIM</div></div>`).join('')
+   <div class="row">${avs(joined(t).filter(k=>!remote(t,k)))}<span class="grow"></span><span class="t-cap b">${t.host===S.me?'Kamu '+roleOf(t,t.host):roleOf(t,t.host)+': '+PEOPLE[t.host].n}</span></div>
+   <div class="row t-cap b" style="gap:6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14)">${ic(P.check,'#a4ea6b',15,3)}${readyN(t)} dari ${crew(t).length} anggota sudah siap eSIM</div></div>`).join('')
   :`<div class="card">${empty('route','Belum ada trip','Buat trip pertamamu, lalu ajak squad lewat link.')}</div>`}
  ${S.invite==='open'?`<div class="caps">Undangan</div><div class="card stack"><div class="row">${flags(['th'],32)}<span class="grow"><span class="t-body b" style="display:block">Liburan Bangkok</span><span class="t-cap c2">Dari Yoga · 14–18 Jan 2027 · 3 anggota</span></span></div>
    <div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="invite" data-v="no">Tolak</button><button class="es-btn es-pri" data-act="invite" data-v="yes">Gabung</button></div></div>`:''}
@@ -76,6 +76,7 @@ V.create=()=>{const f=S.form;const tp=f.tpl&&tpls()[f.tpl];return page(hdr(tp?'T
  ${field('Nama trip','form.name',f.name,'maxlength="40"')}
  <div class="field"><label>Negara tujuan</label><div class="row" style="flex-wrap:wrap;gap:8px">${[...POPULER,...f.countries.filter(c=>!POPULER.includes(c))].map(c=>`<button class="selchip ${f.countries.includes(c)?'on':''}" data-act="country" data-v="${c}">${flags([c],18)}${CN[c]}</button>`).join('')}<button class="selchip" style="border-style:dashed;color:var(--link-strong)" data-act="openCountries">${ic(P.search,'#0072b1',16)}Cari negara lain</button></div></div>
  ${dateField()}
+ ${hostModeField(f)}
  <div class="field"><label>Warna sampul</label><div class="row" style="gap:10px">${[0,1,2,3,4].map(i=>`<button class="swatch cv${i} ${f.cover===i?'on':''}" data-act="cover" data-v="${i}" aria-label="Sampul ${i+1}">${f.cover===i?ic(P.check,'#fff',18,3):''}</button>`).join('')}</div></div>
  ${note('Sebagai host, kamu dapat menyusun itinerary, mengundang, dan mengatur anggota. Anggota dapat mengusulkan tempat.')}`,
  bp('Buat trip &amp; undang squad','data-act="createTrip" id="createBtn"',!createOk()));};
@@ -92,12 +93,12 @@ V.countries=()=>{const n=S.form.countries.length;return page(hdr('Pilih negara t
 const createOk=()=>S.form.name.trim()&&S.form.countries.length&&S.form.start&&S.form.end&&S.form.end>=S.form.start;
 
 V.invitePage=()=>{const t=T();return page(hdr('Undang squad'),`
- <div class="trip-hero cv${t.cover}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill">Kamu host</span></div><div class="t-title2">${esc(t.name)}</div><div class="t-foot">${range(t)}</div></div>
+ <div class="trip-hero cv${t.cover}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill">Kamu ${roleOf(t,t.host)}</span></div><div class="t-title2">${esc(t.name)}</div><div class="t-foot">${range(t)}</div></div>
  <div class="card stack"><div class="t-head">Bagikan link undangan</div>
   <div class="oid"><span class="t-sub b">netra.app/t/JPKR7H2Q</span><button class="copy" data-act="copyLink">${ic(P.copy,'#0089d0',14)}Salin</button></div>
   <div class="row" style="gap:8px"><button class="es-btn es-lime" data-act="sheet" data-s="wa">${ic(P.chat,'#0a1a3c',18)}WhatsApp</button><button class="es-btn es-soft" data-act="sheet" data-s="qr">${ic(P.qr,'#0072b1',18)}Kode QR</button></div>
   <div class="t-cap c2">Teman yang belum punya aplikasi NETRA akan diarahkan untuk mengunduhnya terlebih dahulu.</div></div>
- <div class="caps">Status undangan · ${joined(t).length}/${t.members.length} bergabung</div>
+ <div class="caps">Status undangan · ${joined(t).filter(k=>!remote(t,k)).length}/${crew(t).length} bergabung</div>
  <div class="list">${t.members.filter(k=>k!==t.host).map(k=>{const wait=t.pending.includes(k);return `<div class="li">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap ${wait?'c2':'cok'}">${wait?'Belum membuka link':'Bergabung'}</span></span>${wait?`<button class="link t-foot" data-act="toast" data-msg="Link dikirim ulang ke ${PEOPLE[k].n}.">Kirim ulang</button>`:ic(P.check,'#0e8a45',18,3)}</div>`;}).join('')||`<div class="li"><span class="t-sub c2">Belum ada yang diundang. Bagikan link di atas.</span></div>`}</div>`,
  bp('Lanjut ke trip','data-act="toTrip"'));};
 
@@ -133,9 +134,9 @@ V.join=()=>{const t=S.trips.jpkr;const has=t.esim.Y!=='none';return page(hdr('Ga
  bp('Gabung trip','data-act="doJoin"',!S.pick));};
 
 /* ---------- Trip (5 tab) ---------- */
-V.trip=()=>{const t=T();const body={plan:tabPlan,explore:tabExplore,map:tabMap,moment:tabMoment,squad:tabSquad}[S.tab](t);
+V.trip=()=>{const t=T();if(isGuest())return guestView(t);const body={plan:tabPlan,explore:tabExplore,map:tabMap,moment:tabMoment,squad:tabSquad}[S.tab](t);
  return page(hdr(esc(t.name),`<button class="back" data-act="sheet" data-s="tplshare" aria-label="Bagikan sebagai template">${ic(P.share,'#fff',19)}</button><button class="back" data-act="go" data-to="ready" aria-label="Kesiapan eSIM">${ic(P.sim,'#fff',20)}</button>`),
- `${S.tab==='plan'?`<div class="trip-hero cv${t.cover}" data-act="go" data-to="ready"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(viewOf(t))}</span><span class="t-cap">· ${visDays(t).length} hari</span></div><div class="row">${avs(joined(t))}<span class="grow"></span><span class="t-cap b">${readyN(t)}/${t.members.length} siap eSIM</span></div><div class="es-bar dark"><i style="width:${readyN(t)/t.members.length*100}%"></i></div></div>`:''}
+ `${S.tab==='plan'?`<div class="trip-hero cv${t.cover}" data-act="go" data-to="ready"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">${t.id==='jpkr'?'12 hari lagi':'Akan datang'}</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(viewOf(t))}</span><span class="t-cap">· ${visDays(t).length} hari</span></div><div class="row">${avs(joined(t).filter(k=>!remote(t,k)))}<span class="grow"></span><span class="t-cap b">${crew(t).length?readyN(t)+'/'+crew(t).length+' siap eSIM':'Belum ada peserta'}</span></div><div class="es-bar dark"><i style="width:${(crew(t).length?readyN(t)/crew(t).length*100:0)}%"></i></div></div>`:''}
  <div class="tabs">${[['plan','Rencana'],['explore','Jelajah'],['map','Peta'],['moment','Momen'],['squad','Squad']].map(x=>`<button class="${S.tab===x[0]?'on':''}" data-act="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
  ${body.html}`,body.bar||'');};
 
@@ -178,25 +179,26 @@ const WHERE={D:'Kaminarimon Gate',B:'Nakamise-dori',S:'Asakusa Station',R:'Hotel
 const DIST={D:'120 m',B:'240 m',S:'300 m',R:'650 m',Y:'1,2 km'};
 const mapBg=`<i class="park" style="left:55%;top:6%;width:30%;height:26%"></i><i class="park" style="left:6%;top:70%;width:24%;height:22%"></i><i class="blk" style="left:8%;top:6%;width:17%;height:18%"></i><i class="blk" style="left:38%;top:4%;width:12%;height:22%"></i><i class="blk" style="left:75%;top:36%;width:19%;height:18%"></i><i class="blk" style="left:36%;top:34%;width:16%;height:12%"></i><i class="river" style="left:-10%;top:66%;width:120%;height:17%"></i><i class="road" style="left:0;top:28%;width:100%;height:14px"></i><i class="road" style="left:0;top:52%;width:100%;height:10px"></i><i class="road" style="left:30%;top:0;width:15px;height:100%"></i><i class="road" style="left:72%;top:0;width:12px;height:100%;transform:rotate(-7deg)"></i>`;
 const meetPin=name=>`<i class="zone" style="left:57%;top:41%"></i><span class="mlabel dark" style="left:57%;top:56%">${ic(P.flag,'#a4ea6b',13)}<span class="mname">${name}</span></span>`;
-function modeOf(t,k){return t.pending.includes(k)?'off':t.share[k];}
+function modeOf(t,k){return remote(t,k)||t.pending.includes(k)?'off':t.share[k];}
 function destCard(t){const k=kumpul(t);if(!k)return note('Belum ada tujuan. Tambahkan kegiatan di tab Rencana.',P.flag);
  return `<div class="card row">${ib('flag',1)}<span class="grow" style="min-width:0"><span class="t-cap c2" style="display:block">Tujuan sekarang${k.manual?' · diganti manual':''}</span><span class="t-sub b" style="display:block">${k.n}</span><span class="t-cap c2">Hari ${k.day} · ${k.t}${k.a!==k.n?' · '+k.a:''}</span>${k.waiting?`<span class="t-cap" style="display:block;color:var(--warning)">Tempat “${k.waiting}” belum diisi.</span>`:''}</span>${canPlan()?'<button class="mini" data-act="changeGoto">Ganti</button>':''}</div>`;}
 function tabMap(t){
  if(t.id!=='jpkr')return {html:`${kumpul(t)?destCard(t):''}<div class="card">${empty('pin','Peta aktif saat trip berjalan','Posisi squad muncul setelah anggota bergabung dan memilih cara berbagi lokasi.')}</div>`};
- const me=S.me,mine=modeOf(t,me);const mem=joined(t);const cnt=m=>mem.filter(k=>modeOf(t,k)===m).length;
+ const me=S.me,mine=modeOf(t,me);const mem=joined(t).filter(k=>!remote(t,k));const hk=isHost()?histKey(t):null;const cnt=m=>mem.filter(k=>modeOf(t,k)===m).length;
  const pins=mem.map(k=>{const m=modeOf(t,k);const chk=S.checkin[k];if(m==='off'&&k!==me)return '';
-  const tg=k===me?'Kamu':m==='live'?DIST[k]:chk||'13.20';
+  const tg=k===me?'Kamu':k===t.host?'Tour Leader':m==='live'?DIST[k]:chk||'13.20';
   return `<span class="pin ${k===me?'me':''} ${m==='checkin'&&k!==me?'old':''}" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${av(k)}<span class="tg">${tg}</span></span>`;}).join('');
- const banner=mine==='live'?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.target,'#0e8a45',16)}Kamu pakai Live · posisimu diperbarui otomatis</div>`
+ const banner=remote(t,me)?`<div class="es-note" style="background:var(--primary-soft);color:var(--link-strong)">${ic(P.eyeOff,'#0072b1',16)}Kamu Remote Host · posisimu tidak dibagikan</div>`:mine==='live'?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.target,'#0e8a45',16)}Kamu pakai Live · posisimu diperbarui otomatis</div>`
   :mine==='checkin'?(S.checkin[me]?`<div class="es-note" style="background:var(--success-soft);color:var(--success)">${ic(P.check,'#0e8a45',16,3)}Kamu check-in pukul ${S.checkin[me]}</div>`:`<div class="ts-banner" style="gap:10px"><div><div class="t-head">Kamu belum check-in</div><div class="t-cap" style="opacity:.8">Posisimu baru dibagikan setelah tombol ditekan.</div></div><button class="es-btn es-lime" data-act="checkin">${ic(P.pin,'#0a1a3c',18)}Check-in di sini</button></div>`)
   :`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.eyeOff,'#b25e00',16)}<span class="grow">Lokasimu tidak dibagikan</span><button class="link t-foot" data-act="tab" data-v="squad">Ubah</button></div>`;
  return {html:`<div class="t-cap b c2">${cnt('live')} Live · ${cnt('checkin')} Check-in · ${cnt('off')} tidak berbagi</div>
  ${banner}
  ${destCard(t)}
- <div class="map">${mapBg}${kumpul(t)?meetPin(kumpul(t).n):''}${pins}</div>
+ <div class="map">${mapBg}${kumpul(t)?meetPin(kumpul(t).n):''}${pins}${hk?trailSvg(t,hk,hs().ago)+ghost(t,hk,hs().ago):''}</div>
+ ${hk?histCard(t,hk):''}
  <div class="list">${mem.filter(k=>k!==me).map(k=>{const m=modeOf(t,k);return `<div class="li">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2">${m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi'}</span></span><span class="t-cap c3 b">${m==='live'?'baru saja':m==='checkin'?(S.checkin[k]||'13.20'):'—'}</span></div>`;}).join('')}</div>
  <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="toast" data-msg="Permintaan check-in dikirim ke squad.">${ic(P.flag,'#0072b1',16)}Minta squad check-in</button>`,
- bar:`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="goWay">${ic(P.nav,'#fff',18)}Ke titik kumpul</button></div>`};}
+ bar:remote(t,me)?'':`<div class="row" style="gap:8px"><button class="es-btn" style="height:56px;background:var(--ink);color:#fff" data-act="sheet" data-s="lost">${ic(P.alert,'#fff',18)}Aku nyasar</button><button class="es-btn es-pri" style="height:56px" data-act="goWay">${ic(P.nav,'#fff',18)}Ke titik kumpul</button></div>`};}
 
 function tabMoment(t){return {html:t.moments.length?`
  <div class="row"><span class="caps grow">${t.id==='jpkr'?'Hari 1 · Minggu, 20 Des · Tokyo':'Momen squad'}</span>${t.id==='jpkr'?'<button class="link t-foot" data-act="go" data-to="recap" data-id="jpkr">Contoh recap ›</button>':''}</div>
@@ -206,23 +208,12 @@ function tabMoment(t){return {html:t.moments.length?`
  bar:bp(ic(P.camera,'#fff',20)+'Unggah momen','data-act="sheet" data-s="upload"')};}
 
 const ML={live:'Live',checkin:'Check-in',off:'Tidak berbagi'};
-function tabSquad(t){const me=S.me;return {html:`
- <div class="list">${t.members.map(k=>{const wait=t.pending.includes(k);const role=k===t.host?'Host':t.co.includes(k)?'Co-host':'Anggota';
-  return `<button class="li" ${isHost()&&k!==me?`data-act="sheet" data-s="member" data-id="${k}"`:k!==me&&!wait?`data-act="call" data-id="${k}"`:''}>${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${nm(k)}</span><span class="t-cap c2">${wait?'Diundang · belum membuka link':role+' · '+ML[t.share[k]]}</span></span>${k===t.host?'<span class="pill warn">Host</span>':ic(isHost()?P.chev:P.phone,'#8a92a6',18)}</button>`;}).join('')}</div>
- <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="copyLink">${ic(P.link,'#0072b1',16)}Salin link undangan</button>
- <div class="caps">Privasi lokasi kamu</div>
- <div class="list">${[['live','Live','Posisi diperbarui otomatis selama trip berlangsung'],['checkin','Check-in saja','Posisi hanya dibagikan saat kamu menekan Check-in'],['off','Jeda berbagi lokasi','Squad tidak melihat posisimu']].map(o=>`<button class="li" data-act="share" data-v="${o[0]}"><span class="grow"><span class="t-sub b" style="display:block">${o[1]}</span><span class="t-cap c2">${o[2]}</span></span><span class="radio ${t.share[me]===o[0]?'on':''}"></span></button>`).join('')}</div>
- ${note('Lokasi hanya terlihat oleh anggota trip ini dan berhenti dibagikan otomatis saat trip selesai.',P.lock)}
- ${t.id==='jpkr'?`<div class="caps">Demo prototype · lihat sebagai</div><div class="row" style="flex-wrap:wrap;gap:8px">${['R','D','B','S'].map(k=>`<button class="selchip ${S.me===k?'on':''}" data-act="viewAs" data-id="${k}">${PEOPLE[k].n}</button>`).join('')}</div>`:''}
- ${t.id==='jpkr'&&!t.pending.includes('Y')?`<button class="card row" style="text-align:left;border-style:dashed" data-act="switchMe">${ib('users',1)}<span class="grow"><span class="t-sub b" style="display:block">Demo: lihat sebagai ${me==='R'?'Yoga (anggota)':'Raka (host)'}</span><span class="t-cap c2">Hanya untuk prototype</span></span></button>`:''}`,
- bar:`<button class="btn" style="background:var(--error-soft);color:var(--error)" data-act="sheet" data-s="leave">${ic(P.out,'#d92d2d',18)}Keluar dari trip</button>`};}
-
 /* ---------- Rencana ---------- */
 const ESIM={ok:['eSIM terpasang','cok'],bought:['Sudah beli · belum dipasang',''],gift:['Hadiah terkirim · belum dipasang',''],none:['Belum punya eSIM untuk trip ini','c2']};
-V.ready=()=>{const t=T();const buyer=t.members.find(k=>k!==S.me&&t.esim[k]==='none');return page(hdr('Kesiapan squad'),`
- <div class="es-hero"><div class="es-big">${readyN(t)} dari ${t.members.length} anggota siap</div><div class="t-foot">Pastikan semua sudah punya eSIM untuk ${new Intl.ListFormat('id').format(t.countries.map(c=>CN[c]))} sebelum berangkat.</div><div class="es-bar dark"><i style="width:${readyN(t)/t.members.length*100}%"></i></div></div>
+V.ready=()=>{const t=T();const buyer=crew(t).find(k=>k!==S.me&&t.esim[k]==='none');return page(hdr('Kesiapan squad'),`
+ <div class="es-hero"><div class="es-big">${crew(t).length?readyN(t)+' dari '+crew(t).length+' anggota siap':'Belum ada peserta'}</div><div class="t-foot">Pastikan semua sudah punya eSIM untuk ${new Intl.ListFormat('id').format(t.countries.map(c=>CN[c]))} sebelum berangkat.</div><div class="es-bar dark"><i style="width:${(crew(t).length?readyN(t)/crew(t).length*100:0)}%"></i></div></div>
  ${t.n0&&nDays(t)>t.n0?note('Trip diperpanjang jadi '+nDays(t)+' hari (awalnya '+t.n0+'). Cek masa aktif eSIM tiap anggota. Paket yang lebih pendek dari trip perlu diperpanjang.',P.alert):''}
- <div class="list">${t.members.map(k=>{const st=t.esim[k]||'none';let r='';
+ <div class="list">${crew(t).map(k=>{const st=t.esim[k]||'none';let r='';
   if(st==='ok')r=ic(P.check,'#0e8a45',18,3);
   else if(k===S.me)r=st==='none'?`<button class="mini pri" data-act="buyStart" data-for="self">Beli eSIM</button>`:`<button class="mini" data-act="installed">Sudah pasang</button>`;
   else if(st==='none')r=`<button class="mini lime" data-act="buyStart" data-for="${k}">${ic(P.gift,'#0a1a3c',15)}Belikan</button>`;
@@ -350,6 +341,7 @@ SH.lost=()=>({title:'Beri tahu squad kalau kamu nyasar?',sub:'Squad mendapat not
 SH.member=p=>{const k=p.id,t=T(),wait=t.pending.includes(k),co=t.co.includes(k);return {title:PEOPLE[k].n,sub:wait?'Belum membuka link':co?'Co-host · dapat mengatur itinerary dan titik kumpul':'Anggota · dapat mengusulkan tempat',body:`<div class="list">
  ${wait?li('link','Kirim ulang undangan','Lewat WhatsApp',`data-act="closeToast" data-msg="Link dikirim ulang ke ${PEOPLE[k].n}."`):li('phone','Telepon','Nomor yang diisi saat bergabung',`data-act="call" data-id="${k}"`)}
  ${wait?'':li('star',co?'Cabut peran co-host':'Jadikan co-host','Co-host dapat mengatur itinerary dan titik kumpul',`data-act="co" data-id="${k}"`)}
+ ${wait?'':li('users','Undang Home Crew untuk '+PEOPLE[k].n,'Keluarga yang memantau '+PEOPLE[k].n+' dari rumah','data-act="crewFor2" data-id="'+k+'"')}
  ${li('out','Keluarkan dari trip','Tidak bisa lagi melihat itinerary dan peta',`data-act="kick" data-id="${k}"`)}</div>`};};
 SH.leave=()=>{const t=T();const others=joined(t).filter(k=>k!==S.me);const host=isHost()&&others.length;if(host&&!others.includes(S.newHost))S.newHost=t.co.find(k=>others.includes(k))||others[0];
  return {title:'Keluar dari trip?',sub:host?'Kamu host. Pilih penggantimu terlebih dahulu.':'Kamu tidak bisa lagi melihat itinerary dan peta trip ini.',body:`<div class="stack">

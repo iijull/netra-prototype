@@ -36,7 +36,7 @@ const CN=Object.fromEntries(ISO.map(c=>[c.toLowerCase(),regionId.of(c)]));Object
 const POPULER=['jp','kr','sg','th','tw','my'];
 const ALIAS={gb:'uk inggris britain england',ae:'uae dubai abu dhabi',cn:'cina china',sa:'umroh haji',us:'usa amerika'};
 const cKey=c=>`${CN[c]} ${regionEn.of(c.toUpperCase())} ${ALIAS[c]||''}`.toLowerCase();
-const PEOPLE={R:{n:'Raka',c:'#0089d0'},D:{n:'Dinda',c:'#e8453c'},B:{n:'Bima',c:'#0ea672'},S:{n:'Sasa',c:'#e8890c'},Y:{n:'Yoga',c:'#6c47e8'}};
+const PEOPLE={R:{n:'Raka',c:'#0089d0'},D:{n:'Dinda',c:'#e8453c'},B:{n:'Bima',c:'#0ea672'},S:{n:'Sasa',c:'#e8890c'},Y:{n:'Yoga',c:'#6c47e8'},G:{n:'Gita',c:'#d6336c'},H:{n:'Hana',c:'#0d8a8a'},J:{n:'Joko',c:'#8a5a00'}};
 const idr=n=>'IDR '+n.toLocaleString('id-ID');
 const PLANS={
  jk5:{name:'Jepang · Korea Selatan',flags:['jp','kr'],cc:['jp','kr'],quota:'5 GB',days:10,price:129000,cov:'2 negara'},
@@ -82,6 +82,7 @@ const S0=()=>({
  stack:[{n:'home'}],me:'R',tid:'jpkr',tab:'plan',day:1,
  trips:{
   jpkr:{id:'jpkr',name:'Trip Jepang–Korea',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,host:'R',co:['D'],
+   hostMode:'tour',guests:[{k:'G',for:'B'}],
    members:['R','D','B','S','Y'],pending:['Y'],
    share:{R:'live',D:'live',B:'live',S:'checkin',Y:'off'},
    esim:{R:'ok',D:'ok',B:'ok',S:'bought',Y:'none'},
@@ -93,7 +94,7 @@ const S0=()=>({
  },
  order:['jpkr'],invite:'open',recapSg:false,
  likes:{},checkin:{},reminded:{},lost:false,
- form:{name:'Trip Jepang–Korea',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0},
+ form:{name:'Trip Jepang–Korea',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,mode:'tour'},
  who:{name:'Yoga',phone:'0812 0000 0000'},pick:null,
  buy:{for:'self',plan:'a10',e1:'',e2:'',agree:false},
  draft:null,find:null,ev:null,tw:null,shown:[],
