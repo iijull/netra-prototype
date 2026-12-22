@@ -220,9 +220,9 @@ export function renderBantuSheet(ICONS) {
    Pembeli hanya melihat pemakaian (sisa kuota, masa aktif, status pasang), tanpa lokasi atau aplikasi.
    Penerima diberi tahu dan bisa berhenti berbagi kapan saja. */
 const GIFTS = [
-  { id: 'yoga', name: 'Yoga', title: 'Japan · Korea Trip', total: 10, left: 10, days: 15, until: '4 Jan 2027', cover: 'Japan, South Korea', order: 'NTR-48213', since: 'just now', needsPaid: true },
-  { id: 'rafi', name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
-  { id: 'sasa', name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
+  { id: 'yoga', pkg: 'Japan · Korea eSIM', bg: '#ede9fe', countries: ['jp', 'kr'], daysTotal: 15, used: 0, name: 'Yoga', title: 'Japan · Korea Trip', total: 10, left: 10, days: 15, until: '4 Jan 2027', cover: 'Japan, South Korea', order: 'NTR-48213', since: 'just now', needsPaid: true },
+  { id: 'rafi', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
+  { id: 'sasa', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
 ];
 const giftPct = (g) => Math.round((g.left / g.total) * 100);
 export const giftById = (id) => GIFTS.find((g) => g.id === id);
@@ -267,18 +267,13 @@ export function esimCarousel(cards, hidden) {
     </div>`;
 }
 
-/* Sheet "Details": apa yang dilihat pembeli, dan hak penerima */
-export function renderGiftSheet(g, ICONS) {
-  const rows = [['Package', `${g.title} · ${g.total} GB`], ['Coverage', g.cover], ['Data left', `${g.left.toFixed(1)} GB of ${g.total} GB (${giftPct(g)}%)`], ['Valid until', `${g.until} · ${g.days} days left`], ['Status', 'Active'], ['Gifted', g.since], ['Order', g.order]];
-  return `
-    <div class="sheet-head">
-      <h1 id="sheet-title">${g.name}’s ${g.title}</h1>
-      <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
-    </div>
-    <div class="pw-sheet">
-      <div class="pw-gift-rows">${rows.map((r) => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div>
-      <p class="pw-sheet-note">${ICONS.shield}<span>You can only see data left, validity and install status. Never location or the apps ${g.name} uses. ${g.name} is told this on their eSIM and can stop sharing anytime.</span></p>
-      <p class="pw-sheet-note">${ICONS.bell}<span>We’ll alert you when ${g.name} is down to 20% data, or if the eSIM is still not installed the day before departure.</span></p>
-      <button type="button" class="btn btn--lime btn--full" data-action="pw-gift-topup" data-gift="${g.id}">${ICONS.plus} Top up for ${g.name}</button>
-    </div>`;
+/* Bentuk eSIM penuh untuk halaman usage yang sama dengan eSIM sendiri */
+export function giftEsim(id) {
+  const g = giftById(id);
+  if (!g) return null;
+  return {
+    id: `gift-${g.id}`, gift: true, giftId: g.id, topupAction: 'pw-gift-topup',
+    name: g.pkg, label: `${g.name}’s ${g.title}`, labelBg: g.bg, countries: g.countries, primary: false, status: 'Active',
+    quotaTotalGB: g.total, quotaLeftGB: g.left, usedTodayMB: g.used, daysTotal: g.daysTotal, daysLeft: g.days, until: g.until,
+  };
 }
