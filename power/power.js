@@ -214,3 +214,87 @@ export function renderBantuSheet(ICONS) {
       </button>
     </div>`;
 }
+
+
+/* ================= eSIM deck di Home: eSIM sendiri + eSIM yang dibelikan untuk orang lain (maks 3 kartu) =================
+   Pembeli hanya melihat pemakaian (sisa kuota, masa aktif, status pasang), tanpa lokasi atau aplikasi.
+   Penerima diberi tahu dan bisa berhenti berbagi kapan saja. */
+const GIFTS = [
+  { id: 'yoga', name: 'Yoga', state: 'pending', plan: '10 GB · 15 days', trip: 'Japan · Korea', when: 'Gifted just now', needsPaid: true },
+  { id: 'rafi', name: 'Rafi', state: 'active', total: 10, left: 1.9, days: 3, until: '25 Dec 2026', since: 'Gifted 12 Dec' },
+  { id: 'sasa', name: 'Sasa', state: 'pending', plan: '10 GB · 15 days', trip: 'Japan · Korea', when: 'Gifted 18 Dec' },
+];
+const giftPct = (g) => (g.state === 'active' ? Math.round((g.left / g.total) * 100) : 0);
+const giftCritical = (g) => g.state === 'active' && (giftPct(g) <= 20 || g.days <= 1);
+export const giftById = (id) => GIFTS.find((g) => g.id === id);
+
+/* Urutan: kuota kritis paling depan, lalu eSIM sendiri, lalu hadiah belum dipasang. eSIM sendiri selalu ikut; total maksimal 3. */
+export function esimDeck(pw, ownPct) {
+  if (pw.gifts === false) return { order: ['own'], hidden: 0 };
+  const all = GIFTS.filter((g) => !g.needsPaid || pw.yoga === 'paid');
+  const score = (g) => (giftCritical(g) ? 3 : 1);
+  const picked = all.map((g, i) => ({ g, i, s: score(g) })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 2);
+  const items = [{ id: 'own', s: ownPct <= 20 ? 3 : 2, i: -1 }, ...picked.map((x) => ({ id: x.g.id, s: x.s, i: x.i }))];
+  items.sort((a, b) => b.s - a.s || a.i - b.i);
+  return { order: items.map((x) => x.id), hidden: all.length - picked.length };
+}
+
+export function renderGiftCard(g, ICONS, ring) {
+  const low = giftCritical(g);
+  const top = g.state === 'active'
+    ? `<div class="progress-ring-wrapper">
+         ${ring({ pct: giftPct(g), size: 64, thickness: 6, fillColor: low ? '#d97706' : '#0089d0', trackColor: '#e6ecf5' })}
+         <div class="progress-ring-content" aria-hidden="true">${giftPct(g)}%</div>
+       </div>`
+    : `<div class="pw-gift-ico" aria-hidden="true">${ICONS.gift}</div>`;
+  const badge = g.state === 'active'
+    ? (low ? '<span class="badge badge--warn">Running low</span>' : '<span class="badge badge--success">Active</span>')
+    : '<span class="badge badge--neutral">Not installed</span>';
+  const l1 = g.state === 'active' ? `${g.left.toFixed(1)} GB left of ${g.total} GB` : `${g.trip} · ${g.plan}`;
+  const l2 = g.state === 'active' ? `${ICONS.clock} ${g.days} days left · until ${g.until}` : `${ICONS.clock} ${g.when} · waiting for ${g.name}`;
+  const act = g.state === 'active'
+    ? `<button type="button" class="btn btn--lime btn--sm" data-action="pw-gift-topup" data-gift="${g.id}">${ICONS.plus} Top up for ${g.name}</button>`
+    : `<button type="button" class="btn btn--lime btn--sm" data-action="pw-gift-remind" data-gift="${g.id}">Remind ${g.name}</button>`;
+  return `
+    <section class="active-esim-card pw-gift-card" aria-label="eSIM for ${g.name}">
+      <div class="active-esim-top">
+        ${top}
+        <div class="active-esim-meta">
+          <div class="active-esim-title-row"><h3>${g.name}’s eSIM</h3>${badge}</div>
+          <p style="font-size:14px;color:var(--text-secondary)">${l1}</p>
+          <p style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:5px">${l2}</p>
+        </div>
+      </div>
+      <div class="active-esim-actions">
+        ${act}
+        <button type="button" class="btn btn--neutral btn--sm" data-action="pw-gift-detail" data-gift="${g.id}">Details</button>
+      </div>
+    </section>`;
+}
+
+export function esimCarousel(cards, hidden) {
+  if (cards.length < 2) return cards[0];
+  return `
+    <div class="pw-car pw-car--esim" role="region" aria-roledescription="carousel" aria-label="Your eSIMs">
+      <div class="pw-car-track">${cards.map((c, i) => `<div class="pw-slide" role="group" aria-label="eSIM ${i + 1} of ${cards.length}">${c}</div>`).join('')}</div>
+      <div class="pw-dots" role="tablist" aria-label="Choose eSIM">${cards.map((_, i) => `<button type="button" role="tab" class="pw-dot" aria-selected="${i === 0}" aria-label="eSIM ${i + 1}" data-action="pw-slide" data-i="${i}"></button>`).join('')}</div>
+      ${hidden > 0 ? `<button type="button" class="pw-seeall" data-action="go" data-target="my-esim">See all eSIMs (${cards.length + hidden})</button>` : ''}
+    </div>`;
+}
+
+/* Sheet "Details": apa yang dilihat pembeli, dan hak penerima */
+export function renderGiftSheet(g, ICONS) {
+  const rows = g.state === 'active'
+    ? [['Data left', `${g.left.toFixed(1)} GB of ${g.total} GB (${giftPct(g)}%)`], ['Valid until', `${g.until} · ${g.days} days left`], ['Status', 'Active']]
+    : [['Plan', `${g.plan} · ${g.trip}`], ['Status', 'Not installed yet'], ['Sent', g.when]];
+  return `
+    <div class="sheet-head">
+      <h1 id="sheet-title">${g.name}’s eSIM</h1>
+      <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
+    </div>
+    <div class="pw-sheet">
+      <div class="pw-gift-rows">${rows.map((r) => `<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div>
+      <p class="pw-sheet-note">${ICONS.shield}<span>You can only see data left, validity and install status. Never location or the apps ${g.name} uses. ${g.name} is told this on their eSIM and can stop sharing anytime.</span></p>
+      <p class="pw-sheet-note">${ICONS.bell}<span>We’ll alert you when ${g.name} is down to 20% data, or if the eSIM is still not installed the day before departure.</span></p>
+    </div>`;
+}

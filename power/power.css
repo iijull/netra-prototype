@@ -113,3 +113,15 @@
 .pw-mini-map .mp b { width: 16px; height: 16px; flex: none; }
 .pw-mini-map .mp b svg { width: 16px; height: 16px; display: block; }
 @media (prefers-reduced-motion: reduce) { .pw-dot { transition: none; } }
+
+/* eSIM deck */
+.pw-car--esim .pw-car-track { padding-bottom: 14px; }
+.pw-car--esim .pw-slide > .active-esim-card { width: 100%; }
+.pw-gift-ico { width: 64px; height: 64px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--brand-lime-soft); color: var(--text-ink); }
+.pw-gift-ico svg { width: 26px; height: 26px; }
+.pw-gift-card .btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-seeall { display: block; margin: 8px auto 0; font-size: 13px; font-weight: 800; color: var(--brand-primary-strong); text-decoration: underline; text-underline-offset: 2px; }
+.pw-gift-rows { display: grid; gap: 8px; }
+.pw-gift-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); font-size: 14px; }
+.pw-gift-rows small { color: var(--text-secondary); font-size: 13px; }
+html[data-theme="dark"] .pw-gift-ico { background: rgba(164,234,107,.16); color: var(--brand-lime); }
