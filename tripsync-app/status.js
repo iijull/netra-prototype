@@ -10,7 +10,7 @@ const stList=(t,k)=>(t.status||{})[k]||[];
 const stNow=(t,k)=>stList(t,k).filter(x=>x.a<1440).sort((a,b)=>a.a-b.a)[0]||null;
 const stAgo=a=>a<1?'baru saja':a<60?a+' menit lalu':a<1440?Math.round(a/60)+' jam lalu':'kemarin';
 const stCut=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
-const stBubble=(t,k)=>{const s=stNow(t,k);return s?`<span class="sbub ${s.a>=180?'old':''}"><span>${esc(stCut(s.text,44))}</span></span>`:'';};
+const stBubble=(t,k)=>{const s=stNow(t,k);return s?`<span class="sbub ${s.a>=180?'old':''}"><span>${esc(stCut(s.text,18))}</span></span>`:'';};
 const stLine=(t,k)=>{const s=stNow(t,k);return s?`<span class="stline ${s.a>=180?'old':''}">“${esc(s.text)}” · ${stAgo(s.a)}</span>`:'';};
 const isUmrah=t=>t.countries.includes('sa');
 function stChips(t,all){
