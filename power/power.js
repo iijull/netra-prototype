@@ -275,5 +275,6 @@ export function giftEsim(id) {
     id: `gift-${g.id}`, gift: true, giftId: g.id, topupAction: 'pw-gift-topup',
     name: g.pkg, label: `${g.name}’s ${g.title}`, labelBg: g.bg, countries: g.countries, primary: false, status: 'Active',
     quotaTotalGB: g.total, quotaLeftGB: g.left, usedTodayMB: g.used, daysTotal: g.daysTotal, daysLeft: g.days, until: g.until,
+    cover: g.cover, giftOrder: g.order, giftSince: g.since,
   };
 }

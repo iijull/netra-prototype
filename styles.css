@@ -5239,6 +5239,16 @@
     box-shadow: var(--glass-edge);
   }
 
+  /* ---- kontras: badge status & placeholder search di atas kaca/biru ---- */
+  html[data-theme="glass"] .search-trigger:not(.x):not(.y):not(.z):not(.w):not(.v) {
+    background: rgba(255, 255, 255, 0.82);
+    color: #4a5878;
+  }
+  html[data-theme="glass"] .badge--success { background: rgba(228, 249, 237, 0.96); color: #0a6b38; }
+  html[data-theme="glass"] .badge--warn { background: rgba(255, 241, 207, 0.96); color: #8a4a06; }
+  html[data-theme="glass"] .badge--danger { background: rgba(254, 228, 226, 0.96); color: #b42318; }
+  html[data-theme="glass"] .badge--blue { background: rgba(224, 242, 254, 0.96); color: #005c9e; }
+
   /* ---- hero / blue surfaces become tinted glass slabs ---- */
   html[data-theme="glass"] .home-hero {
     background:
