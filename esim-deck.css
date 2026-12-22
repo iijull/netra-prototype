@@ -1,0 +1,24 @@
+/* eSIM deck (Home) */
+.ed-sheet { display: flex; flex-direction: column; gap: 10px; }
+.ed-sheet-note { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.4; background: var(--status-warn-soft); color: var(--status-warn); }
+.ed-sheet-note svg { flex: none; margin-top: 2px; }
+.ed-sheet .sheet-option { text-align: left; }
+.ed-sheet .opt-text { display: flex; flex-direction: column; gap: 2px; }
+.ed-sheet .opt-text small { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); font-weight: 500; }
+.ed-car { margin: 0 -16px; }
+.ed-car-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 2px 16px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ed-car-track::-webkit-scrollbar { display: none; }
+.ed-slide { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; display: flex; }
+.ed-dots { display: flex; justify-content: center; gap: 6px; padding-top: 6px; }
+.ed-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--text-tertiary); opacity: .4; transition: width .2s ease, background .2s ease; padding: 0; }
+.ed-dot[aria-selected="true"] { width: 20px; background: var(--brand-primary); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ed-dot { transition: none; } }
+.ed-car--esim .ed-car-track { padding-bottom: 14px; }
+.ed-car--esim .ed-slide > .active-esim-card { width: 100%; }
+.ed-gift-card .btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-gift-rows { display: grid; gap: 8px; }
+.ed-gift-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); font-size: 14px; }
+.ed-gift-rows small { color: var(--text-secondary); font-size: 13px; }
+.ed-one { grid-template-columns: 1fr !important; }
+.ed-gift-card { cursor: pointer; }
+.ed-gift-rows b { text-align: right; }
