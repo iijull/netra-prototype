@@ -3339,6 +3339,45 @@
     & .ts-avatar-stack i { border-color: #0e2452; }
   }
 
+  .ts-home-widget.is-teal { background: linear-gradient(155deg, #0a2b3b 0%, #0f4756 100%); }
+  .ts-home-widget.is-teal .ts-avatar-stack i { border-color: #0d3d4b; }
+
+  .ts-live-carousel { width: 100%; }
+  .ts-live-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 6px 10px 16px;
+    margin: -6px -10px -16px;
+    scroll-padding-inline: 10px;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+
+    &::-webkit-scrollbar { display: none; }
+    &.is-dragging { cursor: grabbing; }
+    & .ts-live-slide { flex: 0 0 100%; scroll-snap-align: start; box-shadow: 0 5px 12px rgba(10, 26, 60, 0.16); }
+  }
+  .ts-live-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+
+    & button {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border-radius: 99px;
+      background: var(--surface-border);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
+    }
+    & button.is-active { width: 18px; background: var(--brand-primary-strong); }
+  }
+  html[data-theme="dark"] .ts-live-dots button { background: #2a3857; }
+  html[data-theme="dark"] .ts-live-dots button.is-active { background: var(--dk-accent); }
+
   .ts-home-widget-top {
     width: 100%;
     display: flex;
