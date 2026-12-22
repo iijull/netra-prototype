@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="netra-build" content="261222010516">
   <title>NETRA — Prototype</title>
   <meta name="claude:search" content="One link with two clickable iPhone prototypes of the NETRA travel eSIM product: the NETRA 2027 V2 app (eSIM plans, vouchers, NETRA Card, TripSync group trips) and the NETRA Microsite embedded in a partner app (buy eSIM, compare plans, pay with QRIS/VA/card, top up)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,9 +54,40 @@
     <button type="button" class="theme-cycle" id="themeCycle" aria-label="Ganti tema (Default)" title="Ganti tema"><i></i></button>
   </header>
   <main class="views">
-    <iframe id="view-netra2027" title="NETRA 2027 V2 — aplikasi" src="netra.html?v=32"></iframe>
-    <iframe id="view-microsite" title="NETRA Microsite di aplikasi rekanan" data-src="microsite/index.html?v=13" hidden></iframe>
+    <iframe id="view-netra2027" title="NETRA 2027 V2 — aplikasi" src="netra.html?v=261222010516"></iframe>
+    <iframe id="view-microsite" title="NETRA Microsite di aplikasi rekanan" data-src="microsite/index.html?v=261222010516" hidden></iframe>
   </main>
+  <script>
+    /* Auto-update: bandingkan versi halaman ini dengan version.json (selalu diambil baru, tanpa cache).
+       Beda → buka ulang versi terbaru, jadi tim tidak perlu refresh paksa. */
+    (function () {
+      var m = document.querySelector('meta[name="netra-build"]');
+      var cur = m && m.content;
+      if (!cur || !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return; // hanya di GitHub Pages / lokal
+      var KEY = 'netra-auto-reload';
+      function go(build) { location.replace(location.pathname + '?v=' + build + location.hash); }
+      function pill(build) {
+        if (document.getElementById('updPill')) return;
+        var b = document.createElement('button');
+        b.id = 'updPill'; b.type = 'button'; b.textContent = 'Ada versi baru · Muat ulang';
+        b.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0a1a3c;color:#fff;font:800 13px "Nunito Sans",system-ui,sans-serif;padding:11px 18px;border-radius:999px;border:0;box-shadow:0 10px 30px rgba(10,26,60,.35);cursor:pointer';
+        b.addEventListener('click', function () { go(build); });
+        document.body.appendChild(b);
+      }
+      function check(auto) {
+        fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.build || j.build === cur) return;
+            if (auto && sessionStorage.getItem(KEY) !== j.build) { sessionStorage.setItem(KEY, j.build); go(j.build); }
+            else pill(j.build);
+          })
+          .catch(function () {});
+      }
+      check(true);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) check(false); });
+    })();
+  </script>
   <script>
     (function () {
       function apply(t) {
