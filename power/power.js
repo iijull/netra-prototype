@@ -42,6 +42,14 @@ export function renderPhaseDemo(pw) {
 /* Judul besar di header biru Home per fase */
 export function phaseHeadline(pw, signedIn) {
   if (!signedIn) return null;
+  if (pw.trips === 2) {
+    const two = {
+      soon: ['Dua trip,<br>tiga hari lagi', 'Geser untuk cek kesiapan tiap squad'],
+      live: ['Dua trip<br>lagi jalan', 'Geser untuk lihat tiap squad'],
+      after: ['Dua trip selesai,<br>sampai jumpa!', 'Kenangan kalian tersimpan di Momen'],
+    }[pw.phase];
+    if (two) return two;
+  }
   return {
     none: ['Where to<br>next?', '190+ negara · Satu trip, dari koneksi sampai pulang'],
     soon: ['Tiga hari lagi<br>ke Jepang–Korea', 'Cek kesiapan squad sebelum berangkat'],
@@ -51,16 +59,82 @@ export function phaseHeadline(pw, signedIn) {
 }
 
 /* Hero utama Home. Menggantikan banner promo TripMix dan widget Live TripSync lama */
-export function renderPhaseHero(pw, ICONS) {
-  switch (pw.phase) {
-    case 'none': return heroStart(ICONS);
-    case 'soon': return heroSoon(pw, ICONS);
-    case 'live': return heroLive(ICONS);
-    case 'after': return heroAfter(ICONS);
-    default: return '';
-  }
-}
+/* ---- Data trip untuk hero. Trip A = Jepang–Korea (jpkr), Trip B = Keluarga Bangkok (fam) ---- */
+const FAM = [
+  { k: 'H', n: 'Hana', c: '#0d8a8a' },
+  { k: 'R', n: 'Raka', c: '#0089d0' },
+  { k: 'J', n: 'Joko', c: '#8a5a00' },
+  { k: 'G', n: 'Gita', c: '#d6336c' },
+];
+const TRIPS = [
+  {
+    id: 'jpkr', name: 'Trip Jepang–Korea', squad: SQUAD.slice(0, 4), meta: '8 hari · 5 orang · TripMix 15 GB',
+    done: 3, total: 5, checks: [['eSIM TripMix kamu siap', 'Jepang + Korea · aktif otomatis saat mendarat'], ['Itinerary 8 hari tersusun', 'Hari 1: Asakusa · Senso-ji']],
+    pins: [['20%', '62%', '#0089d0', 'R'], ['52%', '40%', '#e8453c', 'D'], ['76%', '58%', '#0ea672', 'B']],
+    place: 'Kaminarimon Gate · 14.00', last: ['Bima', 'Lagi ngopi di Nakamise', '3 menit lalu'], next: 'Senso-ji · 14.00 · 3 Live, 1 Check-in',
+    dates: '20–27 Des 2026 · 5 orang', stats: [['8', 'hari'], ['6,4', 'GB terpakai'], ['23', 'momen'], ['11', 'Meeting Point']],
+  },
+  {
+    id: 'fam', name: 'Liburan Keluarga Bangkok', squad: FAM, meta: '5 hari · 4 orang · Thailand 10 GB',
+    done: 3, total: 4, checks: [['eSIM Thailand kamu siap', 'Aktif otomatis saat mendarat'], ['Itinerary 5 hari tersusun', 'Hari 1: Sukhumvit · Wat Pho']],
+    pins: [['26%', '56%', '#0d8a8a', 'H'], ['58%', '34%', '#8a5a00', 'J'], ['78%', '64%', '#d6336c', 'G']],
+    place: 'Wat Pho · 15.30', last: ['Joko', 'Lagi makan pad thai', '8 menit lalu'], next: 'Wat Pho · 15.30 · 3 Live, 1 Check-in',
+    dates: '20–24 Des 2026 · 4 orang', stats: [['5', 'hari'], ['2,1', 'GB terpakai'], ['14', 'momen'], ['6', 'Meeting Point']],
+  },
+];
+const tripsFor = (pw) => (pw.trips === 2 ? TRIPS : TRIPS.slice(0, 1));
 
+function heroSoon(t, ICONS) {
+  const pct = Math.round((t.done / t.total) * 100);
+  const row = (icon, ti, s) => `<li class="pw-ck pw-ck--ok"><span class="pw-ck-i">${icon}</span><span class="pw-ck-t"><b>${ti}</b><small>${s}</small></span></li>`;
+  return `
+    <section class="pw-hero pw-hero--soon" aria-label="Kesiapan ${t.name}">
+      <div class="pw-top">
+        <span class="pw-pill">H-3 · BERANGKAT</span>
+        ${avatars(t.squad)}
+      </div>
+      <h2>${t.name}</h2>
+      <p class="pw-meta">${t.meta}</p>
+      <div class="pw-prog" role="img" aria-label="${t.done} dari ${t.total} siap"><i style="width:${pct}%"></i></div>
+      <p class="pw-prog-t"><b>${t.done} dari ${t.total}</b> siap berangkat</p>
+      <ul class="pw-checks">
+        ${t.checks.map((c) => row(ICONS.check, c[0], c[1])).join('')}
+      </ul>
+      <button type="button" class="btn btn--primary btn--full" data-action="pw-open-trip" data-trip="${t.id}">Buka trip</button>
+    </section>`;
+}
+function heroLive(t, ICONS) {
+  return `
+    <button type="button" class="pw-hero pw-hero--live" data-action="pw-open-trip" data-trip="${t.id}" aria-label="Buka ${t.name}">
+      <div class="pw-top">
+        <span class="ts-live-pill"><i></i> LIVE TRIPSYNC · HARI 1</span>
+        ${avatars(t.squad)}
+      </div>
+      <strong class="pw-title">${t.name}</strong>
+      <div class="pw-mini-map" aria-hidden="true">
+        <svg viewBox="0 0 300 96" preserveAspectRatio="none"><path class="rd" d="M0 70 C60 60 90 30 150 44 S250 70 300 30"/><path class="rd r2" d="M40 96 C70 70 120 76 160 60"/></svg>
+        ${t.pins.map((p) => `<i class="pn" style="left:${p[0]};top:${p[1]};background:${p[2]}">${p[3]}</i>`).join('')}
+        <span class="mp"><b>${ICONS.compass}</b>${t.place}</span>
+      </div>
+      <div class="pw-lines">
+        <span><b>${t.last[0]}</b> “${t.last[1]}” · ${t.last[2]}</span>
+        <span><b>Berikutnya</b> ${t.next}</span>
+      </div>
+      <span class="pw-live-cta">Buka peta &amp; Meeting Point ${ICONS.chevronRight}</span>
+    </button>`;
+}
+function heroAfter(t) {
+  return `
+    <section class="pw-hero pw-hero--after" aria-label="Rekap ${t.name}">
+      <span class="pw-eyebrow">TRIP SELESAI</span>
+      <h2>${t.name}</h2>
+      <p class="pw-meta">${t.dates}</p>
+      <div class="pw-stats">
+        ${t.stats.map((s) => `<div><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}
+      </div>
+      <button type="button" class="btn btn--primary btn--full" data-action="pw-open-trip" data-trip="${t.id}">Lihat Momen &amp; rekap</button>
+    </section>`;
+}
 function heroStart(ICONS) {
   return `
     <section class="pw-hero pw-hero--start" aria-label="Mulai trip">
@@ -77,68 +151,26 @@ function heroStart(ICONS) {
     </section>`;
 }
 
-function heroSoon(pw, ICONS) {
-  const done = readyCount(), total = SQUAD.length, pct = Math.round((done / total) * 100);
-  const row = (cls, icon, t, s, btn = '') => `<li class="pw-ck pw-ck--${cls}"><span class="pw-ck-i">${icon}</span><span class="pw-ck-t"><b>${t}</b><small>${s}</small></span>${btn}</li>`;
+/* Carousel: satu trip = kartu biasa; dua trip atau lebih = geser horizontal + titik */
+function carousel(cards) {
+  if (cards.length < 2) return cards[0];
   return `
-    <section class="pw-hero pw-hero--soon" aria-label="Kesiapan trip">
-      <div class="pw-top">
-        <span class="pw-pill">H-3 · BERANGKAT</span>
-        ${avatars(SQUAD.slice(0, 4))}
-      </div>
-      <h2>Trip Jepang–Korea</h2>
-      <p class="pw-meta">8 hari · 5 orang · TripMix 15 GB</p>
-      <div class="pw-prog" role="img" aria-label="${done} dari ${total} siap"><i style="width:${pct}%"></i></div>
-      <p class="pw-prog-t"><b>${done} dari ${total}</b> siap berangkat</p>
-      <ul class="pw-checks">
-        ${row('ok', ICONS.check, 'eSIM TripMix kamu siap', 'Jepang + Korea · aktif otomatis saat mendarat')}
-        ${row('ok', ICONS.check, 'Itinerary 8 hari tersusun', 'Hari 1: Asakusa · Senso-ji')}
-      </ul>
-      <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="tripsync-trip">Buka trip</button>
-    </section>`;
+    <div class="pw-car" role="region" aria-roledescription="carousel" aria-label="Trip kamu">
+      <div class="pw-car-track">${cards.map((c, i) => `<div class="pw-slide" role="group" aria-label="Trip ${i + 1} dari ${cards.length}">${c}</div>`).join('')}</div>
+      <div class="pw-dots" role="tablist" aria-label="Pilih trip">${cards.map((_, i) => `<button type="button" role="tab" class="pw-dot" aria-selected="${i === 0}" aria-label="Trip ${i + 1}" data-action="pw-slide" data-i="${i}"></button>`).join('')}</div>
+    </div>`;
+}
+export function renderPhaseHero(pw, ICONS) {
+  const list = tripsFor(pw);
+  switch (pw.phase) {
+    case 'none': return heroStart(ICONS);
+    case 'soon': return carousel(list.map((t) => heroSoon(t, ICONS)));
+    case 'live': return carousel(list.map((t) => heroLive(t, ICONS)));
+    case 'after': return carousel(list.map((t) => heroAfter(t))) + `<button type="button" class="btn btn--secondary btn--full pw-next" data-action="go" data-target="tripmix">Rencanakan trip berikutnya dengan TripMix</button>`;
+    default: return '';
+  }
 }
 
-function heroLive(ICONS) {
-  return `
-    <button type="button" class="pw-hero pw-hero--live" data-action="go" data-target="tripsync-trip" aria-label="Buka trip berjalan">
-      <div class="pw-top">
-        <span class="ts-live-pill"><i></i> LIVE TRIPSYNC · HARI 1</span>
-        ${avatars(SQUAD.slice(0, 4))}
-      </div>
-      <strong class="pw-title">Trip Jepang–Korea</strong>
-      <div class="pw-mini-map" aria-hidden="true">
-        <svg viewBox="0 0 300 96" preserveAspectRatio="none"><path class="rd" d="M0 70 C60 60 90 30 150 44 S250 70 300 30"/><path class="rd r2" d="M40 96 C70 70 120 76 160 60"/></svg>
-        <i class="pn" style="left:20%;top:62%;background:#0089d0">R</i>
-        <i class="pn" style="left:52%;top:40%;background:#e8453c">D</i>
-        <i class="pn" style="left:76%;top:58%;background:#0ea672">B</i>
-        <span class="mp"><b>${ICONS.compass}</b>Kaminarimon Gate · 14.00</span>
-      </div>
-      <div class="pw-lines">
-        <span><b>Bima</b> “Lagi ngopi di Nakamise” · 3 menit lalu</span>
-        <span><b>Berikutnya</b> Senso-ji · 14.00 · 3 Live, 1 Check-in</span>
-      </div>
-      <span class="pw-live-cta">Buka peta &amp; Meeting Point ${ICONS.chevronRight}</span>
-    </button>`;
-}
-
-function heroAfter(ICONS) {
-  return `
-    <section class="pw-hero pw-hero--after" aria-label="Rekap trip">
-      <span class="pw-eyebrow">TRIP SELESAI</span>
-      <h2>Trip Jepang–Korea</h2>
-      <p class="pw-meta">20–27 Des 2026 · 5 orang</p>
-      <div class="pw-stats">
-        <div><b>8</b><small>hari</small></div>
-        <div><b>6,4</b><small>GB terpakai</small></div>
-        <div><b>23</b><small>momen</small></div>
-        <div><b>11</b><small>Meeting Point</small></div>
-      </div>
-      <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="tripsync-trip">Lihat Momen &amp; rekap</button>
-      <button type="button" class="btn btn--secondary btn--full" data-action="go" data-target="tripmix">Rencanakan trip berikutnya dengan TripMix</button>
-    </section>`;
-}
-
-/* Serah-terima di halaman sukses beli TripMix */
 export function renderTripHandoff(ICONS, tm) {
   const names = { jp: 'Jepang', sg: 'Singapura', kr: 'Korea', tw: 'Taiwan', my: 'Malaysia', th: 'Thailand', cn: 'Tiongkok', id: 'Indonesia' };
   const cs = (tm.countries.length ? tm.countries : ['jp', 'sg', 'kr']).map((c) => names[c] || c.toUpperCase());

@@ -135,7 +135,7 @@ else if(EMBED&&H0.startsWith('baru')){/* NETRA Power: buat trip baru, sudah teri
  const cs=(q.get('c')||'jp').split(',').filter(c=>CN[c]),n=Math.max(1,+(q.get('d')||5));
  A.newTrip({});const f=S.form,d0=new Date(2027,0,14),d1=new Date(2027,0,14+n-1),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  f.name='Trip '+cs.map(c=>CN[c]).join('–');f.countries=cs;f.start=iso(d0);f.end=iso(d1);render();}
-else if(EMBED){S.tid='jpkr';S.me='R';S.tab='plan';S.day=1;resetTo(H0==='trip'?[{n:'trips'},{n:'trip'}]:[{n:'trips'}]);}
+else if(EMBED){const tp=H0.startsWith('trip=')?H0.slice(5):'';S.tid=S.trips[tp]?tp:'jpkr';S.me='R';S.tab='plan';S.day=1;resetTo(H0==='trip'||tp?[{n:'trips'},{n:'trip'}]:[{n:'trips'}]);}
 else render();
 setTimeout(()=>$('#splash').classList.add('hide'),EMBED?0:1300);
 /* geser dari tepi kiri untuk kembali */

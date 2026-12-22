@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=261222083236">
-  <link rel="stylesheet" href="./power.css?v=261222083236">
+  <link rel="stylesheet" href="./styles.css?v=261222083841">
+  <link rel="stylesheet" href="./power.css?v=261222083841">
   <script>
     try {
       var q = new URLSearchParams(location.search).get('theme');
@@ -56,6 +56,11 @@
         <button type="button" data-action="pw-phase" data-phase="soon" aria-pressed="true">Akan datang</button>
         <button type="button" data-action="pw-phase" data-phase="live" aria-pressed="false">Sedang trip</button>
         <button type="button" data-action="pw-phase" data-phase="after" aria-pressed="false">Selesai</button>
+      </div>
+      <small class="pw-rail-sub">Jumlah trip · demo Home</small>
+      <div class="proto-seg pw-seg pw-seg--n">
+        <button type="button" data-action="pw-trips" data-n="1" aria-pressed="true">1 trip</button>
+        <button type="button" data-action="pw-trips" data-n="2" aria-pressed="false">2 trip bersamaan</button>
       </div>
     </div>
 
@@ -190,6 +195,6 @@
   <p class="visually-hidden">Screen reader announcements</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js?v=261222083236"></script>
+  <script type="module" src="./app.js?v=261222083841"></script>
 </body>
 </html>

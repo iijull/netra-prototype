@@ -13,10 +13,11 @@ export const TRIPSYNC_ENTRY = {
   'tripsync-lock': '#lock',    // Pengingat di layar kunci → peta
   'tripsync-new': '#baru',     // Power: buat trip baru, sudah terisi dari TripMix
 };
+export const setTripEntry = (id) => { TRIPSYNC_ENTRY['tripsync-trip'] = id && id !== 'jpkr' ? '#trip=' + id : '#trip'; };
 export const setNewTripHash = (h) => { TRIPSYNC_ENTRY['tripsync-new'] = h; };
 export const isTripSyncScreen = (screen) => Object.hasOwn(TRIPSYNC_ENTRY, screen);
 
-const SRC = 'tripsync-app/index.html?embed=1&v=261222083236';
+const SRC = 'tripsync-app/index.html?embed=1&v=261222083841';
 
 export function renderTripSyncEmbed(screen) {
   const hash = TRIPSYNC_ENTRY[screen] || '#trips';
