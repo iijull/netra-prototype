@@ -15,7 +15,7 @@
 .pw-eyebrow { align-self: flex-start; font-size: 10.5px; font-weight: 900; letter-spacing: .1em; color: var(--brand-primary-strong); background: var(--brand-primary-soft); padding: 4px 9px; border-radius: 999px; }
 .pw-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pw-meta { font-size: 13px !important; }
-.pw-pill { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; color: var(--text-ink); background: var(--brand-lime); padding: 5px 10px; border-radius: 999px; }
+.pw-pill { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; color: #0a1a3c; background: var(--brand-lime); padding: 5px 10px; border-radius: 999px; }
 .pw-av { display: inline-flex; }
 .pw-av i { width: 28px; height: 28px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--surface-card); color: #fff; font-style: normal; font-weight: 800; font-size: 12px; display: grid; place-items: center; }
 .pw-av i:first-child { margin-left: 0; }
