@@ -4,7 +4,7 @@
 const GIFTS = [
   { id: 'rafi', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
   { id: 'sasa', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
-  { id: 'dina', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Dina', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '24 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
+  { id: 'nadia', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Nadia', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '24 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
   { id: 'bima', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '30 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
 ];
 const giftPct = (g) => Math.round((g.left / g.total) * 100);
@@ -39,6 +39,29 @@ function moreTile(deck, ICONS, p, action) {
         <span class="ed-more-chip">+${deck.hidden} lagi</span>
         ${deck.attention ? `<span class="ed-more-warn"><i></i>${deck.attention} hampir habis</span>` : ''}
       </button>
+    </div>`;
+}
+
+/* Semua eSIM hadiah yang aktif, yang paling mendesak di atas. */
+export function allGifts(n = 3) {
+  const core = GIFTS.filter((g) => !g.needsPaid && !g.extra);
+  const extras = GIFTS.filter((g) => g.extra).slice(0, Math.max(0, n - 3));
+  return [...core, ...extras].sort((a, b) => (urgent(b) - urgent(a)) || a.days - b.days);
+}
+
+/* Daftar eSIM hadiah untuk tab Sent di My eSIM: data yang sama dengan carousel Home. */
+export function renderSentGift(g, action) {
+  const pct = giftPct(g);
+  const low = urgent(g);
+  return `
+    <div class="card esim-card-clickable" role="button" tabindex="0" data-action="${action}" data-gift="${g.id}" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:15.5px">To: ${g.name}</strong>
+        <span class="badge ${low ? 'badge--warn' : 'badge--success'}">${low ? 'Running low' : 'Active'}</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-secondary)">${g.title} · ${g.total} GB · ${g.daysTotal} days</p>
+      <div style="height:6px;border-radius:99px;background:var(--surface-subtle);overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:${low ? '#f59e0b' : 'var(--brand-primary)'}"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary)"><span>${g.left.toFixed(1)} GB left</span><span>${g.days} days left · until ${g.until}</span></div>
     </div>`;
 }
 
