@@ -32,6 +32,7 @@ V.tpl=r=>{const x=tpls()[r.id];const n=tplN(x);
   <div class="t-title2">${esc(x.name)}</div><div class="t-foot" style="opacity:.9">${n} hari · ${tplEv(x)} kegiatan · dari ${esc(x.by)}</div></div>
  <div class="card stack"><div class="t-head">Yang kamu dapat</div>
   ${[['cal','Itinerary lengkap per hari','Kegiatan dan jam sudah tersusun'],['pin','Titik kumpul dan catatan','Tetap bisa kamu ubah sesuai kebutuhan'],['users','Squad tetap milikmu','Anggota dan lokasi tidak ikut tersalin']].map(y=>`<div class="row">${ib(y[0],1)}<span class="grow"><span class="t-sub b" style="display:block">${y[1]}</span><span class="t-cap c2">${y[2]}</span></span></div>`).join('')}</div>
+ <div class="t-cap c2" style="text-align:center">Tanggal tidak ikut. Kamu memilih sendiri tanggal berangkat, lalu tiap hari menyesuaikan. Cek lagi jadwal yang bergantung hari, misalnya salat Jumat.</div>
  ${x.sample?dnote('Isi itinerary ini contoh. Jadwal asli ditentukan penyelenggara.'):''}
  ${Array.from({length:n},(_,i)=>{const l=x.days[i+1]||[];return l.length?`<div class="caps">Hari ${i+1}</div><div class="list">${l.map(e=>`<div class="ev"><time>${e.t}</time>${ib(e.i,1)}<span class="grow"><span class="t-sub b" style="display:block">${esc(e.n)}</span><span class="t-cap c2 clip">${esc(e.note||e.s||'')}</span></span></div>`).join('')}</div>`:'';}).join('')}`,
  bp(ic(P.copy,'#fff',20)+'Pakai itinerary ini',`data-act="tplUse" data-id="${x.code}"`));};
@@ -51,6 +52,6 @@ const TPLA={
  tplWa(d){openSheet('tplwa',{id:d.id});},
  tplOpen(d){closeSheet();push('tpl',{id:d.id});},
  /* pakai template: isi form trip baru, tanggal bergeser otomatis */
- tplUse(d){const x=tpls()[d.id];const n=tplN(x);const start='2027-01-14';
-  S.form={name:d.own?x.name+' (salinan)':x.name,countries:[...x.countries],start,end:addDays(start,n-1),cover:x.cover,tpl:x.code,tn:n};S.squadAgain=false;closeSheet();push('create');}
+ tplUse(d){const x=tpls()[d.id];const n=tplN(x);
+  S.form={name:d.own?x.name+' (salinan)':x.name,countries:[...x.countries],start:'',end:'',cover:x.cover,tpl:x.code,tn:n};S.squadAgain=false;closeSheet();push('create');}
 };

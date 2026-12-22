@@ -12,6 +12,8 @@ const years=()=>{const y=new Date().getFullYear();return [y,y+1,y+2,y+3];};
 
 /* kartu tanggal di form */
 function dateField(){const f=S.form;
+ if(f.tpl){const e=f.start?addDays(f.start,f.tn-1):'';
+  return `<div class="field"><label>Tanggal trip</label><div class="datecard"><button data-act="openDates" data-v="start"><small>Berangkat</small><b>${f.start?dShort(f.start):'Pilih'}</b><small>${f.start?HARI[dt(f.start).getDay()]+' · '+dt(f.start).getFullYear():'tanggal'}</small></button><span class="nights">${f.tn} hari</span><div style="flex:1;text-align:right;padding:8px 12px"><small>Pulang</small><b style="${e?'':'color:var(--tertiary)'}">${e?dShort(e):'Otomatis'}</b><small>${e?HARI[dt(e).getDay()]+' · '+dt(e).getFullYear():'ikut durasi'}</small></div></div><div class="t-cap c2" style="margin-top:6px">Lama trip mengikuti template (${f.tn} hari). Pilih tanggal berangkat saja.</div></div>`;}
  const side=(k,label)=>`<button data-act="openDates" data-v="${k}"><small>${label}</small><b>${f[k]?dShort(f[k]):'Pilih'}</b><small>${f[k]?HARI[dt(f[k]).getDay()]+' · '+dt(f[k]).getFullYear():'tanggal'}</small></button>`;
  return `<div class="field"><label>Tanggal trip</label><div class="datecard">${side('start','Berangkat')}<span class="nights">${f.start&&f.end?span(f.start,f.end)+1+' hari':ic(P.cal,'#0072b1',16)}</span>${side('end','Pulang')}</div></div>`;}
 
@@ -28,7 +30,7 @@ function dpWheel(){return `<div class="wheel"><div class="band"></div>
  <div class="col" data-wheel="y">${years().map((x,i)=>`<button data-act="dpSpin" data-v="${i}">${x}</button>`).join('')}</div></div>`;}
 
 SH.dates=()=>{const p=S.dp,now=new Date(),atMin=p.y*12+p.m<=now.getFullYear()*12+now.getMonth();
- const end=(k,label)=>`<button class="${p.mode===k?'on':''}" data-act="dpMode" data-v="${k}"><small>${label}</small><b>${dLong(p[k])}</b></button>`;
+ const end=(k,label)=>S.form.tpl&&k==='end'?`<button class="" disabled style="opacity:.6"><small>${label} · otomatis</small><b>${p.end?dLong(p.end):'Ikut durasi'}</b></button>`:`<button class="${p.mode===k?'on':''}" data-act="dpMode" data-v="${k}"><small>${label}</small><b>${dLong(p[k])}</b></button>`;
  return {title:p.mode==='start'?'Kapan berangkat?':'Kapan pulang?',sub:p.start&&p.end?lama(p.start,p.end):p.start?'Sekarang pilih tanggal pulang':'Pilih tanggal berangkat',body:`
  <div class="dp-ends">${end('start','Berangkat')}${end('end','Pulang')}</div>
  <div class="dp-bar"><button class="dp-title ${p.wheel?'open':''}" data-act="dpToggle" aria-expanded="${p.wheel}"><span id="dpTitle">${BULAN[p.m]} ${p.y}</span>${ic(P.chev,'#0089d0',18,3)}</button>
@@ -61,6 +63,7 @@ const DP={
  dpToggle(){const p=S.dp,now=new Date();p.wheel=!p.wheel;p.dir='';if(!p.wheel&&p.y*12+p.m<now.getFullYear()*12+now.getMonth())p.m=now.getMonth();dpDraw();},
  dpSpin(d,el){el.parentElement.scrollTo({top:+d.v*ROW,behavior:'smooth'});},
  dpDay(d){const p=S.dp,v=d.v;p.dir='';
+  if(S.form.tpl){p.start=v;p.end=addDays(v,S.form.tn-1);p.mode='start';dpDraw();return;}
   if(p.mode==='start'||!p.start||v<p.start){p.start=v;if(p.end&&p.end<v)p.end='';p.mode='end';if(S.form.tpl)p.end=addDays(v,S.form.tn-1);}else p.end=v;
   dpDraw();},
  dpApply(){S.form.start=S.dp.start;S.form.end=S.dp.end;closeSheet();refresh();}

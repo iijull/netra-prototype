@@ -71,7 +71,7 @@ V.trips=()=>{const list=S.order.map(i=>S.trips[i]).filter(Boolean);return page(h
  bp(ic(P.plus,'#fff',20,2.6)+'Buat trip baru','data-act="newTrip"'));};
 
 V.create=()=>{const f=S.form;const tp=f.tpl&&tpls()[f.tpl];return page(hdr(tp?'Trip dari template':'Buat trip'),`
- ${tp?note('Itinerary <b>'+esc(tp.name)+'</b> ('+f.tn+' hari, '+tplEv(tp)+' kegiatan) ikut tersalin. Pilih tanggal berangkat, semua hari bergeser otomatis.',P.copy):''}
+ ${tp?note('Itinerary <b>'+esc(tp.name)+'</b> ('+f.tn+' hari, '+tplEv(tp)+' kegiatan) ikut tersalin. Tanggal tidak ikut. Pilih tanggal berangkat, tanggal pulang mengikuti durasi.',P.copy):''}
  <div class="t-sub c2">Beri nama trip, pilih negara tujuan, dan tanggalnya. Kamu otomatis menjadi host.</div>
  ${field('Nama trip','form.name',f.name,'maxlength="40"')}
  <div class="field"><label>Negara tujuan</label><div class="row" style="flex-wrap:wrap;gap:8px">${[...POPULER,...f.countries.filter(c=>!POPULER.includes(c))].map(c=>`<button class="selchip ${f.countries.includes(c)?'on':''}" data-act="country" data-v="${c}">${flags([c],18)}${CN[c]}</button>`).join('')}<button class="selchip" style="border-style:dashed;color:var(--link-strong)" data-act="openCountries">${ic(P.search,'#0072b1',16)}Cari negara lain</button></div></div>
