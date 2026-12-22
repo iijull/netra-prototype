@@ -204,3 +204,7 @@ body.native .tchips{padding-left:0;gap:6px}
 .stline.old{color:var(--tertiary);font-weight:500}
 .tl.st .t-sub{color:var(--link-strong)}
 .stcard .mini{pointer-events:none}
+.pin{cursor:pointer}
+.pin.ghost{cursor:default;pointer-events:none}
+.pin .sbub{width:max-content;max-width:136px}
+.pin .sbub>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;word-break:break-word}

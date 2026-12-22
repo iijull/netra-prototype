@@ -10,7 +10,7 @@ const stList=(t,k)=>(t.status||{})[k]||[];
 const stNow=(t,k)=>stList(t,k).filter(x=>x.a<1440).sort((a,b)=>a.a-b.a)[0]||null;
 const stAgo=a=>a<1?'baru saja':a<60?a+' menit lalu':a<1440?Math.round(a/60)+' jam lalu':'kemarin';
 const stCut=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
-const stBubble=(t,k)=>{const s=stNow(t,k);return s?`<span class="sbub ${s.a>=180?'old':''}"><span>${esc(stCut(s.text,24))}</span></span>`:'';};
+const stBubble=(t,k)=>{const s=stNow(t,k);return s?`<span class="sbub ${s.a>=180?'old':''}"><span>${esc(stCut(s.text,44))}</span></span>`:'';};
 const stLine=(t,k)=>{const s=stNow(t,k);return s?`<span class="stline ${s.a>=180?'old':''}">“${esc(s.text)}” · ${stAgo(s.a)}</span>`:'';};
 const isUmrah=t=>t.countries.includes('sa');
 function stChips(t,all){
@@ -34,7 +34,21 @@ SH.status=()=>{const t=T(),k=S.me,x=S.stx||(S.stx={text:'',all:false}),cur=stNow
 document.addEventListener('input',e=>{if(e.target.dataset.bind!=='stx.text')return;const v=e.target.value,c=document.getElementById('stCnt'),b=document.getElementById('stBtn');
  if(c)c.textContent=v.length+'/60';if(b)b.disabled=!v.trim();});
 
+SH.pin=p=>{const t=T(),k=p.id,me=S.me,self=k===me,m=modeOf(t,k),s=stNow(t,k);
+ const canH=!self&&HIST[k]&&!remote(t,k)&&(isHost()||(isGuest()&&guestRow(t).for===k));
+ const seeBat=BAT[k]!=null&&(self||canH);
+ const where=m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Tidak berbagi lokasi';
+ return {title:PEOPLE[k].n+(self?' (kamu)':''),sub:roleOf(t,k)+' · '+where,body:`<div class="stack">
+  ${s?`<div class="card stack" style="gap:6px"><span class="t-cap c2">Status${s.a>=180?' · mungkin sudah tidak berlaku':''}</span><span class="t-body b" style="word-break:break-word">“${esc(s.text)}”</span><span class="t-cap c2">${stAgo(s.a)} · ${hm(s.a)}</span></div>`:`<div class="card t-cap c2">${self?'Kamu belum menulis status.':PEOPLE[k].n+' belum menulis status.'}</div>`}
+  ${m!=='off'?`<div class="row t-cap c2" style="gap:6px">${ic(P.pin,'#8a92a6',14)}Terakhir update ${UPD[k]||'baru saja'}${seeBat?` · Baterai ${BAT[k]}%`:''}</div>`:`<div class="row t-cap c2" style="gap:6px">${ic(P.eyeOff,'#8a92a6',14)}${PEOPLE[k].n} menjeda berbagi lokasi</div>`}
+  ${self?`<button class="es-btn es-pri" data-act="stOpen">${ic(P.chat,'#fff',18)}${s?'Ubah status':'Tulis status'}</button>`
+   :`<div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="call" data-id="${k}">${ic(P.phone,'#0072b1',18)}Telepon</button>${m!=='off'?`<button class="es-btn es-soft" data-act="closeToast" data-msg="Rute ke posisi ${PEOPLE[k].n} dibuka di Maps (simulasi).">${ic(P.nav,'#0072b1',18)}Rute ke sini</button>`:''}</div>
+   ${canH?`<button class="es-btn es-lime" data-act="pinHist" data-id="${k}">${ic(P.route,'#0a1a3c',18)}Lihat riwayat ${PEOPLE[k].n}</button>`:''}`}
+  </div>`};};
+
 const STATUS_A={
+ pinOpen(d){openSheet('pin',{id:d.id});},
+ pinHist(d){closeSheet();S.hist={k:d.id,ago:60};if(!isGuest())S.tab='map';refresh();setTimeout(()=>{const e=document.querySelector('#app .page [data-act="histAgo"]');if(e)e.closest('.card')?.scrollIntoView({behavior:'smooth',block:'start'});},60);},
  stOpen(){const cur=stNow(T(),S.me);S.stx={text:cur?cur.text:'',all:false};openSheet('status');},
  stPick(d){S.stx.text=d.v;drawSheet();},
  stAll(){S.stx.all=true;drawSheet();},

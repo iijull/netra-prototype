@@ -114,7 +114,7 @@ function tabSquad(t){const me=S.me,rm=remote(t,me);return {html:`
 function guestView(t){const g=guestRow(t),k=g.for,m=modeOf(t,k),h=hs();h.k=k;
  const ev=t.days[1]||[],nxt=ev.find(e=>e.t>'13.20');
  const upd=(t.updates||[]).map((u,i)=>({...u,k:t.id+'u'+i})).filter(u=>(u.to||[]).includes(S.me)&&!(S.seen||{})[u.k]).slice(-1)[0];
- const pin=m==='off'?'':`<span class="pin" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${stBubble(t,k)}${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span></span>`;
+ const pin=m==='off'?'':`<span class="pin" data-act="pinOpen" data-id="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%">${stBubble(t,k)}${av(k)}<span class="tg">${m==='live'?'Live':'Check-in'}</span></span>`;
  const st=m==='live'?'Live · '+WHERE[k]:m==='checkin'?'Check-in · '+WHERE[k]:'Menjeda berbagi lokasi';
  return page(hdr(esc(t.name)),`
  <div class="trip-hero cv${t.cover}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">Home Crew</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(t)}</span><span class="t-cap">· Hari 1 dari ${nDays(t)}</span></div><div class="t-cap" style="opacity:.9">Kamu memantau ${PEOPLE[k].n} dari rumah.</div></div>
