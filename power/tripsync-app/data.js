@@ -87,7 +87,7 @@ const S0=()=>({
    updates:[{by:'B',text:'mengabari “Aku aman”',to:['G']}],
    members:['R','D','B','S','Y'],pending:['Y'],
    share:{R:'live',D:'live',B:'live',S:'checkin',Y:'off'},
-   esim:{R:'ok',D:'ok',B:'ok',S:'bought',Y:'none'},
+   esim:{R:'ok',D:'other',B:'ok',S:'bought',Y:'none'},
    days:{1:[{t:'08.00',n:'Tiba di Bandara Narita',s:'Semua anggota',i:'plane',addr:'Bandara Narita',place:true},{t:'11.30',n:'Check-in hotel',s:'Hotel Asakusa',i:'bed',spot:'Hotel Asakusa',place:true,demo:true},{t:'14.00',n:'Senso-ji',s:'Asakusa · usulan Dinda',i:'temple',bell:true,pl:'sensoji',spot:'Kaminarimon Gate',place:true,demo:true},{t:'19.00',n:'Makan malam bersama',s:'Shibuya',i:'food',addr:'Shibuya, Tokyo',place:true}],
          5:[{t:'09.00',n:'Terbang ke Seoul',s:'Bandara Incheon (ICN)',i:'plane',addr:'Bandara Incheon (ICN)',place:true}]},
    props:[{pl:'shibuyasky',by:'D',day:2},{pl:'lotte',by:'B',day:6}],

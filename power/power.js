@@ -14,15 +14,17 @@ export const PW_PHASES = [
   ['after', 'Selesai'],
 ];
 
-/* Squad demo: siapa yang sudah siap koneksinya */
+/* Squad demo: status koneksi, SAMA dengan data TripSync (t.esim):
+   ok = eSIM NETRA terpasang · other = pakai paket lain · bought = sudah beli, belum dipasang · none = belum menyiapkan.
+   Sumber: pembelian eSIM di NETRA + jawaban anggota saat gabung ("Koneksimu selama trip?"). */
 const SQUAD = [
   { k: 'R', n: 'Raka', c: '#0089d0', esim: 'ok' },
-  { k: 'D', n: 'Dinda', c: '#e8453c', esim: 'ok' },
+  { k: 'D', n: 'Dinda', c: '#e8453c', esim: 'other' },
   { k: 'B', n: 'Bima', c: '#0ea672', esim: 'ok' },
-  { k: 'S', n: 'Sasa', c: '#e8890c', esim: 'none' },
-  { k: 'Y', n: 'Yoga', c: '#6c47e8', esim: 'wait' },
+  { k: 'S', n: 'Sasa', c: '#e8890c', esim: 'bought' },
+  { k: 'Y', n: 'Yoga', c: '#6c47e8', esim: 'none' },
 ];
-const readyCount = (pw) => SQUAD.filter((m) => m.esim === 'ok' || (m.k === 'S' && pw.sasa === 'paid')).length;
+const readyCount = () => SQUAD.filter((m) => m.esim === 'ok' || m.esim === 'other').length;
 
 const avatars = (list) => `<span class="pw-av">${list.map((m) => `<i style="background:${m.c}">${m.k}</i>`).join('')}</span>`;
 
@@ -76,11 +78,14 @@ function heroStart(ICONS) {
 }
 
 function heroSoon(pw, ICONS) {
-  const done = readyCount(pw), total = SQUAD.length, pct = Math.round((done / total) * 100);
-  const sasa = pw.sasa === 'paid' ? { cls: 'ok', t: 'Sasa sudah punya eSIM', s: 'Dibelikan kamu · siap dipakai', btn: '' }
-    : pw.sasa === 'link' ? { cls: 'wait', t: 'Link beli dikirim ke Sasa', s: 'Menunggu Sasa membeli · tanpa data, lokasinya belum bisa dibagikan', btn: `<button type="button" class="pw-mini" data-action="pw-sheet" data-sheet="pw-sasa">Belikan saja</button>` }
-    : { cls: 'warn', t: 'Sasa belum punya eSIM', s: 'Tanpa data, lokasinya tidak bisa dibagikan ke squad', btn: `<button type="button" class="pw-mini pw-mini--lime" data-action="pw-sheet" data-sheet="pw-sasa">Bantu Sasa</button>` };
+  const done = readyCount(), total = SQUAD.length, pct = Math.round((done / total) * 100);
   const row = (cls, icon, t, s, btn = '') => `<li class="pw-ck pw-ck--${cls}"><span class="pw-ck-i">${icon}</span><span class="pw-ck-t"><b>${t}</b><small>${s}</small></span>${btn}</li>`;
+  const yoga = pw.yoga === 'paid' ? row('ok', ICONS.check, 'Yoga sudah dapat eSIM', 'Dibelikan kamu · tinggal dipasang')
+    : pw.yoga === 'link' ? row('wait', ICONS.clock, 'Link beli dikirim ke Yoga', 'Menunggu Yoga memilih paket', `<button type="button" class="pw-mini" data-action="pw-sheet" data-sheet="pw-bantu">Belikan saja</button>`)
+    : row('warn', ICONS.alert, 'Yoga belum menyiapkan koneksi', 'Belum ada eSIM NETRA atau jawaban paket lain', `<button type="button" class="pw-mini pw-mini--lime" data-action="pw-sheet" data-sheet="pw-bantu">Bantu Yoga</button>`);
+  const nudges = pw.hide ? '' : `
+        ${row('wait', ICONS.clock, 'Sasa sudah beli eSIM', 'Belum dipasang', `<button type="button" class="pw-mini" data-action="pw-remind" data-who="Sasa">Ingatkan</button>`)}
+        ${yoga}`;
   return `
     <section class="pw-hero pw-hero--soon" aria-label="Kesiapan trip">
       <div class="pw-top">
@@ -94,9 +99,10 @@ function heroSoon(pw, ICONS) {
       <ul class="pw-checks">
         ${row('ok', ICONS.check, 'eSIM TripMix kamu siap', 'Jepang + Korea · aktif otomatis saat mendarat')}
         ${row('ok', ICONS.check, 'Itinerary 8 hari tersusun', 'Hari 1: Asakusa · Senso-ji')}
-        ${row(sasa.cls, sasa.cls === 'ok' ? ICONS.check : ICONS.alert, sasa.t, sasa.s, sasa.btn)}
-        ${row('wait', ICONS.clock, 'Yoga belum membuka undangan', 'Link dikirim kemarin', `<button type="button" class="pw-mini" data-action="pw-remind" data-who="Yoga">Ingatkan</button>`)}
+        ${nudges}
       </ul>
+      <p class="pw-src">Status dari pembelian eSIM di NETRA dan jawaban anggota saat gabung.
+        ${pw.hide ? `<button type="button" class="pw-link" data-action="pw-hide" data-on="0">Tampilkan pengingat</button>` : `<button type="button" class="pw-link" data-action="pw-hide" data-on="1">Sembunyikan pengingat</button>`}</p>
       <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="tripsync-trip">Buka trip</button>
     </section>`;
 }
@@ -162,22 +168,26 @@ export function newTripHash(tm) {
   return `#baru?c=${c}&d=${tm.days + 1}`;
 }
 
-/* Sheet "Bantu Sasa" */
-export function renderSasaSheet(ICONS) {
+/* Sheet "Bantu Yoga" */
+export function renderBantuSheet(ICONS) {
   return `
     <div class="sheet-head">
-      <h1 id="sheet-title">Bantu Sasa dapat eSIM</h1>
+      <h1 id="sheet-title">Bantu Yoga</h1>
       <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
     </div>
     <div class="pw-sheet">
-      <p class="pw-sheet-note">${ICONS.alert}<span>Sasa belum punya eSIM untuk Jepang–Korea. Tanpa data, posisinya tidak muncul di peta squad.</span></p>
+      <p class="pw-sheet-note">${ICONS.alert}<span>Yoga belum menyiapkan koneksi untuk Jepang–Korea. Bisa jadi Yoga sudah punya cara lain; kamu yang memutuskan perlu membantu atau tidak.</span></p>
       <button type="button" class="sheet-option" data-action="pw-buy-for">
         <span class="opt-icon">${ICONS.gift}</span>
-        <span class="opt-text"><strong>Belikan sekarang</strong><small>Jepang · Korea · Taiwan, 10 GB · 15 hari. Dikirim ke Sasa sebagai hadiah.</small></span>
+        <span class="opt-text"><strong>Belikan sekarang</strong><small>Jepang · Korea · Taiwan, 10 GB · 15 hari. Dikirim ke Yoga sebagai hadiah.</small></span>
       </button>
-      <button type="button" class="sheet-option" data-action="pw-link-sasa">
+      <button type="button" class="sheet-option" data-action="pw-link-yoga">
         <span class="opt-icon">${ICONS.share}</span>
-        <span class="opt-text"><strong>Kirim link beli ke Sasa</strong><small>Sasa pilih dan bayar sendiri. Paket sudah terisi sama dengan squad.</small></span>
+        <span class="opt-text"><strong>Kirim link beli ke Yoga</strong><small>Yoga pilih dan bayar sendiri. Paket sudah terisi sama dengan squad.</small></span>
+      </button>
+      <button type="button" class="sheet-option" data-action="pw-remind" data-who="Yoga" data-sheet-close>
+        <span class="opt-icon">${ICONS.clock}</span>
+        <span class="opt-text"><strong>Ingatkan saja</strong><small>Kirim pengingat lewat WhatsApp.</small></span>
       </button>
     </div>`;
 }

@@ -276,3 +276,4 @@ html[data-theme="dark"] .lpin .mlabel:not(.dark){color:#0a1a3c}
 /* ===== NETRA Power: kartu kesiapan eSIM squad ===== */
 .ng-card .list{border:0;box-shadow:none;background:transparent}
 .ng-card .ng-row{padding:8px 0;gap:10px;cursor:default}
+.ng-off{text-align:left;border-style:dashed}

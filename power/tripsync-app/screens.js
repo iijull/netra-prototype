@@ -13,7 +13,7 @@ const dt=s=>new Date(s+'T00:00:00');
 const nDays=t=>Math.max(1,Math.round((dt(t.end)-dt(t.start))/864e5)+1);
 const range=t=>{const a=dt(t.start),b=dt(t.end);return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MON[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]} ${b.getFullYear()}`;};
 const dayDate=(t,i)=>{const d=dt(t.start);d.setDate(d.getDate()+i-1);return d;};
-const readyN=t=>crew(t).filter(k=>t.esim[k]==='ok').length;
+const readyN=t=>crew(t).filter(k=>t.esim[k]==='ok'||t.esim[k]==='other').length;
 
 const hdr=(title,right='')=>`<div class="status-pad"></div><div class="hdr"><button class="back" data-act="back" aria-label="Kembali">${ic(P.back,'#fff',22,2.4)}</button><div class="title">${title}</div>${right}</div>`;
 const page=(head,body,bottom='')=>`${head}<div class="scroll"><div class="pad stack">${body}</div><div style="height:16px"></div></div>${bottom?`<div class="bottombar">${bottom}</div>`:''}`;
@@ -128,9 +128,11 @@ V.join=()=>{const t=S.trips.jpkr;const has=t.esim.Y!=='none';return page(hdr('Ga
  <div class="t-head">Bagaimana kamu ingin berbagi lokasi?</div>
  ${[['live','target','Live','Posisimu diperbarui otomatis selama tanggal trip (20–27 Des).'],['checkin','flag','Check-in','Posisimu dibagikan hanya saat kamu menekan tombol Check-in.'],['off','eyeOff','Tidak sekarang','Kamu tetap bisa melihat itinerary dan momen. Bisa diubah nanti.']].map(o=>`<button class="opt ${S.pick===o[0]?'on':''}" data-act="pickShare" data-v="${o[0]}">${ib(o[1],1)}<span class="grow"><span class="t-sub b" style="display:block">${o[2]}</span><span class="t-cap c2">${o[3]}</span></span><span class="radio ${S.pick===o[0]?'on':''}"></span></button>`).join('')}
  ${note('Lokasi hanya terlihat oleh anggota trip ini dan hanya selama tanggal trip. Kamu bisa menjeda kapan saja.',P.shield)}
- <div class="card stack" style="gap:8px"><div class="t-head">Kesiapan eSIM kamu</div>
-  <div class="row" style="gap:8px">${ic(P.check,'#0e8a45',18,3)}<span class="t-sub">HP kamu mendukung eSIM</span></div>
-  <div class="row" style="gap:8px">${ic(has?P.check:P.sim,has?'#0e8a45':'#b25e00',18,has?3:2.2)}<span class="t-sub grow">${has?'eSIM sudah dibeli, cek email untuk memasang':'Belum ada eSIM untuk Jepang &amp; Korea'}</span>${has?'':`<button class="link t-foot" data-act="buyStart" data-for="self">Lihat paket</button>`}</div></div>`,
+ <div class="t-head">Koneksimu selama trip?</div>
+ <div class="t-cap c2" style="margin-top:-6px">Supaya host tahu siapa yang perlu dibantu. Host hanya melihat status siap atau belum.</div>
+ ${[['netra','sim','eSIM NETRA',has?'eSIM sudah dibeli, cek email untuk memasangnya.':'Belum punya? Pilih paket Jepang &amp; Korea di eSIM Travel.'],['other','wifi','Paket lain','SIM lokal, roaming, atau eSIM dari provider lain. Detailnya tidak dibagikan.'],['none','alert','Belum ada','Tidak apa-apa. Kamu tetap bisa gabung, host bisa membantu atau mengingatkan.']].map(o=>`<button class="opt ${S.conn===o[0]?'on':''}" data-act="connPick" data-v="${o[0]}">${ib(o[1],1)}<span class="grow"><span class="t-sub b" style="display:block">${o[2]}</span><span class="t-cap c2">${o[3]}</span></span><span class="radio ${S.conn===o[0]?'on':''}"></span></button>`).join('')}
+ ${S.conn==='netra'&&!has?`<button class="link t-foot" data-act="buyStart" data-for="self">Lihat paket eSIM</button>`:''}
+ <div class="row" style="gap:8px">${ic(P.check,'#0e8a45',18,3)}<span class="t-cap c2">HP kamu mendukung eSIM</span></div>`,
  bp('Gabung trip','data-act="doJoin"',!S.pick));};
 
 /* ---------- Trip (5 tab) ---------- */
@@ -212,12 +214,12 @@ function tabMoment(t){return {html:t.moments.length?`
 
 const ML={live:'Live',checkin:'Check-in',off:'Tidak berbagi'};
 /* ---------- Rencana ---------- */
-const ESIM={ok:['eSIM terpasang','cok'],bought:['Sudah beli · belum dipasang',''],gift:['Hadiah terkirim · belum dipasang',''],none:['Belum punya eSIM untuk trip ini','c2']};
+const ESIM={ok:['eSIM terpasang','cok'],bought:['Sudah beli · belum dipasang',''],gift:['Hadiah terkirim · belum dipasang',''],none:['Belum menyiapkan koneksi untuk trip ini','c2'],other:['Pakai paket lain · tidak perlu eSIM NETRA','cok']};
 V.ready=()=>{const t=T();const buyer=crew(t).find(k=>k!==S.me&&t.esim[k]==='none');return page(hdr('Kesiapan squad'),`
  <div class="es-hero"><div class="es-big">${crew(t).length?readyN(t)+' dari '+crew(t).length+' anggota siap':'Belum ada peserta'}</div><div class="t-foot">Pastikan semua sudah punya eSIM untuk ${new Intl.ListFormat('id').format(t.countries.map(c=>CN[c]))} sebelum berangkat.</div><div class="es-bar dark"><i style="width:${(crew(t).length?readyN(t)/crew(t).length*100:0)}%"></i></div></div>
  ${t.n0&&nDays(t)>t.n0?note('Trip diperpanjang jadi '+nDays(t)+' hari (awalnya '+t.n0+'). Cek masa aktif eSIM tiap anggota. Paket yang lebih pendek dari trip perlu diperpanjang.',P.alert):''}
  <div class="list">${crew(t).map(k=>{const st=t.esim[k]||'none';let r='';
-  if(st==='ok')r=ic(P.check,'#0e8a45',18,3);
+  if(st==='ok'||st==='other')r=ic(P.check,'#0e8a45',18,3);
   else if(k===S.me)r=st==='none'?`<button class="mini pri" data-act="buyStart" data-for="self">Beli eSIM</button>`:`<button class="mini" data-act="installed">Sudah pasang</button>`;
   else if(st==='none')r=`<button class="mini lime" data-act="buyStart" data-for="${k}">${ic(P.gift,'#0a1a3c',15)}Belikan</button>`;
   else r=S.reminded[k]?`<button class="mini" disabled>Terkirim</button>`:`<button class="mini" data-act="remind" data-id="${k}">Ingatkan</button>`;

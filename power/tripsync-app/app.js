@@ -74,7 +74,7 @@ const A={
   const id='bkk';S.trips[id]={id,name:'Liburan Bangkok',countries:['th'],start:'2027-01-14',end:'2027-01-18',cover:2,host:'Y',co:[],members:['Y','D',S.me].filter((v,i,a)=>a.indexOf(v)===i),pending:[],share:{Y:'live',D:'live',[S.me]:'off'},esim:{Y:'ok',D:'bought',[S.me]:'none'},days:{},props:[],moments:[],important:[]};
   S.order.push(id);S.invite='yes';refresh();toast('Kamu bergabung ke Liburan Bangkok. Lokasimu belum dibagikan.');},
  pickShare(d){S.pick=d.v;refresh();},
- doJoin(){const t=S.trips.jpkr;S.me='Y';S.tid='jpkr';t.pending=t.pending.filter(k=>k!=='Y');t.share.Y=S.pick;S.invite='no';if(S.who.name.trim())PEOPLE.Y.n=esc(S.who.name.trim().slice(0,20));S.tab='plan';S.day=1;
+ doJoin(){const t=S.trips.jpkr;S.me='Y';S.tid='jpkr';t.pending=t.pending.filter(k=>k!=='Y');t.share.Y=S.pick;if(S.conn==='other')t.esim.Y='other';S.invite='no';if(S.who.name.trim())PEOPLE.Y.n=esc(S.who.name.trim().slice(0,20));S.tab='plan';S.day=1;
   resetTo([{n:'home'},{n:'trips'},{n:'trip'}],'push');setTimeout(confetti,250);island('Berhasil bergabung');},
  goWay(){if(!kumpul()){toast('Belum ada tujuan. Tambahkan kegiatan di tab Rencana.');return;}push('way');},
  tab(d){S.tab=d.v;if(cur().n!=='trip'){push('trip');return;}refresh();},
