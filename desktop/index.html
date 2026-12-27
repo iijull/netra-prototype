@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NETRA 2027 — Web Desktop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./desktop.css?v=shop2" />
+    <script>
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        var t = q || localStorage.getItem('netra-theme');
+        if (t === 'glass' || t === 'dark')
+          document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!-- Sticky Desktop Top Navbar -->
+    <header class="d-nav" id="d-nav"></header>
+
+    <!-- Main Desktop Viewport -->
+    <main class="d-main" id="d-main" tabindex="-1"></main>
+
+    <!-- Clean Desktop Footer -->
+    <footer class="d-footer" id="d-footer"></footer>
+
+    <!-- Native <dialog> Modal (Comparison, Plan Detail, WNI Notice, Voucher Claimed, Gift Date, App Download QR) -->
+    <dialog
+      id="d-modal"
+      class="d-modal"
+      closedby="any"
+      aria-labelledby="d-modal-title"
+    >
+      <div id="d-modal-body" class="d-modal-body"></div>
+    </dialog>
+
+    <!-- Native Popover Manual Toast Region -->
+    <div
+      role="region"
+      aria-label="Notifications"
+      class="d-toast-region"
+      id="d-toast-region"
+    ></div>
+    <div
+      id="d-sr-announcer"
+      class="visually-hidden"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script type="module" src="./desktop.js?v=shop2"></script>
+  </body>
+</html>
