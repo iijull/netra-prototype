@@ -18,14 +18,14 @@ import {
   HOW_IT_WORKS_FAQS,
 } from '../data.js';
 import { allGifts, giftById, labelBadge } from '../esim-deck.js';
-import { ICONS } from '../icons.js?v=261230141348';
+import { ICONS } from '../icons.js?v=261230143207';
 
 import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230141348';
-import { createLocale } from './locale.js?v=261230141348';
+} from './gift.js?v=261230143207';
+import { createLocale } from './locale.js?v=261230143207';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);
@@ -746,7 +746,7 @@ function goPage(page) {
   clearInterval(paymentTimer);
   if (page === 'payment') {
     state.deadline =
-      Date.now() + (state.paymentMethodId === 'qris' ? 900 : 86400) * 1000;
+      Date.now() + (state.paymentMethodId === 'qris' ? 900 : 3600) * 1000;
     paymentTimer = setInterval(updateExpiry, 1000);
   }
   if (

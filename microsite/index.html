@@ -751,7 +751,7 @@ const priceFrom=c=>{const pp=POP.find(x=>x[0]===c);return pp?pp[2]:Math.min(...c
 const POP=[['jp','Jepang',45000],['sg','Singapura',29000],['tw','Taiwan',39000],['my','Malaysia',25000]];
 
 /* ================= STATE ================= */
-const S0=()=>(countryPlans('my'),{stack:[{n:'landing'}],filter:'10 GB',fq:'10 GB',fd:'Semua',fpa:0,fpb:700000,sort:'hemat',method:{t:'qris'},hub:null,voucher:true,ckAgree:true,tuAgree:true,how:0,card:{no:'4242 4242 4242 4242',exp:'08/28',cvv:'123',name:'RAKA PRATAMA',save:false},tu:null,tuRes:null,flow:'buy',tq:'',pendingId:'NTX-20261218-0042',cd:86352,cdT:null,checking:null,cmp:[],plan:null,name:'',e1:'',e2:'',agree:false,order:null,orders:[
+const S0=()=>(countryPlans('my'),{stack:[{n:'landing'}],filter:'10 GB',fq:'10 GB',fd:'Semua',fpa:0,fpb:700000,sort:'hemat',method:{t:'qris'},hub:null,voucher:true,ckAgree:true,tuAgree:true,how:0,card:{no:'4242 4242 4242 4242',exp:'08/28',cvv:'123',name:'RAKA PRATAMA',save:false},tu:null,tuRes:null,flow:'buy',tq:'',pendingId:'NTX-20261218-0042',cd:3592,cdT:null,checking:null,cmp:[],plan:null,name:'',e1:'',e2:'',agree:false,order:null,orders:[
  {id:'NTX-20261102-0017',plan:'sg5',st:'active',left:3.2,used:'420 MB',dl:2,until:'22 Nov 2026',email:'raka@email.com',paid:'2 Nov 2026 · 09:15',sent:'2 Nov 2026 · 09:16',installed:'2 Nov 2026 · 20:41',pay:'QRIS',total:89000},
  {id:'NTX-20261117-0081',plan:'jp5',st:'notinst',email:'raka@email.com',paid:'17 Nov 2026 · 10:02',sent:'17 Nov 2026 · 10:03',installed:null,pay:'Virtual Account BCA',total:185000},
  {id:'NTX-20261117-0079',plan:'jp5',st:'failed',email:'raka@email.com',paid:'17 Nov 2026 · 09:40',sent:null,installed:null,pay:'Kartu kredit atau debit',total:185000},
@@ -1190,7 +1190,7 @@ const dayCapOf=o=>o.dayCap||PLANS[o.plan].days;
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],DAYN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 const nowFull=()=>{const d=new Date();return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' · '+hm(d);};
-const deadline=()=>{const d=new Date(Date.now()+86400000);return DAYN[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' · '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')+' WIB';};
+const deadline=()=>{const d=new Date(Date.now()+3600000);return DAYN[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' · '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')+' WIB';};
 const mLabel=m=>m.t==='qris'?'QRIS':m.t==='va'?'Virtual Account '+m.bank:'Kartu kredit atau debit';
 const mShort=m=>m.t==='qris'?'QRIS':m.t==='va'?'VA '+m.bank:'Kartu';
 const mSub=m=>m.t==='qris'?'GoPay, OVO, DANA, ShopeePay':m.t==='va'?'Bayar lewat '+m.bank+' mobile atau ATM':'Visa, Mastercard, JCB';
@@ -1449,12 +1449,12 @@ function A2(a,d,t,e){switch(a){
  case 'openHub':S.hub={t:S.method.t,bank:S.method.bank||'BCA',more:false};openSheet('hub');return true;
  case 'hubSel':S.hub.t=d.t;if(d.t==='va')S.hub.bank=d.b;drawSheet();return true;
  case 'hubMore':S.hub.more=!S.hub.more;drawSheet();return true;
- case 'hubUse':{S.method={t:S.hub.t,bank:S.hub.bank};closeSheet();if(cur().n==='pay'){S.cd=S.method.t==='qris'?899:86352;S.how=0;S.stack[S.stack.length-1]={n:'pay'};stopCd();refresh();v2After(cur());}else refresh();toast('Metode bayar: '+mLabel(S.method)+'.');return true;}
+ case 'hubUse':{S.method={t:S.hub.t,bank:S.hub.bank};closeSheet();if(cur().n==='pay'){S.cd=S.method.t==='qris'?899:3592;S.how=0;S.stack[S.stack.length-1]={n:'pay'};stopCd();refresh();v2After(cur());}else refresh();toast('Metode bayar: '+mLabel(S.method)+'.');return true;}
  case 'ckAgree':S.ckAgree=!S.ckAgree;refresh();return true;
  case 'vOn':S.voucher=true;refresh();toast('Voucher NETRA10 dipakai.');return true;
  case 'vOff':S.voucher=false;refresh();return true;
  case 'ckChange':while(S.stack.length>1&&!['plans','multi'].includes(cur().n))S.stack.pop();render('pop');return true;
- case 'ckPay':S.flow='buy';S.pendingId=newOrderId();S.cd=S.method.t==='qris'?899:86352;S.how=0;S.checking=null;push('pay');return true;
+ case 'ckPay':S.flow='buy';S.pendingId=newOrderId();S.cd=S.method.t==='qris'?899:3592;S.how=0;S.checking=null;push('pay');return true;
  case 'how':S.how=S.how===+d.i?-1:+d.i;refresh();return true;
  case 'checkPay':S.checking='Memeriksa status pembayaran…';refresh();setTimeout(()=>{if(cur().n==='pay')doPaid();},1500);return true;
  case 'cardPay':if(t.disabled)return true;S.checking='Memverifikasi pembayaran kartu…';refresh();setTimeout(()=>{if(cur().n==='pay')doPaid();},1700);return true;
@@ -1466,7 +1466,7 @@ function A2(a,d,t,e){switch(a){
  case 'tuP':S.tu.plan=d.id;refresh();return true;
  case 'tuNext':S.flow='topup';push('tuReview');return true;
  case 'tuAgree':S.tuAgree=!S.tuAgree;refresh();return true;
- case 'tuPay':if(t.disabled)return true;S.flow='topup';S.pendingId=newOrderId();S.cd=S.method.t==='qris'?899:86352;S.how=0;S.checking=null;push('pay');return true;
+ case 'tuPay':if(t.disabled)return true;S.flow='topup';S.pendingId=newOrderId();S.cd=S.method.t==='qris'?899:3592;S.how=0;S.checking=null;push('pay');return true;
  case 'usage':push('orderDetail',{id:d.id});return true;
  case 'ordersReset':resetTo([{n:'landing'},{n:'orders'}]);return true;
  }return false;}

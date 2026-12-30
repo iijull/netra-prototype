@@ -4574,3 +4574,8 @@ html[data-theme='dark'] .btn--soft:hover:not(:disabled) { color: #1b0067; }
 .btn.btn--lime:hover:not(:disabled) { filter: brightness(1.08); }
 html[data-theme='dark'] img[src$='netra2027-logo.png'] { content: url('../assets/netra2027-logo-white.png'); }
 html[data-theme='dark'] img[src$='netra2027-mark.png'] { filter: brightness(0) invert(1); }
+
+/* Pilihan aktif di atas latar navy: teks putih (aturan aria-pressed membuatnya ungu gelap) */
+.pill-btn.is-active,
+.pill-btn.is-active[aria-pressed='true'] { color: #fff; }
+html[data-theme='dark'] .pill-btn.is-active { background: #5233fd; border-color: #5233fd; }

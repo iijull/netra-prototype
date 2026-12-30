@@ -5772,3 +5772,69 @@ html[data-theme="dark"] .screen-ghost * { backdrop-filter: none !important; }
 /* ---- Onboarding: jalan masuk untuk yang sudah punya akun ---- */
 .ob-login { justify-content: center; min-height: 44px; margin-bottom: -12px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
 .ob-login strong { margin-left: 4px; font-weight: 800; color: var(--brand-primary-strong); }
+
+/* ---- Data alerts ---- */
+.alert-copy { font-size: 14px; line-height: 1.45; color: var(--text-secondary); margin-bottom: 14px; }
+.alert-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin-bottom: 16px; cursor: pointer; }
+.alert-row strong { display: block; font-size: 15px; font-weight: 800; color: var(--text-ink); }
+.alert-row small { display: block; font-size: 12.5px; color: var(--text-secondary); }
+.alert-levels { display: flex; gap: 8px; margin: 8px 0 10px; }
+.alert-levels .filter-pill { flex: 1; justify-content: center; height: 44px; }
+.alert-all { display: flex; justify-content: center; width: 100%; min-height: 44px; margin-top: 6px; }
+
+/* ---- Push notification (simulasi) ---- */
+html[data-theme] .toast-item[popover].push-note {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 26px;
+  align-items: start;
+  gap: 10px 12px;
+  width: min(352px, calc(100vw - 20px));
+  max-width: none;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #e4e0f7;
+  color: #1b0067;
+  box-shadow: 0 18px 44px rgba(27, 0, 103, 0.3);
+  cursor: pointer;
+}
+html[data-theme] .toast-item[popover].push-note:not(:popover-open):not(.\:popover-open) { display: none; }
+.push-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #efecff; }
+.push-icon img { width: 26px; height: 26px; object-fit: contain; }
+.push-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.push-text small { font-size: 11.5px; font-weight: 700; color: #6b6890; }
+.push-text strong { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.push-text p { font-size: 13px; font-weight: 600; line-height: 1.4; color: #4a4670; margin: 0; }
+html[data-theme] .push-note .toast-close { color: #6b6890; }
+.push-cta { grid-column: 1 / -1; min-height: 44px; border-radius: 13px; background: #4526e0; color: #fff; font-size: 14px; font-weight: 800; }
+html[data-theme='dark'] .toast-item[popover].push-note { background: #2a2458; border-color: #4a3f94; color: #fff; }
+html[data-theme='dark'] .push-note .push-text small,
+html[data-theme='dark'] .push-note .push-text p,
+html[data-theme='dark'] .push-note .toast-close { color: #c9c5ee; }
+html[data-theme='dark'] .push-note .push-cta { background: #5233fd; }
+@media (min-width: 861px) {
+  html[data-theme] .toast-item[popover].push-note { top: max(66px, calc((100dvh - 920px) / 2 + 56px)); }
+}
+
+/* ---- Layar utama HP (simulasi push notif) ---- */
+.ph-screen { position: relative; flex: 1; min-height: 100%; display: flex; flex-direction: column; padding: 70px 18px 34px; background: radial-gradient(120% 80% at 20% 10%, #6a4bff 0%, #2a11a8 45%, #0f0640 100%); color: #fff; }
+.ph-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 10px; margin-top: 150px; }
+.ph-app { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; }
+.ph-app small { font-size: 11.5px; font-weight: 700; }
+.ph-tile { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 15px; color: #fff; }
+.ph-tile svg { width: 28px; height: 28px; }
+.ph-netra .ph-tile { background: #fff; }
+.ph-netra .ph-tile img { width: 40px; height: 40px; object-fit: contain; }
+.ph-badge { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: #ef4444; color: #fff; font-size: 12px; font-style: normal; font-weight: 800; }
+.ph-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding: 14px 10px; border-radius: 28px; background: rgba(255, 255, 255, 0.18); }
+.ph-dock small { display: none; }
+.ph-note { position: absolute; top: 62px; left: 10px; right: 10px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px; border-radius: 22px; background: rgba(255, 255, 255, 0.96); color: #1b0067; text-align: left; box-shadow: 0 18px 44px rgba(8, 3, 40, 0.45); animation: ph-note-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+.ph-note .push-text > span { font-size: 13px; font-weight: 600; line-height: 1.4; color: #4a4670; }
+.ph-note .push-text em { margin-top: 4px; font-size: 13px; font-style: normal; font-weight: 800; color: #4526e0; }
+html[data-theme='dark'] .ph-note { background: #2a2458; color: #fff; }
+html[data-theme='dark'] .ph-note .push-text small,
+html[data-theme='dark'] .ph-note .push-text > span { color: #c9c5ee; }
+html[data-theme='dark'] .ph-note .push-text em { color: #a99bff; }
+@keyframes ph-note-in { from { opacity: 0; transform: translateY(-140%); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ph-note { animation: none; } }
+.alert-phone { display: flex; justify-content: center; width: 100%; min-height: 44px; margin-top: 6px; }

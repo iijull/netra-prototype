@@ -634,7 +634,7 @@ export const INITIAL_ESIMS = [
     quotaLeftGB: 30,
     daysTotal: 30,
     daysLeft: 30,
-    until: 'Pay within 23:59:12',
+    until: 'Pay within 59:12',
     category: 'for-me',
   },
   {

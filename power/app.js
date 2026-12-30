@@ -3,16 +3,16 @@ import {
   TRAVEL_PLANS, INDONESIA_PLANS, PAYMENT_METHODS, VOUCHERS, voucherDiscount,
   INITIAL_ESIMS, INITIAL_NETRA_PROFILES, INITIAL_CART,
   TRANSACTIONS, NOTIFICATIONS, NETRA_CARD_FAQS, HOW_IT_WORKS_FAQS,
-} from './data.js?v=261230141348';
-import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230141348';
-import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230141348';
-import { ICONS } from './icons.js?v=261230141348';
+} from './data.js?v=261230143207';
+import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230143207';
+import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230143207';
+import { ICONS } from './icons.js?v=261230143207';
 // TripMix brand icon (Figma gis:search-map), inlined so the lens and pin can animate separately (see .tmx-* in styles.css)
 const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#3e3567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#5233fd"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
 const tripmixIcon = (h = 24) => `<svg class="tmx-icon" viewBox="0 0 22 24.0392" width="${Math.round(h * 22 / 24)}" height="${h}" aria-hidden="true" focusable="false">${TMX_INNER}</svg>`;
 
-import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry, isTripSyncScreen } from './tripsync.js?v=261230141348';
-import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230141348';
+import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry, isTripSyncScreen } from './tripsync.js?v=261230143207';
+import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230143207';
 
 // ============================================================================
 // APP STATE
@@ -178,9 +178,10 @@ const state = {
   txFilter: 'All',
   notifications: structuredClone(NOTIFICATIONS),
   notifFilter: 'All',
+  dataAlert: { on: true, pct: 20 },
 
   // Countdown timer
-  countdownSec: 86352,
+  countdownSec: 3592,
   countdownTimer: null,
   removedCartItem: null,
 };
@@ -2338,7 +2339,7 @@ function renderPayment() {
       <div class="countdown-card">
         <span style="display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--brand-primary-strong)">${ICONS.clock} Pay within</span>
         <div class="countdown-digits" id="live-countdown">${formatHMS(state.countdownSec)}</div>
-        <small style="font-size:13px;color:var(--text-secondary)">Before Mon, 21 Dec · 13:29 WIB</small>
+        <small style="font-size:13px;color:var(--text-secondary)">Before Sun, 20 Dec · 10:41 WIB</small>
       </div>
 
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
@@ -4164,9 +4165,9 @@ function renderProfile() {
           <span class="row-icon">${ICONS.sparkles}</span><span class="row-text"><strong>Theme</strong></span>
           <span class="row-val" data-theme-label>${THEME_LABELS[currentTheme()]}</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
         </button>
-        <button type="button" class="list-row" data-action="go" data-target="notifications">
+        <button type="button" class="list-row" data-action="open-sheet" data-sheet="data-alert">
           <span class="row-icon">${ICONS.bell}</span><span class="row-text"><strong>Notifications</strong></span>
-          <span class="row-val">Data low at 10%</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
+          <span class="row-val">${state.dataAlert.on ? `Data low at ${state.dataAlert.pct}%` : 'Data alerts off'}</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
         </button>
         <div class="list-row">
           <span class="row-icon">${ICONS.shield}</span>
@@ -4418,6 +4419,100 @@ async function finishLogin(message) {
   await closeSheet();
   if (fromOnboarding) navigate('home', {}, 'reset');
   if (resume) continuePay(); // tadi sudah menekan Pay now, jangan disuruh mengulang
+}
+
+// Banner gaya push notification HP (simulasi): ikon app, isi pesan, dan satu tombol aksi
+function showPush({ title, body, actionLabel, onAction, duration = 9000 }) {
+  toastRegion.innerHTML = '';
+  clearTimeout(activeToastTimer);
+  const note = document.createElement('div');
+  note.className = 'toast-item push-note';
+  note.setAttribute('popover', 'manual');
+  note.innerHTML = `
+    <span class="push-icon" aria-hidden="true"><img src="../assets/netra2027-mark.png" alt=""></span>
+    <div class="push-text">
+      <small>NETRA · now</small>
+      <strong>${escapeHtml(title)}</strong>
+      <p>${escapeHtml(body)}</p>
+    </div>
+    <button type="button" class="toast-close" aria-label="Dismiss notification">${ICONS.x}</button>
+    <button type="button" class="push-cta">${escapeHtml(actionLabel)}</button>
+  `;
+  toastRegion.appendChild(note);
+  const dismiss = () => {
+    clearTimeout(activeToastTimer);
+    try { if (note.matches(':popover-open')) note.hidePopover(); } catch { note.remove(); }
+  };
+  note.addEventListener('click', (e) => {
+    if (e.target.closest('.toast-close')) { dismiss(); return; }
+    dismiss();
+    onAction();
+  });
+  try { note.showPopover(); } catch { note.classList.add(':popover-open'); }
+  announce(`${title}. ${body}`);
+  activeToastTimer = setTimeout(() => {
+    if (!note.contains(document.activeElement)) dismiss();
+  }, duration);
+}
+
+// Isi notifikasi data menipis sesuai batas di Data alerts; sekalian dicatat di daftar Notifications
+function lowDataAlert() {
+  if (!state.signedIn || !state.dataAlert.on) return null;
+  const esim = state.esims.find((x) => x.status === 'Active' && !x.phoneNumber) || state.esims.find((x) => x.status === 'Active');
+  if (!esim) return null;
+  const left = +((esim.quotaTotalGB * state.dataAlert.pct) / 100).toFixed(1);
+  const title = `${esim.label || esim.name} is running low`;
+  const body = `${left} GB left of ${esim.quotaTotalGB} GB. Top up to stay online.`;
+  state.notifications = [
+    { id: 'n-low', group: 'TODAY', category: 'My eSIM', icon: 'gauge', iconBg: '#fef3c7', iconColor: '#b45309', title, body, time: 'Now', unread: true, cta: 'Top up', ctaPrimary: true, action: 'topup', esimId: esim.id },
+    ...state.notifications.filter((n) => n.id !== 'n-low'),
+  ];
+  return { esim, title, body };
+}
+
+function openTopupFor(esimId) {
+  state.activeEsimId = esimId;
+  state.selectedTopupPlan = 'same';
+  state.topupShowAll = null;
+  navigate('topup');
+}
+
+function previewDataAlert() {
+  const note = lowDataAlert();
+  if (!note) return;
+  closeSheet().then(() => {
+    render();
+    showPush({ title: note.title, body: note.body, actionLabel: 'Top up', onAction: () => openTopupFor(note.esim.id) });
+  });
+}
+
+// Layar utama HP (simulasi): push notif muncul saat app NETRA sedang ditutup
+function renderPhoneHome() {
+  const note = lowDataAlert();
+  const app = (label, icon, bg) => `<div class="ph-app" aria-hidden="true"><span class="ph-tile" style="background:${bg}">${ICONS[icon]}</span><small>${label}</small></div>`;
+  return `
+    <div class="ph-screen" role="group" aria-label="Phone home screen">
+      <div class="ph-grid">
+        ${app('Calendar', 'calendar', '#ef4444')}${app('Camera', 'camera', '#4b5563')}${app('Maps', 'mapPin', '#16a34a')}${app('Mail', 'mail', '#2563eb')}
+        ${app('Clock', 'clock', '#111827')}${app('Photos', 'heart', '#ec4899')}${app('Wallet', 'wallet', '#0f766e')}${app('Settings', 'settings', '#6b7280')}
+        <button type="button" class="ph-app ph-netra" data-action="ph-open-app" aria-label="Open NETRA">
+          <span class="ph-tile"><img src="../assets/netra2027-mark.png" alt="">${note ? '<i class="ph-badge">1</i>' : ''}</span><small>NETRA</small>
+        </button>
+      </div>
+      ${note ? `
+        <button type="button" class="ph-note" data-action="ph-open-note" data-esim-id="${note.esim.id}">
+          <span class="push-icon" aria-hidden="true"><img src="../assets/netra2027-mark.png" alt=""></span>
+          <span class="push-text">
+            <small>NETRA · now</small>
+            <strong>${escapeHtml(note.title)}</strong>
+            <span>${escapeHtml(note.body)}</span>
+            <em>Tap to top up</em>
+          </span>
+        </button>` : ''}
+      <div class="ph-dock" aria-hidden="true">
+        ${app('', 'phone', '#22c55e')}${app('', 'search', '#3b82f6')}${app('', 'compass', '#0ea5e9')}${app('', 'star', '#f59e0b')}
+      </div>
+    </div>`;
 }
 
 function openNamedSheet(sheetName, extra = {}) {
@@ -5189,6 +5284,31 @@ function openNamedSheet(sheetName, extra = {}) {
         <button type="submit" class="btn btn--primary btn--full">Save changes</button>
       </form>
     `;
+  } else if (sheetName === 'data-alert') {
+    const a = state.dataAlert;
+    html = `
+      <div class="sheet-head" style="margin-bottom:6px">
+        <h1 id="sheet-title">Data alerts</h1>
+        <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
+      </div>
+      <p class="alert-copy">We’ll send a notification before an eSIM runs out of data.</p>
+      <label class="alert-row">
+        <span><strong>Warn me when data is low</strong><small>For all your eSIMs</small></span>
+        <input type="checkbox" class="toggle-switch" data-action="toggle-data-alert" ${a.on ? 'checked' : ''}>
+      </label>
+      ${a.on ? `
+        <p class="overline">NOTIFY ME AT</p>
+        <div class="alert-levels" role="group" aria-label="Notify me at">
+          ${[30, 20, 10].map((n) => `<button type="button" class="filter-pill ${a.pct === n ? 'is-active' : ''}" aria-pressed="${a.pct === n}" data-action="set-data-alert" data-pct="${n}">${n}% left</button>`).join('')}
+        </div>
+        <p class="alert-copy">On a 10 GB plan, that’s ${a.pct / 10} GB left.</p>
+        ${state.signedIn
+          ? `<button type="button" class="btn btn--secondary btn--full" data-action="preview-data-alert">${ICONS.bell} Send a test notification</button>
+             <button type="button" class="link-btn alert-phone" data-action="push-phone-home">See it on the phone’s home screen</button>`
+          : '<p class="alert-copy">Sign in to get these alerts for your eSIMs.</p>'}
+      ` : '<p class="alert-copy">You won’t be warned before your data runs out.</p>'}
+      ${state.signedIn && currentRoute().screen !== 'notifications' ? '<button type="button" class="link-btn alert-all" data-action="see-notifications">See all notifications</button>' : ''}
+    `;
   } else if (sheetName === 'promo-claimed') {
     const claimed = state.promo.lastClaimed || state.promo.claimed.find((c) => c.isFreeEsim) || {
       title: 'eSIM Telkomsel Perdana 3GB, 30 Hr',
@@ -5234,7 +5354,7 @@ function openNamedSheet(sheetName, extra = {}) {
 // MAIN RENDER LOOP
 // ============================================================================
 const TAB_SCREENS = new Set(['home', 'promo', 'my-esim', 'netra-card', 'profile']);
-const LIGHT_STATUSBAR_SCREENS = new Set(['splash', 'onboarding', 'home', 'usage', 'tripsync', 'tripsync-trip', 'tripsync-invite', 'tripsync-lock', 'tripsync-new']);
+const LIGHT_STATUSBAR_SCREENS = new Set(['splash', 'onboarding', 'home', 'usage', 'tripsync', 'tripsync-trip', 'tripsync-invite', 'tripsync-lock', 'tripsync-new', 'phone-home']);
 
 // ============================================================================
 // Infinite, always-on promo carousel (Home): clone-based loop + autoplay,
@@ -5437,7 +5557,7 @@ function render() {
   if (isTripSyncScreen(screen)) state.tripBuy = null;
 
   statusbar.dataset.theme = LIGHT_STATUSBAR_SCREENS.has(screen) ? 'light' : 'dark';
-  homeIndicator.dataset.theme = screen === 'splash' ? 'light' : 'dark';
+  homeIndicator.dataset.theme = screen === 'splash' || screen === 'phone-home' ? 'light' : 'dark';
 
   const showTabs = TAB_SCREENS.has(screen);
   tabbar.classList.toggle('is-hidden', !showTabs);
@@ -5486,6 +5606,7 @@ function render() {
     tripsync: () => renderTripSyncEmbed('tripsync', state.tripResume === 'tripsync'),
     'tripsync-trip': () => renderTripSyncEmbed('tripsync-trip', state.tripResume === 'tripsync-trip'),
     'tripsync-invite': () => renderTripSyncEmbed('tripsync-invite', state.tripResume === 'tripsync-invite'),
+    'phone-home': renderPhoneHome,
     'tripsync-lock': () => renderTripSyncEmbed('tripsync-lock', state.tripResume === 'tripsync-lock'),
     'tripsync-new': () => renderTripSyncEmbed('tripsync-new', state.tripResume === 'tripsync-new'),
     indonesia: renderIndonesia,
@@ -5508,7 +5629,7 @@ function render() {
 
   if (screen === 'payment') {
     const pm = getPaymentMethod();
-    state.countdownSec = pm.type === 'qris' ? 899 : 86352;
+    state.countdownSec = pm.type === 'qris' ? 899 : 3592;
   } else if (screen === 'pick-number') {
     state.countdownSec = 582;
   }
@@ -5532,7 +5653,7 @@ function render() {
 
   if (screen === 'payment') {
     const pm = getPaymentMethod();
-    startCountdown(pm.type === 'qris' ? 899 : 86352);
+    startCountdown(pm.type === 'qris' ? 899 : 3592);
   } else if (screen === 'pick-number') {
     startCountdown(582);
   }
@@ -6510,13 +6631,35 @@ document.addEventListener('click', (e) => {
       showToast('All notifications marked as read');
       break;
     case 'open-notif-settings':
-      showToast('Data low alert threshold: 10% remaining');
+      openNamedSheet('data-alert');
+      break;
+    case 'set-data-alert':
+      state.dataAlert.pct = Number(el.dataset.pct);
+      openNamedSheet('data-alert');
+      render();
+      break;
+    case 'see-notifications':
+      closeSheet().then(() => navigate('notifications'));
+      break;
+    case 'preview-data-alert':
+      previewDataAlert();
+      break;
+    case 'push-phone-home':
+      closeSheet().then(() => { toastRegion.innerHTML = ''; navigate('phone-home', {}, 'reset'); });
+      break;
+    case 'ph-open-app':
+      navigate('home', {}, 'reset');
+      break;
+    case 'ph-open-note':
+      // buka app dari notifikasi: Back dari top up kembali ke Home app
+      state.stack = [{ screen: 'home', params: {} }];
+      openTopupFor(el.dataset.esimId);
       break;
     case 'open-notif': {
       const n = state.notifications.find((x) => x.id === el.dataset.id);
       if (n) {
         n.unread = false;
-        if (n.action === 'topup') { state.selectedTopupPlan = 'same'; navigate('topup'); }
+        if (n.action === 'topup') { if (n.esimId) state.activeEsimId = n.esimId; state.selectedTopupPlan = 'same'; navigate('topup'); }
         else if (n.action === 'payment') navigate('payment');
         else if (n.action === 'plans') navigate(state.selectedCountries.length ? 'plans' : 'search');
         else if (n.action === 'netra-card') { state.ncView = 'manage'; navigate('netra-card', {}, 'tab'); }
@@ -6662,6 +6805,10 @@ document.addEventListener('change', (e) => {
     render();
   } else if (e.target.id === 'save-card-toggle') {
     state.cardForm.save = e.target.checked;
+  } else if (e.target.dataset.action === 'toggle-data-alert') {
+    state.dataAlert.on = e.target.checked;
+    openNamedSheet('data-alert');
+    render();
   } else if (e.target.dataset.action === 'toggle-filter-5g') {
     state.planFilter5G = e.target.checked;
     openNamedSheet('filters');
