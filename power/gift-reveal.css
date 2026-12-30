@@ -230,7 +230,7 @@
 .gc-hint.is-off { opacity: 0; }
 
 /* preview di halaman "Send as a gift" */
-.gc-slot { width: min(100%, 280px); aspect-ratio: 39 / 66; flex-shrink: 0; margin: 0 auto; overflow: hidden; border-radius: 28px; background: #0b1530; box-shadow: 0 16px 36px rgba(10, 26, 60, 0.22); }
+.gc-slot { width: min(100%, 210px); aspect-ratio: 39 / 66; flex-shrink: 0; margin: 0 auto; overflow: hidden; border-radius: 28px; background: #0b1530; box-shadow: 0 16px 36px rgba(10, 26, 60, 0.22); }
 .gc-slot canvas { touch-action: pan-y; }
 
 @media (prefers-reduced-motion: reduce) {

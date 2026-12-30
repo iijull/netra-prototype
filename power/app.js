@@ -94,14 +94,10 @@ const state = {
 
   // Plan Detail & Who is it for
   selectedPlanId: 'jp-tw-5g',
-  whoFor: 'me',
-  customLabel: '',
   giftDraft: null,
   sentGifts: [],
   sentQuery: '',
   giftSeen: false, // animasi buka hadiah otomatis hanya sekali
-  customColor: '#a4ea6b',
-  makePrimary: true,
 
   // 06 Send as a gift (exact Figma fields)
   gift: {
@@ -145,7 +141,6 @@ const state = {
   appliedVoucher: 'NETRA10',
   tempVoucher: 'NETRA10',
   paymentMethodId: 'bca',
-  termsAccepted: true,
   cardForm: {
     number: '4242 4242 4242 4242',
     expiry: '08/28',
@@ -693,8 +688,6 @@ function getCheckoutSummary() {
     flags = p.countries.map((c) => FLAGS[c]);
     tags = [
       { text: 'For me', cls: 'badge--blue' },
-      ...(state.customLabel ? [{ text: state.customLabel, cls: 'badge--lime-soft', dot: state.customColor }] : []),
-      ...(state.makePrimary ? [{ text: 'Primary eSIM', cls: 'badge--neutral' }] : []),
     ];
   }
 
@@ -1874,9 +1867,11 @@ function renderPlanDetail() {
           <small>Total</small>
           <strong>${formatPrice(p.priceIDR)}</strong>
         </div>
-        <button type="button" class="btn btn--primary" style="flex:1" data-action="open-sheet" data-sheet="who-for">
-          Continue
-        </button>
+        <button type="button" class="btn btn--secondary btn--sm" data-action="add-plan-to-cart">Add to cart</button>
+      </div>
+      <div class="active-esim-actions">
+        <button type="button" class="btn btn--secondary" data-action="gift-plan">${ICONS.gift} Send as a gift</button>
+        <button type="button" class="btn btn--primary" data-action="buy-plan-now">Buy now</button>
       </div>
     </div>
   `;
@@ -1901,7 +1896,6 @@ function renderGiftDetails() {
 
     <form id="gift-form" class="screen-body screen-body--with-cta" novalidate>
       <h2 style="font-size:17px;font-weight:800">Who gets it?</h2>
-      <small style="font-size:12.5px;color:var(--text-secondary);margin-top:-6px">Add a label to find them fast when you top up. Only you see it.</small>
       ${g.recipients.map((r, i) => `
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
@@ -1918,13 +1912,16 @@ function renderGiftDetails() {
             <input id="gift-email-${i}" type="email" class="input-box" data-gift-field="email" data-index="${i}" required value="${escapeHtml(r.email)}" placeholder="name@email.com">
             <span class="field-error">Enter a valid email that isn’t already on this list.</span>
           </div>
-          <div class="field-group">
-            <label for="gift-label-${i}">Label (optional)</label>
-            <input id="gift-label-${i}" class="input-box" data-gift-field="label" data-index="${i}" maxlength="20" value="${escapeHtml(r.label || '')}" placeholder="e.g. Family, Work, Japan Trip">
-          </div>
-          <div class="swatch-row" role="group" aria-label="Label color">
-            ${LABEL_COLORS.map((c) => `<button type="button" class="swatch-btn ${r.color === c ? 'is-selected' : ''}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${r.color === c}" data-action="gift-color" data-index="${i}" data-color="${c}"></button>`).join('')}
-          </div>
+          ${r.labelOpen || r.label ? `
+            <div class="field-group">
+              <label for="gift-label-${i}">Label (optional)</label>
+              <input id="gift-label-${i}" class="input-box" data-gift-field="label" data-index="${i}" maxlength="20" value="${escapeHtml(r.label || '')}" placeholder="e.g. Family, Work, Japan Trip">
+            </div>
+            <div class="swatch-row" role="group" aria-label="Label color">
+              ${LABEL_COLORS.map((c) => `<button type="button" class="swatch-btn ${r.color === c ? 'is-selected' : ''}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${r.color === c}" data-action="gift-color" data-index="${i}" data-color="${c}"></button>`).join('')}
+            </div>
+            <small style="font-size:12.5px;color:var(--text-secondary)">Only you see it. It helps you find them when you top up.</small>
+          ` : `<button type="button" class="link-btn" style="font-size:13px;align-self:flex-start" data-action="gift-label-open" data-index="${i}">+ Add a label</button>`}
         </div>`).join('')}
       ${n < MAX_GIFT_RECIPIENTS
         ? '<button type="button" class="btn btn--soft btn--sm btn--full" data-action="gift-add">+ Add another person</button>'
@@ -1932,7 +1929,7 @@ function renderGiftDetails() {
       <small style="font-size:12.5px;color:var(--text-secondary)">Each person gets their own eSIM, QR code and setup guide by email.</small>
 
       <h2 style="font-size:17px;font-weight:800">Greeting card</h2>
-      <div class="filter-strip" style="flex-shrink:0;flex-wrap:wrap">
+      <div class="filter-strip" id="gift-theme-strip" style="flex-shrink:0;position:relative">
         ${THEMES.map(({ name: id }) => `
           <button type="button" class="filter-pill ${g.occasion === id ? 'is-active' : ''}" aria-pressed="${g.occasion === id}" data-action="set-gift-occasion" data-occ="${id}">
             ${g.occasion === id ? `<span style="color:var(--brand-lime);display:grid">${ICONS.check}</span>` : ''} ${id}
@@ -1945,9 +1942,6 @@ function renderGiftDetails() {
         </div>
         <small style="font-size:12.5px;color:var(--text-secondary)">${paletteFor(g.occasion, g.cardColor).name}</small>
       </div>
-
-      <div class="gc-slot" id="gift-card-slot"></div>
-      <button type="button" class="link-btn" style="align-self:center;margin-top:-6px" data-action="gift-reveal-preview">${ICONS.gift} Preview how they open it</button>
 
       ${n > 1 ? `
         <div style="display:flex;flex-direction:column;gap:6px">
@@ -1966,28 +1960,17 @@ function renderGiftDetails() {
         ${n > 1 ? `<button type="button" id="gift-msg-toggle" class="link-btn" style="font-size:13px;align-self:flex-start" data-action="gift-msg-toggle">${escapeHtml(view.toggleLabel)}</button>` : ''}
       </div>
 
-      <div class="field-group">
-        <label>When should we email the gift?</label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <button type="button" class="sheet-option ${g.scheduleType === 'now' ? 'is-selected' : ''}" style="justify-content:center;padding:14px 10px" data-action="set-gift-schedule" data-val="now">
-            ${ICONS.send} <strong style="font-size:14.5px">Send now</strong>
-          </button>
-          <button type="button" class="sheet-option ${g.scheduleType === 'later' ? 'is-selected' : ''}" style="justify-content:center;padding:14px 10px" data-action="set-gift-schedule" data-val="later">
-            ${ICONS.calendar} <strong style="font-size:14.5px">Schedule</strong>
-          </button>
+      <div class="gc-slot" id="gift-card-slot"></div>
+      <button type="button" class="link-btn" style="align-self:center;margin-top:-6px" data-action="gift-reveal-preview">${ICONS.gift} Preview how they open it</button>
+
+      <div class="card" style="display:flex;align-items:center;gap:12px;padding:14px">
+        <span style="display:grid;flex-shrink:0;color:var(--brand-primary-strong)">${g.scheduleType === 'later' ? ICONS.calendar : ICONS.send}</span>
+        <div style="flex:1;min-width:0">
+          <strong style="display:block;font-size:14.5px;font-weight:800">${g.scheduleType === 'later' ? `Sends ${formatGiftArrival(g.scheduleDate, g.scheduleTime)} WIB` : 'Sends right after you pay'}</strong>
+          <small style="font-size:12.5px;color:var(--text-secondary)">By email, with the card and eSIM link.</small>
+          ${g.scheduleType === 'later' ? '<button type="button" class="link-btn" style="display:block;font-size:13px;padding:6px 0 0" data-action="set-gift-schedule" data-val="now">Send right after I pay instead</button>' : ''}
         </div>
-        <small style="display:block;font-size:12.5px;color:var(--text-secondary);margin-top:8px">${g.scheduleType === 'later'
-          ? 'We’ll email your card and eSIM link on the date you pick.'
-          : 'They’ll get your card and eSIM link by email right after you pay.'}</small>
-        ${g.scheduleType === 'later' ? `
-          <button type="button" class="gift-scheduled-bar" data-action="set-gift-schedule" data-val="later">
-            <span style="display:flex;align-items:center;gap:8px;color:var(--brand-primary-strong)">
-              ${ICONS.calendar}
-              <strong style="color:var(--text-ink);font-size:14px">Sends ${formatGiftArrival(g.scheduleDate, g.scheduleTime)} WIB</strong>
-            </span>
-            <span style="color:var(--brand-primary-strong);font-size:13px;font-weight:700">Change</span>
-          </button>
-        ` : ''}
+        <button type="button" class="link-btn" style="font-size:13px" data-action="set-gift-schedule" data-val="later">${g.scheduleType === 'later' ? 'Change' : 'Schedule'}</button>
       </div>
 
       <div class="sticky-cta" style="margin:auto -16px -28px">
@@ -2080,12 +2063,9 @@ function renderCheckout() {
         <div class="summary-row is-total"><span>Total</span><strong>${formatPrice(sum.total)}</strong></div>
       </div>
 
-      <label style="display:flex;align-items:flex-start;gap:12px;padding:0 4px;cursor:pointer">
-        <input type="checkbox" class="custom-check" id="terms-check" ${state.termsAccepted ? 'checked' : ''}>
-        <span style="font-size:13.5px;line-height:1.45;color:var(--text-secondary)">
-          I agree to the <strong style="color:var(--brand-primary-strong)">Terms of Service</strong>. eSIMs can’t be refunded once installed.
-        </span>
-      </label>
+      <p style="padding:0 4px;text-align:center;font-size:13px;line-height:1.45;color:var(--text-secondary)">
+        By paying, you agree to the <strong style="color:var(--brand-primary-strong)">Terms of Service</strong>. eSIMs can’t be refunded once installed.
+      </p>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--text-secondary)">
         ${ICONS.lock} Encrypted and processed by Midtrans
@@ -2098,7 +2078,7 @@ function renderCheckout() {
           <small>Total</small>
           <strong>${formatPrice(sum.total)}</strong>
         </div>
-        <button type="button" class="btn btn--primary" style="flex:1" ${state.termsAccepted ? '' : 'disabled'} data-action="pay-now">
+        <button type="button" class="btn btn--primary" style="flex:1" data-action="pay-now">
           Pay now
         </button>
       </div>
@@ -2302,6 +2282,8 @@ function renderPayment() {
 // ============================================================================
 // 10 · SUCCESS & IN-01 / IN-02 INSTALL eSIM
 // ============================================================================
+const ESIM_LABEL_COLORS = ['#c9f3e4', '#eefbe2', '#fce7f3', '#ede9fe', '#e0f2fe', '#fef3c7'];
+
 function renderSuccess() {
   const order = state.lastOrder || {
     id: 'NTX-20261218-0042',
@@ -2314,6 +2296,7 @@ function renderSuccess() {
   const isGift = order.mode === 'gift';
   const isTopup = order.mode === 'topup';
   const isCard = order.mode === 'netra-card';
+  const mine = order.esimId && state.esims.find((e) => e.id === order.esimId);
 
   return `
     <div class="success-hero">
@@ -2335,11 +2318,26 @@ function renderSuccess() {
       ${!isGift && !isTopup && !isCard ? `
         <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install now</button>
         <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:-6px">About 1 minute · use Wi-Fi</p>
-        <button type="button" class="btn btn--secondary btn--full" data-action="start-topup" data-esim-id="${state.activeEsimId}">Top up data</button>
         ${order.mode === 'tripmix' ? renderTripHandoff(ICONS, state.tripmix) : ''}
       ` : `
         <button type="button" class="btn btn--primary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
       `}
+
+      ${mine ? `
+        <div class="card" style="display:flex;flex-direction:column;gap:12px">
+          <div class="field-group">
+            <label for="new-esim-name">Name this eSIM (optional)</label>
+            <input id="new-esim-name" class="input-box" maxlength="24" value="${escapeHtml(mine.label === order.title ? '' : mine.label)}" placeholder="e.g. Japan Trip">
+          </div>
+          <div class="swatch-row">
+            ${ESIM_LABEL_COLORS.map((c) => `<button type="button" class="swatch-btn ${mine.labelBg === c ? 'is-selected' : ''}" style="background:${c}" aria-label="Color ${c}" data-action="set-new-esim-color" data-color="${c}"></button>`).join('')}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div><strong style="display:block;font-size:15px">Primary eSIM</strong><small style="font-size:13px;color:var(--text-secondary)">Used first for data when you travel.</small></div>
+            <input type="checkbox" class="toggle-switch" id="new-esim-primary" aria-label="Primary eSIM" ${mine.primary ? 'checked' : ''}>
+          </div>
+        </div>
+      ` : ''}
 
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
         <strong style="font-size:16px;font-weight:800">${isGift || order.topupFor ? 'Your order' : 'Before you fly'}</strong>
@@ -3505,9 +3503,7 @@ function toastAddedToCart(item, added, name) {
 function addPlanToCart() {
   const p = getPlan();
   const base = planBase(p);
-  const label = state.customLabel.trim();
-  const item = addToCart({ ...base, whoFor: 'me', key: `${base.planId}|me|${label.toLowerCase()}`, tag: 'For me', tagClass: 'badge--blue', label, primary: state.makePrimary, qty: 1 });
-  state.customLabel = '';
+  const item = addToCart({ ...base, whoFor: 'me', key: `${base.planId}|me|`, tag: 'For me', tagClass: 'badge--blue', label: '', primary: true, qty: 1 });
   toastAddedToCart(item, 1, `${p.regionLabel} ${p.quotaLabel}`);
 }
 
@@ -4274,50 +4270,7 @@ function renderPhoneCheck() {
 function openNamedSheet(sheetName, extra = {}) {
   let html = '';
 
-  if (sheetName === 'who-for') {
-    const colors = LABEL_COLORS;
-    html = `
-      <div class="sheet-head">
-        <h1 id="sheet-title">Who's this eSIM for?</h1>
-        <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <button type="button" class="sheet-option ${state.whoFor === 'me' ? 'is-selected' : ''}" data-action="set-who-for" data-val="me">
-          <span class="opt-icon">${ICONS.user}</span>
-          <span class="opt-text"><strong>For me</strong><small>Install it on this phone.</small></span>
-          <span class="opt-radio">${state.whoFor === 'me' ? ICONS.check : ''}</span>
-        </button>
-        <button type="button" class="sheet-option ${state.whoFor === 'gift' ? 'is-selected' : ''}" data-action="set-who-for" data-val="gift">
-          <span class="opt-icon">${ICONS.gift}</span>
-          <span class="opt-text"><strong>Send as a gift</strong><small>To one person or more, with a greeting card.</small></span>
-          <span class="opt-radio">${state.whoFor === 'gift' ? ICONS.check : ''}</span>
-        </button>
-
-        ${state.whoFor === 'me' ? `
-          <div class="field-group" style="margin-top:6px">
-            <label for="esim-label-input">Give it a name (optional)</label>
-            <input id="esim-label-input" class="input-box" maxlength="25" value="${escapeHtml(state.customLabel)}" placeholder="e.g. Japan Trip">
-          </div>
-          <div class="swatch-row">
-            ${colors.map((c) => `<button type="button" class="swatch-btn ${state.customColor === c ? 'is-selected' : ''}" style="background:${c}" aria-label="Color ${c}" data-action="set-label-color" data-color="${c}"></button>`).join('')}
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px">
-            <div><strong style="display:block;font-size:15px">Make it my primary eSIM</strong><small style="font-size:13px;color:var(--text-secondary)">Used first for data when you travel.</small></div>
-            <input type="checkbox" class="toggle-switch" id="primary-esim-toggle" ${state.makePrimary ? 'checked' : ''}>
-          </div>
-        ` : ''}
-
-        ${state.whoFor === 'gift' ? `
-          <button type="button" class="btn btn--primary btn--full" style="margin-top:8px" data-action="buy-plan-now">Continue</button>
-        ` : `
-          <div class="active-esim-actions" style="margin-top:8px">
-            <button type="button" class="btn btn--secondary btn--sm" data-action="add-plan-to-cart">Add to cart</button>
-            <button type="button" class="btn btn--primary btn--sm" data-action="buy-plan-now">Buy now</button>
-          </div>
-        `}
-      </div>
-    `;
-  } else if (sheetName === 'tm-countries') {
+  if (sheetName === 'tm-countries') {
     // Exact Figma OP-03 · Pick countries sheet
     const q = state.tripmix.countrySearch.trim().toLowerCase();
     const list = ALL_COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q) || c.idName.toLowerCase().includes(q));
@@ -5012,7 +4965,7 @@ function openNamedSheet(sheetName, extra = {}) {
     `;
   } else if (sheetName === 'esim-label') {
     const esim = getActiveEsim();
-    const colors = ['#c9f3e4', '#eefbe2', '#fce7f3', '#ede9fe', '#e0f2fe', '#fef3c7'];
+    const colors = ESIM_LABEL_COLORS;
     html = `
       <div class="sheet-head"><h1 id="sheet-title">Edit label</h1><button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button></div>
       <form id="esim-label-form" style="display:flex;flex-direction:column;gap:14px">
@@ -5289,6 +5242,9 @@ function render() {
   initBannerCarousel();
   filterSent();
   syncGiftPreview(screen === 'gift-details' ? document.getElementById('gift-card-slot') : null, screen === 'gift-details' ? giftCardProps() : null);
+  const themeStrip = document.getElementById('gift-theme-strip');
+  const themeOn = themeStrip?.querySelector('.is-active');
+  if (themeOn) themeStrip.scrollLeft = themeOn.offsetLeft - (themeStrip.clientWidth - themeOn.offsetWidth) / 2;
   syncGiftReveal(screen);
   if (screen === 'received-detail' && !state.giftSeen) {
     state.giftSeen = true;
@@ -5362,10 +5318,10 @@ function completePayment() {
     const newEsim = {
       id: `esim-${Date.now()}`,
       name: `${sum.title} eSIM`,
-      label: state.customLabel || sum.title,
+      label: sum.title,
       labelBg: '#c9f3e4',
       countries: isTm && state.tripmix.countries.length ? state.tripmix.countries : p.countries,
-      primary: state.makePrimary,
+      primary: true,
       status: 'Active',
       quotaTotalGB: isTm ? (state.tripmix.dataGB + 5) : p.quotaGB,
       quotaLeftGB: isTm ? (state.tripmix.dataGB + 5) : p.quotaGB,
@@ -5376,7 +5332,9 @@ function completePayment() {
       iccid: '8981 0020 2721 8840 019',
       category: 'for-me',
     };
-    if (state.makePrimary) state.esims.forEach((x) => { x.primary = false; });
+    state.lastOrder.esimId = newEsim.id;
+    state.lastOrder.prevPrimaryId = state.esims.find((x) => x.primary)?.id;
+    state.esims.forEach((x) => { x.primary = false; });
     state.esims.unshift(newEsim);
     state.activeEsimId = newEsim.id;
   }
@@ -5724,28 +5682,24 @@ document.addEventListener('click', (e) => {
       render();
       break;
     }
-    case 'set-who-for':
-      state.whoFor = el.dataset.val;
-      openNamedSheet('who-for');
-      break;
-    case 'set-label-color':
-      state.customColor = el.dataset.color;
-      openNamedSheet('who-for');
-      break;
     case 'add-plan-to-cart':
       closeSheet();
       addPlanToCart();
       render();
       break;
     case 'buy-plan-now':
-      closeSheet();
-      if (state.whoFor === 'gift') {
-        openGiftFlow(planBase(getPlan()));
-      } else {
-        state.checkoutMode = 'single';
-        navigate('checkout');
-      }
+      state.checkoutMode = 'single';
+      navigate('checkout');
       break;
+    case 'gift-plan':
+      openGiftFlow(planBase(getPlan()));
+      break;
+    case 'set-new-esim-color': {
+      const mine = state.esims.find((e) => e.id === state.lastOrder?.esimId);
+      if (mine) mine.labelBg = el.dataset.color;
+      render();
+      break;
+    }
     case 'gift-add': {
       if (state.gift.recipients.length >= MAX_GIFT_RECIPIENTS) break;
       state.gift.recipients.push({ name: '', email: '', label: '', color: LABEL_COLORS[state.gift.recipients.length % LABEL_COLORS.length] });
@@ -5773,6 +5727,11 @@ document.addEventListener('click', (e) => {
     case 'set-gift-card-color':
       state.gift.cardColor = Number(el.dataset.color);
       render();
+      break;
+    case 'gift-label-open':
+      state.gift.recipients[Number(el.dataset.index)].labelOpen = true;
+      render();
+      document.getElementById(`gift-label-${el.dataset.index}`)?.focus({ preventScroll: true });
       break;
     case 'gift-color':
       state.gift.recipients[Number(el.dataset.index)].color = el.dataset.color;
@@ -6300,8 +6259,9 @@ document.addEventListener('input', (e) => {
     render();
     const inp = document.getElementById('tx-search');
     if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
-  } else if (id === 'esim-label-input') {
-    state.customLabel = e.target.value;
+  } else if (id === 'new-esim-name') {
+    const mine = state.esims.find((x) => x.id === state.lastOrder?.esimId);
+    if (mine) mine.label = e.target.value.trim() || state.lastOrder.title;
   } else if (e.target.dataset.giftField) {
     const person = state.gift.recipients[Number(e.target.dataset.index)];
     if (!person) return;
@@ -6336,11 +6296,11 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('change', (e) => {
-  if (e.target.id === 'terms-check') {
-    state.termsAccepted = e.target.checked;
+  if (e.target.id === 'new-esim-primary') {
+    const { esimId, prevPrimaryId } = state.lastOrder || {};
+    const keep = e.target.checked ? esimId : prevPrimaryId;
+    state.esims.forEach((x) => { x.primary = x.id === keep; });
     render();
-  } else if (e.target.id === 'primary-esim-toggle') {
-    state.makePrimary = e.target.checked;
   } else if (e.target.id === 'save-card-toggle') {
     state.cardForm.save = e.target.checked;
   } else if (e.target.dataset.action === 'toggle-filter-5g') {
