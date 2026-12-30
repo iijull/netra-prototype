@@ -24,8 +24,8 @@ import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230104923';
-import { createLocale } from './locale.js?v=261230104923';
+} from './gift.js?v=261230110418';
+import { createLocale } from './locale.js?v=261230110418';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);
@@ -481,7 +481,7 @@ function renderMatch() {
         <strong class="match-price">${formatPrice(plan.priceIDR)}</strong>
         <button class="btn btn--primary btn--full" data-action="buy-tripmix">Beli sekarang</button>
         <button class="btn btn--secondary btn--full" data-action="gift-tripmix">${ICONS.gift} ${lang('Kirim sebagai hadiah', 'Send as a gift')}</button>
-        <button class="btn btn--soft btn--full" data-action="add-tripmix-cart">${ICONS.bag} Tambah ke keranjang</button>
+        <button class="btn btn--soft btn--full" data-action="add-tripmix-cart">${ICONS.bagPlus} Tambah ke keranjang</button>
         <button class="link-btn" data-action="share-match">${ICONS.copy} ${lang('Salin link paket', 'Copy share link')}</button>
       </aside>
     </div>
@@ -1708,7 +1708,7 @@ function renderDetail() {
         <p class="regular-plan-note">${lang('QR instalasi tersedia setelah pembayaran.', 'Your installation QR is available after payment.')}</p>
         <button class="btn btn--primary btn--full" data-action="buy-plan-now" data-plan-id="${esc(plan.id)}">Beli sekarang</button>
         <button class="btn btn--secondary btn--full" data-action="gift-plan" data-plan-id="${esc(plan.id)}">${ICONS.gift} ${lang('Kirim sebagai hadiah', 'Send as a gift')}</button>
-        <button class="btn btn--soft btn--full" data-action="add-plan-cart" data-plan-id="${esc(plan.id)}">${ICONS.bag} Tambah ke keranjang</button>
+        <button class="btn btn--soft btn--full" data-action="add-plan-cart" data-plan-id="${esc(plan.id)}">${ICONS.bagPlus} Tambah ke keranjang</button>
         <button class="link-btn" data-action="device">${ICONS.phone} Cek kompatibilitas HP →</button>
       </aside>
     </div>
