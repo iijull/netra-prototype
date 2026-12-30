@@ -20,13 +20,13 @@ function push(n,p={}){if(animating)return;closeSheet();S.stack.push({n,...p});re
 function pop(){if(animating)return;if(cur().n==='add'&&draftCount()){openSheet('discard');return;}
  if(EMBED&&(S.stack.length<=1||S.stack[S.stack.length-2].n==='home')){exitEmbed();return;}if(S.stack.length<=1){toast('This is the first page.');return;}S.stack.pop();render('pop');}
 function resetTo(arr,dir='pop'){closeSheet();S.stack=arr;animating=false;render(dir);}
-let tt;function toast(msg){const t=$('#toast');t.innerHTML=`${ic(P.check,'#a4ea6b',18,2.6)}<span>${msg}</span>`;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600);}
+let tt;function toast(msg){const t=$('#toast');t.innerHTML=`${ic(P.check,'#7ee2be',18,2.6)}<span>${msg}</span>`;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600);}
 let sheet=null;
 function openSheet(name,p={}){sheet={name,p};drawSheet();const d=$('#dim');d.style.pointerEvents='auto';requestAnimationFrame(()=>{if(!sheet)return;d.classList.add('show');$('#sheet').classList.add('show');});}
-function drawSheet(){const s=SH[sheet.name](sheet.p);$('#sheet').innerHTML=`<div class="grab"></div><div class="sh-head"><div class="grow"><div class="t-title2">${s.title}</div>${s.sub?`<div class="t-foot c2 b" style="margin-top:2px">${s.sub}</div>`:''}</div><button class="close" data-act="closeSheet" aria-label="Close">${ic(P.x,'#0a1a3c',18)}</button></div><div class="sh-body">${s.body}</div>`;}
+function drawSheet(){const s=SH[sheet.name](sheet.p);$('#sheet').innerHTML=`<div class="grab"></div><div class="sh-head"><div class="grow"><div class="t-title2">${s.title}</div>${s.sub?`<div class="t-foot c2 b" style="margin-top:2px">${s.sub}</div>`:''}</div><button class="close" data-act="closeSheet" aria-label="Close">${ic(P.x,'#1b0067',18)}</button></div><div class="sh-body">${s.body}</div>`;}
 function closeSheet(){sheet=null;$('#dim').classList.remove('show');$('#sheet').classList.remove('show');$('#dim').style.pointerEvents='none';}
 $('#dim').addEventListener('click',closeSheet);$('#dim').style.pointerEvents='none';
-function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#a4ea6b','#0089d0','#ffd34d','#ff7aa8','#fff','#005eb8'];for(let i=0;i<70;i++){const b=document.createElement('i');b.style.left=Math.random()*100+'%';b.style.background=cols[i%6];b.style.animationDelay=Math.random()*.5+'s';b.style.animationDuration=1.2+Math.random()*1.2+'s';c.appendChild(b);}$('#screen').appendChild(c);setTimeout(()=>c.remove(),3000);}
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#7ee2be','#5233fd','#ffd34d','#ff7aa8','#fff','#3a17c4'];for(let i=0;i<70;i++){const b=document.createElement('i');b.style.left=Math.random()*100+'%';b.style.background=cols[i%6];b.style.animationDelay=Math.random()*.5+'s';b.style.animationDuration=1.2+Math.random()*1.2+'s';c.appendChild(b);}$('#screen').appendChild(c);setTimeout(()=>c.remove(),3000);}
 let it2;function hideIsland(){clearTimeout(it2);$('#island').classList.remove('live');}
 function island(text){if(document.body.classList.contains('native'))return;const i=$('#island');$('#islandL').textContent=text;i.classList.add('live');clearTimeout(it2);it2=setTimeout(()=>i.classList.remove('live'),2800);}
 

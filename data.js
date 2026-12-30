@@ -89,12 +89,12 @@ export const POPULAR_DESTINATIONS = [
 ];
 
 export const REGIONS = [
-  { id: 'world', name: 'World', count: 195, color: '#0f2a5c', icon: './assets/region-world.svg', flags: [FLAGS.jp, FLAGS.gb, FLAGS.us] },
+  { id: 'world', name: 'World', count: 195, color: '#220f5c', icon: './assets/region-world.svg', flags: [FLAGS.jp, FLAGS.gb, FLAGS.us] },
   { id: 'asia', name: 'Asia', count: 33, color: '#f05136', icon: './assets/region-asia.svg', flags: [FLAGS.jp, FLAGS.kr, FLAGS.sg] },
-  { id: 'europe', name: 'Europe', count: 45, color: '#3b5bdb', icon: './assets/region-europe.svg', flags: [FLAGS.gb, FLAGS.fr, FLAGS.de] },
+  { id: 'europe', name: 'Europe', count: 45, color: '#583bdb', icon: './assets/region-europe.svg', flags: [FLAGS.gb, FLAGS.fr, FLAGS.de] },
   { id: 'mena', name: 'Middle East', count: 14, color: '#e8960c', icon: './assets/region-mena.svg', flags: [FLAGS.sa, FLAGS.ae, FLAGS.qa] },
   { id: 'americas', name: 'Americas', count: 36, color: '#0e8a45', icon: './assets/region-americas.svg', flags: [FLAGS.us, FLAGS.ca, FLAGS.br] },
-  { id: 'oceania', name: 'Oceania', count: 14, color: '#0089d0', icon: './assets/region-oceania.svg', flags: [FLAGS.au, FLAGS.nz, FLAGS.fj] },
+  { id: 'oceania', name: 'Oceania', count: 14, color: '#5233fd', icon: './assets/region-oceania.svg', flags: [FLAGS.au, FLAGS.nz, FLAGS.fj] },
   { id: 'africa', name: 'Africa', count: 53, color: '#7c3aed', icon: './assets/region-africa.svg', flags: [FLAGS.za, FLAGS.ma, FLAGS.ke] },
 ];
 
@@ -656,7 +656,7 @@ export const INITIAL_ESIMS = [
     id: 'esim-tsel-4',
     name: 'Telkomsel',
     label: 'Home',
-    labelBg: '#eefbe2',
+    labelBg: '#e3f8f0',
     logo: './assets/logo-telkomsel.png',
     countries: ['id'],
     primary: false,
@@ -682,7 +682,7 @@ export const INITIAL_NETRA_PROFILES = [
 export const INITIAL_CART = [
   { id: 'c1', key: 'jp-tw-5g|me|', whoFor: 'me', planId: 'jp-tw-5g', countries: ['jp', 'tw'], quotaGB: 10, days: 15, primary: true, type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days · 5G', tag: 'For me', tagClass: 'badge--blue', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 185000, qty: 1, selected: true },
   { id: 'c2', key: 'my-5gb|me|', whoFor: 'me', planId: 'my-5gb', countries: ['my'], quotaGB: 5, days: 7, type: 'Travel', title: 'Malaysia', spec: '5 GB · 7 days · 5G', tag: 'Promo', tagClass: 'badge--success', flags: [FLAGS.my], priceIDR: 45000, oldPriceIDR: 59000, qty: 1, selected: true },
-  { id: 'c3', key: 'gift|jp-tw-5g|andi@email.com,bima@email.com,dinda@email.com,sasa@email.com', whoFor: 'gift', planId: 'jp-tw-5g', type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days · 5G', tag: 'Gift for 4', tagClass: 'badge--lime-soft', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 185000, qty: 4, selected: true, recipients: [{ name: 'Dinda', email: 'dinda@email.com', label: 'College friend', color: '#a4ea6b' }, { name: 'Andi', email: 'andi@email.com', label: 'Work', color: '#60b7eb' }, { name: 'Sasa', email: 'sasa@email.com', label: 'Family', color: '#f472b6' }, { name: 'Bima', email: 'bima@email.com', label: 'College friend', color: '#a4ea6b' }] },
+  { id: 'c3', key: 'gift|jp-tw-5g|andi@email.com,bima@email.com,dinda@email.com,sasa@email.com', whoFor: 'gift', planId: 'jp-tw-5g', type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days · 5G', tag: 'Gift for 4', tagClass: 'badge--lime-soft', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 185000, qty: 4, selected: true, recipients: [{ name: 'Dinda', email: 'dinda@email.com', label: 'College friend', color: '#7ee2be' }, { name: 'Andi', email: 'andi@email.com', label: 'Work', color: '#7960eb' }, { name: 'Sasa', email: 'sasa@email.com', label: 'Family', color: '#f472b6' }, { name: 'Bima', email: 'bima@email.com', label: 'College friend', color: '#7ee2be' }] },
   { id: 'c4', key: 'id-tsel-3gb|gift|0812 3456 7890', whoFor: 'gift', type: 'Indonesia', title: 'Telkomsel · Indonesia', spec: '3 GB · 30 days', tag: 'Gift', tagClass: 'badge--lime-soft', logo: './assets/logo-telkomsel.png', phone: '0812 3456 7890', priceIDR: 35000, qty: 1, selected: false },
   { id: 'c5', key: 'netra-card|plain', type: 'Netra Card', title: 'Netra Card adapter', spec: 'For Android phones without eSIM', tag: 'Ships · JNE', tagClass: 'badge--blue', priceIDR: 350000, qty: 1, selected: false },
 ];
@@ -699,12 +699,12 @@ export const TRANSACTIONS = [
 
 // Exact Figma NT-02 Notifications
 export const NOTIFICATIONS = [
-  { id: 'n1', group: 'TODAY', category: 'My eSIM', icon: 'gift', iconBg: '#a4ea6b', iconColor: '#0a1a3c', title: 'Dinda installed your gift ❤️', body: 'Japan + Taiwan · 10 GB. Your gift is installed.', time: '09:00', unread: true, cta: 'See gift', ctaPrimary: true, action: 'my-esim' },
+  { id: 'n1', group: 'TODAY', category: 'My eSIM', icon: 'gift', iconBg: '#7ee2be', iconColor: '#1b0067', title: 'Dinda installed your gift ❤️', body: 'Japan + Taiwan · 10 GB. Your gift is installed.', time: '09:00', unread: true, cta: 'See gift', ctaPrimary: true, action: 'my-esim' },
   { id: 'n2', group: 'TODAY', category: 'My eSIM', icon: 'gauge', iconBg: '#fef3c7', iconColor: '#b45309', title: 'Japan eSIM ends in 5 days', body: 'Your trip runs until 27 Dec. Top up to stay online.', time: '08:12', unread: true, cta: 'Top up', ctaPrimary: true, action: 'topup' },
-  { id: 'n3', group: 'TODAY', category: 'Orders', icon: 'card', iconBg: '#e6f4fb', iconColor: '#0072b1', title: 'Waiting for your payment', body: 'BCA Virtual Account · IDR 975.000. Pay before 23:10 tonight.', time: '07:40', unread: true, cta: 'Pay now', ctaPrimary: true, action: 'payment' },
-  { id: 'n4', group: 'YESTERDAY', category: 'Orders', icon: 'truck', iconBg: '#e6f4fb', iconColor: '#0072b1', title: 'Your Netra Card is on its way', body: 'JNE · JX0012345678. Arrives Wed, 23 Dec.', time: '17:51', unread: false, cta: 'Track', ctaPrimary: false, action: 'netra-card' },
+  { id: 'n3', group: 'TODAY', category: 'Orders', icon: 'card', iconBg: '#eeebff', iconColor: '#4526e0', title: 'Waiting for your payment', body: 'BCA Virtual Account · IDR 975.000. Pay before 23:10 tonight.', time: '07:40', unread: true, cta: 'Pay now', ctaPrimary: true, action: 'payment' },
+  { id: 'n4', group: 'YESTERDAY', category: 'Orders', icon: 'truck', iconBg: '#eeebff', iconColor: '#4526e0', title: 'Your Netra Card is on its way', body: 'JNE · JX0012345678. Arrives Wed, 23 Dec.', time: '17:51', unread: false, cta: 'Track', ctaPrimary: false, action: 'netra-card' },
   { id: 'n5', group: 'YESTERDAY', category: 'My eSIM', icon: 'clock', iconBg: '#fef3c7', iconColor: '#b45309', title: 'Nadia’s Singapore eSIM ends in 2 days', body: 'Top up to keep using the same eSIM. No new QR needed.', time: '11:20', unread: false, cta: 'Top up', ctaPrimary: false, action: 'topup' },
-  { id: 'n6', group: 'EARLIER', category: 'My eSIM', icon: 'clock', iconBg: '#edf1f8', iconColor: '#5b6478', title: 'Malaysia eSIM has ended', body: 'Thanks for travelling with NETRA. Going again?', time: '10 Dec', unread: false, cta: 'Buy again', ctaPrimary: false, action: 'plans' },
+  { id: 'n6', group: 'EARLIER', category: 'My eSIM', icon: 'clock', iconBg: '#efedf8', iconColor: '#5c5a7a', title: 'Malaysia eSIM has ended', body: 'Thanks for travelling with NETRA. Going again?', time: '10 Dec', unread: false, cta: 'Buy again', ctaPrimary: false, action: 'plans' },
   { id: 'n7', group: 'EARLIER', category: 'Offers', icon: 'tag', iconBg: '#e3f6ea', iconColor: '#0e8a45', title: 'NETRA10: IDR 10.000 off', body: 'Valid until 31 Dec. Use it at checkout.', time: '10 Dec', unread: false, cta: null, ctaPrimary: false, action: 'vouchers' },
 ];
 

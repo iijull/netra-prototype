@@ -24,8 +24,8 @@ import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230110806';
-import { createLocale } from './locale.js?v=261230110806';
+} from './gift.js?v=261230113558';
+import { createLocale } from './locale.js?v=261230113558';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);
@@ -63,7 +63,7 @@ const state = {
     initial: 'R',
   },
   currency: 'IDR',
-  theme: document.documentElement.getAttribute('data-theme') || 'default',
+  theme: document.documentElement.getAttribute('data-theme') || 'glass',
 
   // Home Search
   homeQuery: '',
@@ -149,7 +149,7 @@ const state = {
   profileView: 'transactions',
   esimFilter: 'All',
   threshold: 10,
-  personalization: { name: '', color: '#a4ea6b', primary: false },
+  personalization: { name: '', color: '#7ee2be', primary: false },
   occasion: 0,
   numberOffset: 0,
   esims: INITIAL_ESIMS.map((x) => ({ ...x })),
@@ -299,8 +299,8 @@ function renderDonutRing({
   pct,
   size = 72,
   thickness = 6,
-  fillColor = '#0089d0',
-  trackColor = '#e4ebf5',
+  fillColor = '#5233fd',
+  trackColor = '#e7e4f5',
 }) {
   const clamped = Math.max(0, Math.min(100, pct));
   const half = size / 2;
@@ -723,7 +723,7 @@ let resumeAfterLogin = null;
 function requestLogin(resume = null) {
   resumeAfterLogin = resume;
   openModal(`<div class="auth">
-    <div class="row"><img src="../assets/netra-tab-logo.svg" height="32" alt="NETRA"><button class="d-close-btn" data-modal-close aria-label="Tutup">${ICONS.x}</button></div>
+    <div class="row"><img src="../assets/netra2027-logo.png" height="24" alt="NETRA"><button class="d-close-btn" data-modal-close aria-label="Tutup">${ICONS.x}</button></div>
     <h1 id="d-modal-title">Masuk atau daftar</h1>
     <p>${state.page === 'checkout' ? 'Masuk untuk melanjutkan pembayaran. Pilihan paket dan vouchermu tetap tersimpan.' : 'Kelola eSIM, isi ulang, dan lihat pesananmu. Kamu tetap bisa mencari paket sebagai tamu.'}</p>
     <button class="btn btn--secondary btn--full" data-action="login-provider" data-provider="Google">Lanjutkan dengan Google</button>
@@ -807,7 +807,7 @@ function renderNav() {
   navEl.innerHTML = `
     <div class="container d-nav-inner">
       <button type="button" class="d-brand" data-action="nav" data-page="home" aria-label="NETRA Home">
-        <img src="../assets/netra-tab-logo.svg" alt="NETRA">
+        <img src="../assets/netra2027-logo.png" alt="NETRA">
       </button>
 
       <nav class="d-nav-links" aria-label="Primary navigation">
@@ -856,7 +856,7 @@ function renderFooter() {
     <div class="container">
       <div class="d-footer-grid">
         <div>
-          <img src="../assets/netra-tab-logo.svg" alt="NETRA" style="height:30px;margin-bottom:10px">
+          <img src="../assets/netra2027-logo.png" alt="NETRA" style="height:26px;margin-bottom:10px">
           <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;max-width:300px">
             eSIM perjalanan, paket lintas negara TripMix, nomor Indonesia, dan adaptor Netra Card.
           </p>
@@ -1500,7 +1500,7 @@ function homeProducts() {
         'Adaptor eSIM untuk Android',
         'eSIM adapter for Android',
       ),
-      icon: '../assets/netra-tab-mark.svg',
+      icon: '../assets/netra2027-mark.png',
     },
   ];
   return `<section class="home-products" aria-labelledby="home-products-heading">
@@ -2048,7 +2048,7 @@ function renderNetraCard() {
     <section class="d-section">
       <div class="container" style="display:flex;flex-direction:column;gap:32px">
         <div class="d-split-hero">
-          <div class="card" style="background:linear-gradient(155deg,#e8f6ff 0%,#eefbe2 100%);padding:36px;text-align:center;position:relative">
+          <div class="card" style="background:linear-gradient(155deg,#ece8ff 0%,#e3f8f0 100%);padding:36px;text-align:center;position:relative">
             <span class="badge badge--ink" style="position:absolute;top:20px;left:20px">Physical SIM Adapter</span>
             <img src="../assets/netra-card-hero.png" alt="Netra Card Adapter" style="max-height:280px;margin:0 auto;object-fit:contain">
           </div>
@@ -2183,8 +2183,8 @@ function renderPromo() {
 // ============================================================================
 const lang = (id, en) => (locale.lang === 'en' ? en : id);
 const palette = [
-  '#a4ea6b',
-  '#60b7eb',
+  '#7ee2be',
+  '#7960eb',
   '#c084fc',
   '#f472b6',
   '#fbbf24',
@@ -2279,7 +2279,7 @@ function renderAccount() {
   const unread = state.alerts.filter((notice) => notice.unread).length;
   const showTransactions = state.profileView === 'transactions';
   const themes = [
-    ['default', lang('Standar', 'Default')],
+    // ['default', lang('Standar', 'Default')],
     ['dark', lang('Gelap', 'Dark')],
     ['glass', 'Glass'],
   ];
@@ -2392,7 +2392,7 @@ ${visible.length ? '' : lang('Belum ada eSIM dengan status ini.', 'No eSIMs with
                       <span class="badge ${e.status === 'Active' ? 'badge--success' : e.status === 'Preparing' ? 'badge--blue' : 'badge--warn'}">${e.status}</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between">
-                      <span class="badge" style="background:${e.labelBg};color:#0a1a3c">${esc(e.label)}</span>
+                      <span class="badge" style="background:${e.labelBg};color:#1b0067">${esc(e.label)}</span>
                       <small style="font-size:12.5px;color:var(--text-secondary)">${e.quotaLeftGB.toFixed(1)} / ${e.quotaTotalGB} GB · ${e.daysLeft} hari tersisa</small>
                     </div>
                     <div style="height:6px;border-radius:999px;background:var(--surface-subtle);overflow:hidden">
@@ -2413,7 +2413,7 @@ ${
 <button class="link-btn" data-action="edit-label">${lang('Edit nama dan warna', 'Edit name and color')}</button>
               <div style="background:var(--hero-gradient);color:#fff;border-radius:26px;padding:28px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center">
                 <div style="position:relative;width:190px;height:190px;display:grid;place-items:center;margin:0 auto">
-                  ${renderDonutRing({ pct, size: 190, thickness: 16, fillColor: '#a4ea6b', trackColor: 'rgba(255,255,255,0.22)' })}
+                  ${renderDonutRing({ pct, size: 190, thickness: 16, fillColor: '#7ee2be', trackColor: 'rgba(255,255,255,0.22)' })}
                   <div style="position:absolute;text-align:center">
                     <strong style="display:block;font-size:32px;font-weight:900;line-height:1.05">${active.quotaLeftGB.toFixed(1)} GB</strong>
                     <small style="font-size:13px;opacity:.88">tersisa dari ${active.quotaTotalGB} GB</small>
@@ -2422,7 +2422,7 @@ ${
 
                 <div style="display:flex;flex-direction:column;gap:12px">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    <span class="badge" style="background:${active.labelBg};color:#0a1a3c">${esc(active.label)}</span>
+                    <span class="badge" style="background:${active.labelBg};color:#1b0067">${esc(active.label)}</span>
                     ${active.primary ? `<span class="badge badge--ink">eSIM utama</span>` : ''}
                     <span class="badge badge--lime">${active.status}</span>
                   </div>
@@ -2523,7 +2523,7 @@ function sentTab() {
   <p class="sent-empty" hidden></p>
   <div class="d-grid-2">${mine}${sharedCards()}
     <div class="card sent-card" data-find="dinda pratama college friend japan taiwan">
-      <div class="row"><strong translate="no">Dinda Pratama</strong>${labelBadge('College friend', '#a4ea6b')}</div>
+      <div class="row"><strong translate="no">Dinda Pratama</strong>${labelBadge('College friend', '#7ee2be')}</div>
       <small translate="no">dinda@email.com</small>
       <p>Japan · Taiwan · 10 GB · 15 hari · ${formatPrice(185000)}</p>
       <small>${lang('Sudah dipasang', 'Installed')} ✓</small>
@@ -3280,7 +3280,7 @@ function openNamedModal(name, extra = {}) {
     html = `
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
         <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
-          <path d="M40 4l7.8 5.2 9.4-1.1 4.1 8.5 8.5 4.1-1.1 9.4L74 38l-5.2 7.8 1.1 9.4-8.5 4.1-4.1 8.5-9.4-1.1L40 72l-7.8-5.2-9.4 1.1-4.1-8.5-8.5-4.1 1.1-9.4L6 38l5.2-7.8-1.1-9.4 8.5-4.1 4.1-8.5 9.4 1.1L40 4Z" fill="#a4ea6b"/>
+          <path d="M40 4l7.8 5.2 9.4-1.1 4.1 8.5 8.5 4.1-1.1 9.4L74 38l-5.2 7.8 1.1 9.4-8.5 4.1-4.1 8.5-9.4-1.1L40 72l-7.8-5.2-9.4 1.1-4.1-8.5-8.5-4.1 1.1-9.4L6 38l5.2-7.8-1.1-9.4 8.5-4.1 4.1-8.5 9.4 1.1L40 4Z" fill="#7ee2be"/>
           <path d="M30 38.5l6.8 6.8L51 31" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <h1 id="d-modal-title" style="font-size:24px;font-weight:900">Voucher Claimed!</h1>
@@ -4614,7 +4614,7 @@ document.addEventListener('submit', (e) => {
         id: 'esim-promo-tsel',
         name: 'Telkomsel Perdana',
         label: 'Promo Voucher',
-        labelBg: '#eefbe2',
+        labelBg: '#e3f8f0',
         logo: './assets/logo-telkomsel.png',
         countries: ['id'],
         primary: false,
@@ -4649,10 +4649,10 @@ document.addEventListener('submit', (e) => {
 // Sync theme with parent switcher
 window.addEventListener('storage', (e) => {
   if (e.key === 'netra-theme') {
-    const t = e.newValue;
-    if (t === 'glass' || t === 'dark')
-      document.documentElement.setAttribute('data-theme', t);
-    else document.documentElement.removeAttribute('data-theme');
+    document.documentElement.setAttribute(
+      'data-theme',
+      e.newValue === 'dark' ? 'dark' : 'glass',
+    );
   }
 });
 

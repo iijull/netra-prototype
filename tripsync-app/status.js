@@ -23,11 +23,11 @@ function myStatusCard(t){const k=S.me,s=stNow(t,k);
 
 SH.status=()=>{const t=T(),k=S.me,x=S.stx||(S.stx={text:'',all:false}),cur=stNow(t,k),w=watchersOf(t,k).length;
  const groups=stChips(t,x.all);
- const chip=c=>`<button class="selchip ${x.text===c?'on':''}" data-act="stPick" data-v="${esc(c)}">${c==='I’m safe'?ic(P.bell,x.text===c?'#fff':'#0089d0',15):''}${esc(c)}</button>`;
+ const chip=c=>`<button class="selchip ${x.text===c?'on':''}" data-act="stPick" data-v="${esc(c)}">${c==='I’m safe'?ic(P.bell,x.text===c?'#fff':'#5233fd',15):''}${esc(c)}</button>`;
  return {title:'Your status',sub:'Visible to the squad'+(w?' and your Home Crew':'')+'. Disappears after 24 hours.',body:`<div class="stack">
   <div class="field"><input class="input" data-bind="stx.text" maxlength="60" placeholder="Share an update, e.g. Queuing at Senso-ji" value="${esc(x.text).replace(/"/g,'&quot;')}" autocomplete="off"><div class="t-cap c3" id="stCnt" style="text-align:right;margin-top:4px">${x.text.length}/60</div></div>
   ${groups.map(g=>`${g[0]?`<div class="caps">${g[0]}</div>`:''}<div class="row" style="flex-wrap:wrap;gap:8px">${g[1].map(chip).join('')}${!x.all&&!g[0]?`<button class="selchip" style="border-style:dashed;color:var(--link-strong)" data-act="stAll">See all</button>`:''}</div>`).join('')}
-  <div class="t-cap c2" id="stHint">${x.text==='I’m safe'&&w?`${ic(P.bell,'#0089d0',14)} Your Home Crew will be notified.`:w?'Only “I’m safe” notifies your Home Crew.':''}</div>
+  <div class="t-cap c2" id="stHint">${x.text==='I’m safe'&&w?`${ic(P.bell,'#5233fd',14)} Your Home Crew will be notified.`:w?'Only “I’m safe” notifies your Home Crew.':''}</div>
   ${bp('Update status','data-act="stSave" id="stBtn"',!x.text.trim())}
   ${cur?bs('Clear my status','data-act="stClear"'):''}</div>`};};
 
@@ -40,10 +40,10 @@ SH.pin=p=>{const t=T(),k=p.id,me=S.me,self=k===me,m=modeOf(t,k),s=stNow(t,k);
  const where=m==='live'?WHERE[k]+' · Live':m==='checkin'?'Check-in · '+WHERE[k]:'Not sharing location';
  return {title:PEOPLE[k].n+(self?' (you)':''),sub:roleOf(t,k)+' · '+where,body:`<div class="stack">
   ${s?`<div class="card stack" style="gap:6px"><span class="t-cap c2">Status${s.a>=180?' · may be out of date':''}</span><span class="t-body b" style="word-break:break-word">“${esc(s.text)}”</span><span class="t-cap c2">${stAgo(s.a)} · ${hm(s.a)}</span></div>`:`<div class="card t-cap c2">${self?'You haven’t set a status.':PEOPLE[k].n+' hasn’t set a status.'}</div>`}
-  ${m!=='off'?`<div class="row t-cap c2" style="gap:6px">${ic(P.pin,'#8a92a6',14)}Last update ${UPD[k]||'just now'}${seeBat?` · Battery ${BAT[k]}%`:''}</div>`:`<div class="row t-cap c2" style="gap:6px">${ic(P.eyeOff,'#8a92a6',14)}${PEOPLE[k].n} paused location sharing</div>`}
+  ${m!=='off'?`<div class="row t-cap c2" style="gap:6px">${ic(P.pin,'#8a88a6',14)}Last update ${UPD[k]||'just now'}${seeBat?` · Battery ${BAT[k]}%`:''}</div>`:`<div class="row t-cap c2" style="gap:6px">${ic(P.eyeOff,'#8a88a6',14)}${PEOPLE[k].n} paused location sharing</div>`}
   ${self?`<button class="es-btn es-pri" data-act="stOpen">${ic(P.chat,'#fff',18)}${s?'Change status':'Set status'}</button>`
-   :`<div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="call" data-id="${k}">${ic(P.phone,'#0072b1',18)}Call</button>${m!=='off'&&!isGuest()?`<button class="es-btn es-soft" data-act="navTo" data-id="${k}">${ic(P.nav,'#0072b1',18)}Get directions</button>`:''}</div>
-   ${canH?`<button class="es-btn es-lime" data-act="pinHist" data-id="${k}">${ic(P.route,'#0a1a3c',18)}View history ${PEOPLE[k].n}</button>`:''}`}
+   :`<div class="row" style="gap:8px"><button class="es-btn es-soft" data-act="call" data-id="${k}">${ic(P.phone,'#4526e0',18)}Call</button>${m!=='off'&&!isGuest()?`<button class="es-btn es-soft" data-act="navTo" data-id="${k}">${ic(P.nav,'#4526e0',18)}Get directions</button>`:''}</div>
+   ${canH?`<button class="es-btn es-lime" data-act="pinHist" data-id="${k}">${ic(P.route,'#1b0067',18)}View history ${PEOPLE[k].n}</button>`:''}`}
   </div>`};};
 
 const STATUS_A={

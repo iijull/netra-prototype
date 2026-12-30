@@ -17,7 +17,7 @@ function dateField(){const f=S.form;
  if(f.tpl){const e=f.start?addDays(f.start,f.tn-1):'';
   return `<div class="field"><label>Trip dates</label><div class="datecard"><button data-act="openDates" data-v="start"><small>Depart</small><b>${f.start?dShort(f.start):'Pick'}</b><small>${f.start?HARI[dt(f.start).getDay()]+' · '+dt(f.start).getFullYear():'date'}</small></button><span class="nights">${f.tn} days</span><div style="flex:1;text-align:right;padding:8px 12px"><small>Return</small><b style="${e?'':'color:var(--tertiary)'}">${e?dShort(e):'Automatic'}</b><small>${e?HARI[dt(e).getDay()]+' · '+dt(e).getFullYear():'ikut durasi'}</small></div></div><div class="t-cap c2" style="margin-top:6px">Trip length follows the template (${f.tn} days). Just pick your departure date.</div></div>`;}
  const side=(k,label)=>`<button data-act="openDates" data-v="${k}"><small>${label}</small><b>${f[k]?dShort(f[k]):'Pick'}</b><small>${f[k]?HARI[dt(f[k]).getDay()]+' · '+dt(f[k]).getFullYear():'date'}</small></button>`;
- return `<div class="field"><label>Trip dates</label><div class="datecard">${side('start','Depart')}<span class="nights">${f.start&&f.end?span(f.start,f.end)+1+' days':ic(P.cal,'#0072b1',16)}</span>${side('end','Return')}</div></div>`;}
+ return `<div class="field"><label>Trip dates</label><div class="datecard">${side('start','Depart')}<span class="nights">${f.start&&f.end?span(f.start,f.end)+1+' days':ic(P.cal,'#4526e0',16)}</span>${side('end','Return')}</div></div>`;}
 
 function dpGrid(){const p=S.dp,min=toIso(dpNow()),first=new Date(p.y,p.m,1).getDay(),len=new Date(p.y,p.m+1,0).getDate();
  const range=p.start&&p.end&&p.start!==p.end;let cells='';
@@ -35,8 +35,8 @@ SH.dates=()=>{const p=S.dp,now=dpNow(),atMin=p.y*12+p.m<=now.getFullYear()*12+no
  const end=(k,label)=>S.form.tpl&&k==='end'?`<button class="" disabled style="opacity:.6"><small>${label} · auto</small><b>${p.end?dLong(p.end):'Set by length'}</b></button>`:`<button class="${p.mode===k?'on':''}" data-act="dpMode" data-v="${k}"><small>${label}</small><b>${dLong(p[k])}</b></button>`;
  return {title:p.mode==='start'?'When do you leave?':'When do you come back?',sub:p.start&&p.end?lama(p.start,p.end):p.start?'Now pick your return date':'Pick your departure date',body:`
  <div class="dp-ends">${end('start','Depart')}${end('end','Return')}</div>
- <div class="dp-bar"><button class="dp-title ${p.wheel?'open':''}" data-act="dpToggle" aria-expanded="${p.wheel}"><span id="dpTitle">${BULAN[p.m]} ${p.y}</span>${ic(P.chev,'#0089d0',18,3)}</button>
-  ${p.wheel?'':`<button class="dp-nav" data-act="dpNav" data-v="-1" ${atMin?'disabled':''} aria-label="Previous month">${ic(P.back,'#0089d0',22,2.6)}</button><button class="dp-nav" data-act="dpNav" data-v="1" aria-label="Next month">${ic(P.chev,'#0089d0',22,2.6)}</button>`}</div>
+ <div class="dp-bar"><button class="dp-title ${p.wheel?'open':''}" data-act="dpToggle" aria-expanded="${p.wheel}"><span id="dpTitle">${BULAN[p.m]} ${p.y}</span>${ic(P.chev,'#5233fd',18,3)}</button>
+  ${p.wheel?'':`<button class="dp-nav" data-act="dpNav" data-v="-1" ${atMin?'disabled':''} aria-label="Previous month">${ic(P.back,'#5233fd',22,2.6)}</button><button class="dp-nav" data-act="dpNav" data-v="1" aria-label="Next month">${ic(P.chev,'#5233fd',22,2.6)}</button>`}</div>
  <div class="dp-body">${p.wheel?dpWheel():dpGrid()}</div>
  ${bp('Save dates','data-act="dpApply"',!(p.start&&p.end))}`};};
 

@@ -88,8 +88,8 @@ SH.crew=()=>{const t=T(),host=isHost();const opts=crew(t).filter(k=>!t.pending.i
  const link='netra.app/hc/'+('HC'+t.id.slice(0,3)+w.for+'7K').toUpperCase();
  return {title:'Invite Home Crew',sub:host?'Pick who they’ll watch, then share the link.':'The family you invite can see where you are.',body:`<div class="stack">
   ${host?`<div class="field"><label>Who will they watch?</label><div class="row" style="flex-wrap:wrap;gap:8px">${opts.map(k=>`<button class="selchip ${w.for===k?'on':''}" data-act="crewFor" data-id="${k}">${PEOPLE[k].n}</button>`).join('')}</div></div>`:''}
-  <div class="oid"><span class="t-sub b">${link}</span><button class="copy" data-act="crewCopy">${ic(P.copy,'#0089d0',14)}Copy</button></div>
-  <div class="row" style="gap:8px"><button class="es-btn es-lime" data-act="crewWa">${ic(P.chat,'#0a1a3c',18)}WhatsApp</button><button class="es-btn es-soft" data-act="crewJoin">${ic(P.users,'#0072b1',18)}Demo: link opened</button></div>
+  <div class="oid"><span class="t-sub b">${link}</span><button class="copy" data-act="crewCopy">${ic(P.copy,'#5233fd',14)}Copy</button></div>
+  <div class="row" style="gap:8px"><button class="es-btn es-lime" data-act="crewWa">${ic(P.chat,'#1b0067',18)}WhatsApp</button><button class="es-btn es-soft" data-act="crewJoin">${ic(P.users,'#4526e0',18)}Demo: link opened</button></div>
   <div class="t-cap c2">This link is only for <b>${w.for===S.me?'you':PEOPLE[w.for].n}</b> and works for one person. They need the NETRA app and to be signed in. ${PEOPLE[w.for].n} gets a notification when the link is used, and can remove access anytime.</div></div>`};};
 SH.crewwa=()=>{const t=T(),w=S.cw;return {title:'WhatsApp message',sub:'Preview of the message to family',body:`<div class="stack"><div class="chatbubble">Watch ${w.for===S.me?'aku':PEOPLE[w.for].n} during the trip <b>${esc(t.name)}</b> on NETRA TripSync. Open this link with the NETRA app.<br><span class="cp b">netra.app/hc/${('HC'+t.id.slice(0,3)+w.for+'7K').toUpperCase()}</span></div>
  ${bp('Send','data-act="closeToast" data-msg="Home Crew link sent (demo)."')}${bs('Demo: link opened','data-act="crewJoin"')}</div>`};};
@@ -99,14 +99,14 @@ const demoRow=t=>t.id==='jpkr'?`<div class="caps">Demo prototype · view as</div
 /* ---------- tab Squad (menggantikan versi lama) ---------- */
 function privacyBlock(t){const me=S.me;return `<div class="caps">Your location privacy</div>
  <div class="list">${[['live','Live Location','Your location updates on its own during the trip'],['checkin','Check-in only','Your location is shared only when you tap Check-in'],['off','Pause location sharing','The squad can’t see you']].map(o=>`<button class="li" data-act="share" data-v="${o[0]}"><span class="grow"><span class="t-sub b" style="display:block">${o[1]}</span><span class="t-cap c2">${o[2]}</span></span><span class="radio ${t.share[me]===o[0]?'on':''}"></span></button>`).join('')}</div>
- <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="histClear">${ic(P.out,'#0072b1',16)}Delete my location history</button>
+ <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="histClear">${ic(P.out,'#4526e0',16)}Delete my location history</button>
  ${note('Only members of this trip can see your location, and sharing stops when the trip ends. History is visible only to the host and Home Crew you invite.',P.lock)}`;}
 function tabSquad(t){const me=S.me,rm=remote(t,me);return {html:`
  ${myStatusCard(t)}
  ${esimNudge(t)}
  <div class="list">${t.members.map(k=>{const wait=t.pending.includes(k);const role=roleOf(t,k);
-  return `<button class="li" ${isHost()&&k!==me?`data-act="sheet" data-s="member" data-id="${k}"`:k!==me&&!wait&&!remote(t,k)?`data-act="call" data-id="${k}"`:''}>${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${nm(k)}</span><span class="t-cap c2">${wait?'Invited · link not opened':remote(t,k)?role+' · not travelling':role+' · '+ML[t.share[k]]}</span>${k===me?'':stLine(t,k)}</span>${k===t.host?'<span class="pill warn">Host</span>':ic(isHost()?P.chev:P.phone,'#8a92a6',18)}</button>`;}).join('')}</div>
- <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="copyLink">${ic(P.link,'#0072b1',16)}Copy invite link</button>
+  return `<button class="li" ${isHost()&&k!==me?`data-act="sheet" data-s="member" data-id="${k}"`:k!==me&&!wait&&!remote(t,k)?`data-act="call" data-id="${k}"`:''}>${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${nm(k)}</span><span class="t-cap c2">${wait?'Invited · link not opened':remote(t,k)?role+' · not travelling':role+' · '+ML[t.share[k]]}</span>${k===me?'':stLine(t,k)}</span>${k===t.host?'<span class="pill warn">Host</span>':ic(isHost()?P.chev:P.phone,'#8a88a6',18)}</button>`;}).join('')}</div>
+ <button class="es-btn es-soft" style="flex:none;min-height:46px" data-act="copyLink">${ic(P.link,'#4526e0',16)}Copy invite link</button>
  ${isHost()?hostModeCard(t):''}
  ${crewSection(t)}
  ${rm?note('You’re Remote Host: your location isn’t shared. You can still manage the itinerary and see participants’ location and history.',P.eyeOff):privacyBlock(t)}
@@ -122,7 +122,7 @@ function guestView(t){const g=guestRow(t),k=g.for,m=modeOf(t,k),h=hs();h.k=k;
  const st=m==='live'?'Live · '+WHERE[k]:m==='checkin'?'Check-in · '+WHERE[k]:'Paused location sharing';
  return page(hdr(esc(t.name)),`
  <div class="trip-hero cv${t.cover}"><div class="row">${flags(t.countries,28)}<span class="grow"></span><span class="pill lime">Home Crew</span></div><div class="row" style="align-items:baseline;gap:8px"><span class="t-title2">${range(t)}</span><span class="t-cap">· Day 1 of ${nDays(t)}</span></div><div class="t-cap" style="opacity:.9">You’re watching ${PEOPLE[k].n} from home.</div></div>
- ${upd?`<div class="banner">${ic(P.bell,'#0089d0',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">OK</button></div>`:''}
+ ${upd?`<div class="banner">${ic(P.bell,'#5233fd',18)}<span><b>${PEOPLE[upd.by].n}</b> ${upd.text}.</span><button class="link t-foot" data-act="ackUpdate" data-k="${upd.k}">OK</button></div>`:''}
  <div class="card row" style="gap:12px">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${PEOPLE[k].n}</span><span class="t-cap c2" style="display:block">${st}</span><span class="t-cap c2">${m==='off'?'Location not updating':'Last update '+UPD[k]}</span>${stLine(t,k)}${mpFor(t,k)}</span>${BAT[k]!=null?`<span class="batw"><span class="bat ${BAT[k]<=30?'low':''}"><i style="width:${BAT[k]}%"></i></span><span class="t-cap b">${BAT[k]}%</span></span>`:''}</div>
  ${BAT[k]!=null&&BAT[k]<=30?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Battery ${PEOPLE[k].n} tinggal ${BAT[k]}%.</div>`:''}
  <div class="map" data-rm>${(rmSet(rmGuest(t,k)),'')}${mapBg}${pin}${trailSvg(t,k,S.ghOpen?h.ago:0)}${ghost(t,k,S.ghOpen?h.ago:0)}</div>

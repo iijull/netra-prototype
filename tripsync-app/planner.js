@@ -33,11 +33,11 @@ function kumpul(t=T()){const s=kumpulSched(t),m=typeof mpActive==='function'?mpA
  return s;}
 
 /* ---------- form ---------- */
-const tchip=(act,id,on,icon,label,cls='')=>`<button class="tchip ${cls} ${on?'on':''}" data-act="${act}" data-id="${id}">${ic(P[icon],on?'#fff':cls==='need'?'#b25e00':'#0072b1',15,2.4)}${label}</button>`;
+const tchip=(act,id,on,icon,label,cls='')=>`<button class="tchip ${cls} ${on?'on':''}" data-act="${act}" data-id="${id}">${ic(P[icon],on?'#fff':cls==='need'?'#b25e00':'#4526e0',15,2.4)}${label}</button>`;
 function rowCard(r,i){const k=`draft.days.${S.draft.day}.${i}`;return `<div class="card drow">
  <div class="row" style="gap:10px"><span class="num">${i+1}</span>
   <button class="dfield" data-act="findFor" data-id="${r.id}">${r.n?`<b>${esc(r.n)}</b>${r.addr?`<small>${esc(r.addr)}</small>`:''}`:'<span>Find a place or type an activity</span>'}</button>
-  <button class="rowbtn" data-act="rowDel" data-id="${r.id}" aria-label="Delete activity ${i+1}">${ic(P.x,'#8a92a6',18)}</button></div>
+  <button class="rowbtn" data-act="rowDel" data-id="${r.id}" aria-label="Delete activity ${i+1}">${ic(P.x,'#8a88a6',18)}</button></div>
  <div class="tchips">${tchip('rowTime',r.id,!!r.t,'clock',r.t||'Add a time',r.n&&!r.t?'need':'')}${tchip('rowSpot',r.id,!!r.spot,'pin','Meet at')}${tchip('rowNote',r.id,!!r.note,'plus','Note')}</div>
  ${r.openSpot?`<input class="input" data-bind="${k}.spot" value="${attr(r.spot)}" placeholder="e.g. by the entrance" aria-label="Meet at" maxlength="60">`:''}
  ${r.open?`<input class="input" data-bind="${k}.note" value="${attr(r.note)}" placeholder="e.g. buy tickets a day ahead" aria-label="Note" maxlength="80">`:''}
@@ -48,7 +48,7 @@ V.add=()=>{const t=T(),d=S.draft,n=draftCount(),kosong=noTime().length,hari=Obje
  <div class="hscroll days">${Array.from({length:nDays(t)},(_,i)=>{const day=i+1,c=filled(day).length,dd=dayDate(t,day);return `<button class="${d.day===day?'on':''}" data-act="draftDay" data-v="${day}">Day ${day}<small>${dd.getDate()} ${MON[dd.getMonth()]}</small>${c?`<em>${c}</em>`:''}</button>`;}).join('')}</div>
  ${old?`<div class="t-cap c2">Day ${d.day} already has ${old} activities. New ones are added to that list.</div>`:''}
  ${draftRows().map(rowCard).join('')}
- <button class="addrow" data-act="rowAdd">${ic(P.plus,'#0072b1',18,2.6)}Add another activity</button>
+ <button class="addrow" data-act="rowAdd">${ic(P.plus,'#4526e0',18,2.6)}Add another activity</button>
  <div class="list"><div class="li"><span class="grow"><span class="t-sub b" style="display:block">Tell the squad</span><span class="t-cap c2">One notification for all activities</span></span>${sw(d.notify,'draft.notify')}</div></div>
  <div class="t-cap c2">Times are in ${zona(t,d.day)}. The squad gets a reminder 30 minutes before.</div>`,
  kosong?bp(ic(P.clock,'#fff',18,2.4)+`Add a time ${kosong} more activities`,'data-act="fillTimes"'):bp(n?`Save ${n} activities${hari>1?` · ${hari} days`:''}`:'Save activities','data-act="saveDraft"',!n));};
@@ -61,7 +61,7 @@ function openForm(pl){const t=T(),row=blankRow();let day=Math.min(S.day,nDays(t)
 const isPicked=p=>S.find.sel.some(x=>x.n===p.n&&x.addr===p.addr);
 const squadPicks=()=>Object.entries(PL).filter(([k,p])=>likers(k).length&&p.c===S.mc&&T().countries.includes(p.c)).map(([k,p])=>({n:p.n,addr:`${p.area}, ${p.city}`,pl:k,place:true}));
 function findResults(){const q=S.mq.trim();
- const own=q?`<button class="addrow" data-act="pickOwn">${ic(P.plus,'#0072b1',18,2.6)}Add your own: “${esc(q)}”</button>`:'';
+ const own=q?`<button class="addrow" data-act="pickOwn">${ic(P.plus,'#4526e0',18,2.6)}Add your own: “${esc(q)}”</button>`:'';
  const box=t=>`<div class="card t-sub c2">${t}</div>`;
  let list,head='';
  if(q.length>=3){if(S.mres===null)return own+box('Searching…');if(S.mres==='error')return own+box('Search isn’t connected. Check your internet, or type it yourself.');if(!S.mres.length)return own+box('Place not found. Try another name, or type it yourself.');list=S.mres;}
@@ -70,7 +70,7 @@ function findResults(){const q=S.mq.trim();
  return `${own}${head}<div class="list">${list.map((p,i)=>`<button class="li" data-act="pick" data-i="${i}" aria-pressed="${isPicked(p)}">${ib('pin',1)}<span class="grow"><span class="t-sub b" style="display:block">${esc(p.n)}</span><span class="t-cap c2">${esc(p.addr||'')}</span></span><span class="check ${isPicked(p)?'on':''}">${ic(P.check,'#fff',14,3)}</span></button>`).join('')}</div>
  ${q.length>=3?'<div class="t-cap c3" style="text-align:center">Search results © OpenStreetMap contributors</div>':''}`;}
 V.find=()=>{const cs=T().countries,sel=S.find.sel;return page(hdr(`Find a place · Day ${S.draft.day}`),`
- <label class="es-search">${ic(P.search,'#8a92a6',18)}<input data-bind="mq" value="${attr(S.mq)}" placeholder="Find a place or type an activity" aria-label="Find a place" autocomplete="off" enterkeyhint="search" maxlength="60"></label>
+ <label class="es-search">${ic(P.search,'#8a88a6',18)}<input data-bind="mq" value="${attr(S.mq)}" placeholder="Find a place or type an activity" aria-label="Find a place" autocomplete="off" enterkeyhint="search" maxlength="60"></label>
  ${cs.length>1?`<div class="hscroll" style="align-items:center"><span class="t-cap c2">Search in</span>${cs.map(c=>`<button class="es-chip ${S.mc===c?'on':''}" data-act="findC" data-v="${c}">${CN[c]}</button>`).join('')}</div>`:''}
  ${sel.length?`<div class="row" style="flex-wrap:wrap;gap:8px">${sel.map((p,i)=>`<button class="selchip on" data-act="unpick" data-i="${i}" aria-label="Delete ${attr(p.n)}">${esc(p.n)} ✕</button>`).join('')}</div>`:''}
  <div id="findRes" class="stack">${findResults()}</div>`,

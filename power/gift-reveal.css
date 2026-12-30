@@ -1,20 +1,20 @@
 /* Overlay buka hadiah. Latar dan amplop mengikuti warna kartu pilihan pengirim. */
 .gr {
   --env-y: calc(50% + 30px);
-  --gr-tint: #16386e;
+  --gr-tint: #2c166e;
   position: absolute;
   inset: 0;
   z-index: 60;
   overflow: hidden;
   border-radius: inherit;
-  background: radial-gradient(120% 80% at 50% 38%, color-mix(in srgb, var(--gr-tint) 46%, #0b1530) 0%, color-mix(in srgb, var(--gr-tint) 20%, #080d1c) 55%, #05080f 100%);
+  background: radial-gradient(120% 80% at 50% 38%, color-mix(in srgb, var(--gr-tint) 46%, #140b30) 0%, color-mix(in srgb, var(--gr-tint) 20%, #0d081c) 55%, #08050f 100%);
   color: #fff;
   opacity: 0;
   transition: opacity 0.28s ease;
 }
 .gr.is-in { opacity: 1; }
 .gr button { font: inherit; cursor: pointer; }
-.gr button:focus-visible { outline: 2.5px solid #a4ea6b; outline-offset: 3px; }
+.gr button:focus-visible { outline: 2.5px solid #7ee2be; outline-offset: 3px; }
 
 .gr-glow {
   position: absolute;
@@ -83,8 +83,8 @@
   margin: -34px 0 0 -34px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #c9f79a, #7fce46 70%);
-  color: #0a1a3c;
+  background: radial-gradient(circle at 35% 30%, #9ff2d4, #4dc79a 70%);
+  color: #1b0067;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 0 0 5px rgba(255, 255, 255, 0.28);
 }
 .gr-seal span { font-size: 26px; font-weight: 900; }
@@ -93,7 +93,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid #a4ea6b;
+  border: 2px solid #7ee2be;
   animation: gr-ring 1.8s ease-out infinite;
 }
 .gr.is-breaking .gr-seal {
@@ -139,7 +139,7 @@
   padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
-  background: rgba(10, 12, 24, 0.5);
+  background: rgba(14, 10, 24, 0.5);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #fff;
@@ -162,7 +162,7 @@
   padding: 12px;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(10, 12, 24, 0.55);
+  background: rgba(14, 10, 24, 0.55);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   opacity: 0;
@@ -177,7 +177,7 @@
 .gr-row { display: flex; gap: 10px; }
 .gr-row .gr-btn { flex: 1; }
 .gr-btn { height: 46px; border: 0; border-radius: 16px; font-size: 15px !important; font-weight: 900 !important; background: rgba(255, 255, 255, 0.13); color: #fff; }
-.gr-btn--lime { background: #a4ea6b; color: #0a1a3c; }
+.gr-btn--lime { background: #7ee2be; color: #1b0067; }
 .gr-btn--ghost { background: rgba(255, 255, 255, 0.13); color: #fff; }
 .gr-btn:active { scale: 0.97; }
 .gr-btn:disabled { cursor: default !important; }
@@ -192,12 +192,12 @@
   justify-content: center;
   gap: 10px;
   padding: 24px;
-  background: rgba(6, 8, 16, 0.98);
+  background: rgba(9, 6, 16, 0.98);
 }
 .gr-sheet[hidden], .gr-sheet [hidden] { display: none; }
 .gr-sheet img { height: min(470px, 52%); aspect-ratio: 9 / 16; border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); }
 .gr-sheet .gr-btn { width: 264px; flex-shrink: 0; }
-.gr-sheet p { margin: 0; font-size: 12px; line-height: 1.45; text-align: center; color: #aab1c8; }
+.gr-sheet p { margin: 0; font-size: 12px; line-height: 1.45; text-align: center; color: #afaac8; }
 
 .gr-fx { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
 .gr-bit { position: absolute; left: 50%; top: 42%; display: grid; place-items: center; font-style: normal; line-height: 1; opacity: 0; }
@@ -226,11 +226,11 @@
 .gc.is-shown .gc-ch { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
 .gc.is-shown .gc-name { opacity: 1; translate: 0 0; transition-delay: 0.65s; }
 .gc.is-shown .gc-msg { opacity: 1; translate: 0 0; transition-delay: 0.9s; }
-.gc-hint { position: absolute; left: 50%; bottom: var(--gc-hint-bottom, 4cqw); translate: -50% 0; white-space: nowrap; padding: 6px 12px; border-radius: 99px; background: rgba(8, 10, 20, 0.52); color: #fff; font-size: max(11px, 3.1cqw); font-weight: 800; pointer-events: none; transition: opacity 0.4s; }
+.gc-hint { position: absolute; left: 50%; bottom: var(--gc-hint-bottom, 4cqw); translate: -50% 0; white-space: nowrap; padding: 6px 12px; border-radius: 99px; background: rgba(11, 8, 20, 0.52); color: #fff; font-size: max(11px, 3.1cqw); font-weight: 800; pointer-events: none; transition: opacity 0.4s; }
 .gc-hint.is-off { opacity: 0; }
 
 /* preview di halaman "Send as a gift" */
-.gc-slot { width: min(100%, 210px); aspect-ratio: 39 / 66; flex-shrink: 0; margin: 0 auto; overflow: hidden; border-radius: 28px; background: #0b1530; box-shadow: 0 16px 36px rgba(10, 26, 60, 0.22); }
+.gc-slot { width: min(100%, 210px); aspect-ratio: 39 / 66; flex-shrink: 0; margin: 0 auto; overflow: hidden; border-radius: 28px; background: #140b30; box-shadow: 0 16px 36px rgba(27, 0, 103, 0.22); }
 .gc-slot canvas { touch-action: pan-y; }
 
 @media (prefers-reduced-motion: reduce) {

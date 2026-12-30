@@ -3,16 +3,16 @@ import {
   TRAVEL_PLANS, INDONESIA_PLANS, PAYMENT_METHODS, VOUCHERS, voucherDiscount,
   INITIAL_ESIMS, INITIAL_NETRA_PROFILES, INITIAL_CART,
   TRANSACTIONS, NOTIFICATIONS, NETRA_CARD_FAQS, HOW_IT_WORKS_FAQS,
-} from './data.js?v=261230110806';
-import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230110806';
-import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230110806';
+} from './data.js?v=261230113558';
+import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230113558';
+import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230113558';
 import { ICONS } from './icons.js';
-import { esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './esim-deck.js?v=261230110806';
+import { esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './esim-deck.js?v=261230113558';
 // TripMix brand icon (Figma gis:search-map), inlined so the lens and pin can animate separately (see .tmx-* in styles.css)
-const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#354567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#0089D0"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
+const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#3e3567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#5233fd"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
 const tripmixIcon = (h = 24) => `<svg class="tmx-icon" viewBox="0 0 22 24.0392" width="${Math.round(h * 22 / 24)}" height="${h}" aria-hidden="true" focusable="false">${TMX_INNER}</svg>`;
 
-import { renderTripSyncEmbed, renderHomeTripSyncWidget, isTripSyncScreen } from './tripsync.js?v=261230110806';
+import { renderTripSyncEmbed, renderHomeTripSyncWidget, isTripSyncScreen } from './tripsync.js?v=261230113558';
 
 // ============================================================================
 // APP STATE
@@ -101,7 +101,7 @@ const state = {
   gift: {
     occasion: 'Travel',
     cardColor: 0,
-    recipients: [{ name: 'Dinda Pratama', email: 'dinda@email.com', label: '', color: '#a4ea6b' }],
+    recipients: [{ name: 'Dinda Pratama', email: 'dinda@email.com', label: '', color: '#7ee2be' }],
     message: 'Have the best trip!',
     previewIndex: 0,
     editLineId: null,
@@ -507,7 +507,7 @@ function getActiveEsim(id = state.activeEsimId) {
   if (typeof id === 'string' && id.startsWith('sent-')) {
     const g = findSentGift(id.slice(5));
     const who = g.to.split(' ')[0];
-    return { id, gift: true, sentId: g.id, who, tag: g.label, tagColor: g.color, name: g.title, label: `${who}’s eSIM`, labelBg: '#e0f2fe', countries: g.countries, quotaTotalGB: g.quotaGB, quotaLeftGB: g.quotaGB, daysTotal: g.days, daysLeft: g.days };
+    return { id, gift: true, sentId: g.id, who, tag: g.label, tagColor: g.color, name: g.title, label: `${who}’s eSIM`, labelBg: '#e5e0fe', countries: g.countries, quotaTotalGB: g.quotaGB, quotaLeftGB: g.quotaGB, daysTotal: g.days, daysLeft: g.days };
   }
   return state.esims.find((e) => e.id === id) || state.esims[0];
 }
@@ -524,7 +524,7 @@ function formatGiftArrival(isoDate, time = '09:00') {
   return `${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]} · ${time}`;
 }
 
-function renderDonutRing({ pct, size = 64, thickness = 6, fillColor = '#0089d0', trackColor = '#e6ecf5' }) {
+function renderDonutRing({ pct, size = 64, thickness = 6, fillColor = '#5233fd', trackColor = '#e9e6f5' }) {
   const clamped = Math.max(0, Math.min(100, pct));
   const half = size / 2;
   const r = half - thickness / 2;
@@ -813,7 +813,7 @@ function makeDim() {
   return dim;
 }
 
-const EDGE_SHADOW = '-10px 0 32px rgba(10, 26, 60, 0.20), -1px 0 0 rgba(10, 26, 60, 0.06)';
+const EDGE_SHADOW = '-10px 0 32px rgba(27, 0, 103, 0.20), -1px 0 0 rgba(27, 0, 103, 0.06)';
 
 // ---- Zoom origin: remember what the user tapped so the next page can grow out of it ----
 let lastTap = null;
@@ -1194,7 +1194,7 @@ function formatHMS(sec) {
 // SCREEN RENDERERS (1:1 FIGMA PARITY)
 // ============================================================================
 const THEME_LABELS = { default: 'Default', glass: 'Glass', dark: 'Dark' };
-const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'default';
+const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'glass';
 
 function renderSplash() {
   // Splash otomatis lanjut tanpa perlu tap: pengguna lama → Home, install pertama → Onboarding
@@ -1205,7 +1205,7 @@ function renderSplash() {
   }, 2000);
   return `
     <div class="splash-screen ${state.returning ? 'is-returning' : ''}">
-      <img src="./assets/netra-logo.svg" alt="NETRA" class="splash-logo">
+      <img src="./assets/netra2027-logo-white.png" alt="NETRA" class="splash-logo">
     </div>
   `;
 }
@@ -1284,7 +1284,7 @@ function renderHome() {
           <div class="active-esim-top">
             <div class="progress-ring-wrapper">
               <progress value="${pct}" max="100" aria-label="${activeEsim.label} data remaining" aria-valuetext="${pct}% (${activeEsim.quotaLeftGB} GB left)" class="visually-hidden"></progress>
-              ${renderDonutRing({ pct, size: 64, thickness: 6, fillColor: '#0089d0', trackColor: '#e6ecf5' })}
+              ${renderDonutRing({ pct, size: 64, thickness: 6, fillColor: '#5233fd', trackColor: '#e9e6f5' })}
               <div class="progress-ring-content" aria-hidden="true">${pct}%</div>
             </div>
             <div class="active-esim-meta">
@@ -1318,7 +1318,7 @@ function renderHome() {
           </button>
         ` : `
           <div class="home-user">
-            <img src="./assets/netra-logo.svg" alt="NETRA" style="height:28px;width:auto">
+            <img src="./assets/netra2027-logo-white.png" alt="NETRA" style="height:22px;width:auto">
           </div>
         `}
         <div style="display:flex;gap:8px;align-items:center">
@@ -1525,10 +1525,10 @@ function renderSearch() {
 
   const regionGroups = [
     { name: 'Asia', color: '#f05136' },
-    { name: 'Europe', color: '#3b5bdb' },
+    { name: 'Europe', color: '#583bdb' },
     { name: 'Middle East', color: '#e8960c' },
     { name: 'Americas', color: '#0e8a45' },
-    { name: 'Oceania', color: '#0089d0' },
+    { name: 'Oceania', color: '#5233fd' },
     { name: 'Africa', color: '#7c3aed' },
   ];
 
@@ -1618,7 +1618,7 @@ function renderSearch() {
             const checked = sel.includes(c.id);
             return `
               <button type="button" class="list-row" data-action="toggle-dest-country" data-id="${c.id}">
-                <img src="${c.flag}" alt="${c.name}" width="32" height="32" style="border-radius:50%;box-shadow:0 1px 4px rgba(10,26,60,.12)">
+                <img src="${c.flag}" alt="${c.name}" width="32" height="32" style="border-radius:50%;box-shadow:0 1px 4px rgba(27, 0, 103,.12)">
                 <span class="row-text"><strong>${c.name}</strong></span>
                 <span class="circle-check ${checked ? 'is-checked' : ''}">${ICONS.check}</span>
               </button>
@@ -2229,7 +2229,7 @@ function renderPayment() {
       </div>
       <form id="card-pay-form" class="screen-body screen-body--with-cta" novalidate>
         <!-- Exact Figma 26 Dark-Navy Visa Card Preview -->
-        <div style="background:linear-gradient(140deg,#081d45 0%,#00529b 58%,#0072b1 100%);border-radius:24px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:26px;box-shadow:0 14px 32px rgba(8,29,69,.25)">
+        <div style="background:linear-gradient(140deg,#170845 0%,#1c009b 58%,#4526e0 100%);border-radius:24px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:26px;box-shadow:0 14px 32px rgba(23, 8, 69,.25)">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span style="width:42px;height:30px;border-radius:8px;background:var(--brand-lime);display:block"></span>
             <strong style="font-size:21px;font-weight:900;letter-spacing:.04em">VISA</strong>
@@ -2366,7 +2366,7 @@ function renderPayment() {
 // ============================================================================
 // 10 · SUCCESS & IN-01 / IN-02 INSTALL eSIM
 // ============================================================================
-const ESIM_LABEL_COLORS = ['#c9f3e4', '#eefbe2', '#fce7f3', '#ede9fe', '#e0f2fe', '#fef3c7'];
+const ESIM_LABEL_COLORS = ['#c9f3e4', '#e3f8f0', '#fce7f3', '#ede9fe', '#e5e0fe', '#fef3c7'];
 
 function renderSuccess() {
   const order = state.lastOrder || {
@@ -2692,7 +2692,7 @@ function renderIndonesia() {
 
     <div class="screen-body">
       <button type="button" style="background:var(--brand-primary-soft);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px;text-align:left;width:100%" data-action="open-sheet" data-sheet="wni-notice">
-        <img src="${FLAGS.id}" alt="Indonesia" width="44" height="44" style="border-radius:50%;box-shadow:0 3px 8px rgba(10,26,60,.12)">
+        <img src="${FLAGS.id}" alt="Indonesia" width="44" height="44" style="border-radius:50%;box-shadow:0 3px 8px rgba(27, 0, 103,.12)">
         <div style="flex:1">
           <strong style="display:block;font-size:16px;font-weight:800;margin-bottom:2px">Your own Indonesian number</strong>
           <small style="display:block;font-size:13px;color:var(--text-secondary);margin-bottom:6px">Calls, SMS and data. Ready in minutes.</small>
@@ -2844,7 +2844,7 @@ function renderMyEsim() {
         ` : list.map((e) => {
           const pct = Math.min(100, Math.round((e.quotaLeftGB / e.quotaTotalGB) * 100));
           return `
-            <div class="card esim-card-clickable" role="button" tabindex="0" data-action="open-esim-detail" data-esim-id="${e.id}" style="${e.primary ? 'border:1.8px solid var(--brand-primary-strong);box-shadow:0 8px 22px rgba(0,114,177,.09)' : ''};display:flex;flex-direction:column;gap:12px">
+            <div class="card esim-card-clickable" role="button" tabindex="0" data-action="open-esim-detail" data-esim-id="${e.id}" style="${e.primary ? 'border:1.8px solid var(--brand-primary-strong);box-shadow:0 8px 22px rgba(69, 38, 224,.09)' : ''};display:flex;flex-direction:column;gap:12px">
               <div style="display:flex;align-items:center;gap:8px">
                 ${e.logo ? `<img src="${e.logo}" alt="" width="24" height="24" style="object-fit:contain">` : renderFlags(e.countries)}
                 <strong style="flex:1;font-size:15.5px;font-weight:800">${escapeHtml(e.name)}</strong>
@@ -2910,7 +2910,7 @@ function renderMyEsim() {
       ` : state.myEsimTab === 'sent' ? `
         <input id="sent-search" type="search" class="input-box" style="flex-shrink:0" aria-label="Search gifts by name or label" placeholder="Search name or label" value="${escapeHtml(state.sentQuery)}">
         <div class="filter-strip" style="flex-shrink:0">
-          ${[...new Map([...state.sentGifts, ...allGifts(state.edActive), DINDA_GIFT].filter((g) => g.label).map((g) => [g.label, g.color || g.labelColor || '#a4ea6b']))].map(([label, color]) => `
+          ${[...new Map([...state.sentGifts, ...allGifts(state.edActive), DINDA_GIFT].filter((g) => g.label).map((g) => [g.label, g.color || g.labelColor || '#7ee2be']))].map(([label, color]) => `
             <button type="button" class="filter-pill" data-action="sent-chip" data-sent-chip="${escapeHtml(label)}"><i style="width:9px;height:9px;border-radius:50%;background:${color};flex-shrink:0"></i>${escapeHtml(label)}</button>`).join('')}
         </div>
         <p id="sent-empty" style="display:none;font-size:13.5px;color:var(--text-secondary);text-align:center;padding:12px 0"></p>
@@ -3142,7 +3142,7 @@ function renderReceivedDetail() {
     <div class="screen-body screen-body--with-cta" style="padding-top:8px">
       <div class="gift-received-hero">
         <div style="display:flex;align-items:center;gap:12px">
-          <span style="width:44px;height:44px;border-radius:50%;background:#63b3ed;color:#0a1a3c;font-weight:900;font-size:17px;display:grid;place-items:center;flex-shrink:0">B</span>
+          <span style="width:44px;height:44px;border-radius:50%;background:#7c63ed;color:#1b0067;font-weight:900;font-size:17px;display:grid;place-items:center;flex-shrink:0">B</span>
           <div>
             <strong style="display:block;font-size:16px;font-weight:800">A gift from Budi</strong>
             <small style="font-size:13px;color:var(--text-secondary)">budi.santoso@email.com · 18 Dec 2026</small>
@@ -3256,7 +3256,7 @@ function renderUsage() {
 
       <div class="progress-ring-wrapper" style="width:220px;height:220px;margin-top:6px">
         <progress value="${pct}" max="100" aria-label="${esim.label} remaining data" class="visually-hidden"></progress>
-        ${renderDonutRing({ pct, size: 220, thickness: 18, fillColor: '#a4ea6b', trackColor: 'rgba(255,255,255,0.22)' })}
+        ${renderDonutRing({ pct, size: 220, thickness: 18, fillColor: '#7ee2be', trackColor: 'rgba(255,255,255,0.22)' })}
         <div class="progress-ring-content" style="text-align:center;color:#fff" aria-hidden="true">
           <strong style="display:block;font-size:38px;font-weight:900;line-height:1.08;letter-spacing:-0.02em">${esim.quotaLeftGB.toFixed(1)} GB</strong>
           <small style="display:block;font-size:14px;font-weight:600;opacity:.88;margin-top:2px">left of ${esim.quotaTotalGB} GB</small>
@@ -3444,7 +3444,7 @@ function previewGiftReveal() {
 
 // ---- Send as a gift: satu alur untuk 1 orang atau lebih ----
 const MAX_GIFT_RECIPIENTS = 10;
-const LABEL_COLORS = ['#a4ea6b', '#60b7eb', '#c084fc', '#f472b6', '#fbbf24', '#6ee7b7'];
+const LABEL_COLORS = ['#7ee2be', '#7960eb', '#c084fc', '#f472b6', '#fbbf24', '#6ee7b7'];
 const GIFT_MESSAGES = Object.fromEntries(THEMES.map((t) => [t.name, t.msg]));
 
 const firstName = (r) => (r.name || '').trim().split(' ')[0];
@@ -3568,7 +3568,7 @@ const giftEntries = (i) => (i.recipients || [{ name: i.phone }]).map((r) => ({
   id: `s${++giftSeq}`, to: r.name, label: r.label || '', color: r.color, title: i.title, spec: i.spec,
   countries: i.countries || ['id'], quotaGB: i.quotaGB || 3, days: i.days || 30, scheduled: Boolean(i.arrives),
 }));
-const DINDA_GIFT = { id: 'dinda', to: 'Dinda Pratama', label: 'College friend', color: '#a4ea6b', title: 'Japan · Taiwan', spec: '10 GB · 15 days', countries: ['jp', 'tw'], quotaGB: 10, days: 15 };
+const DINDA_GIFT = { id: 'dinda', to: 'Dinda Pratama', label: 'College friend', color: '#7ee2be', title: 'Japan · Taiwan', spec: '10 GB · 15 days', countries: ['jp', 'tw'], quotaGB: 10, days: 15 };
 const findSentGift = (id) => [...state.sentGifts, DINDA_GIFT].find((g) => g.id === id);
 
 // Cari di tab Sent berdasarkan nama, label, atau paket
@@ -3794,7 +3794,7 @@ function renderCart() {
                 </div>
               </div>
 
-              ${item.recipients && item.qty > 1 ? `<div style="display:flex;gap:4px;flex-wrap:wrap">${item.recipients.map((r, i) => `<span title="${escapeHtml(r.name)}" style="width:24px;height:24px;border-radius:12px;background:${r.color || LABEL_COLORS[i % LABEL_COLORS.length]};color:#0a1a3c;font-size:11px;font-weight:800;display:grid;place-items:center">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>`).join('')}</div>` : ''}
+              ${item.recipients && item.qty > 1 ? `<div style="display:flex;gap:4px;flex-wrap:wrap">${item.recipients.map((r, i) => `<span title="${escapeHtml(r.name)}" style="width:24px;height:24px;border-radius:12px;background:${r.color || LABEL_COLORS[i % LABEL_COLORS.length]};color:#1b0067;font-size:11px;font-weight:800;display:grid;place-items:center">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>`).join('')}</div>` : ''}
               ${item.phone ? `<small style="font-size:12.5px;color:var(--text-secondary)">Number: <strong>${item.phone}</strong></small>` : ''}
               ${item.label || item.recipients || item.qty > 1 ? `<small style="font-size:12.5px;color:var(--text-secondary)">${[
                 item.label ? `Name: ${escapeHtml(item.label)}` : '',
@@ -3942,7 +3942,7 @@ function renderNetraCard() {
         <div class="card" style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;align-items:center;gap:12px">
             ${activeProfile.flag
-              ? `<img src="${activeProfile.flag}" alt="" width="38" height="38" style="border-radius:50%;box-shadow:0 2px 6px rgba(10,26,60,.12)">`
+              ? `<img src="${activeProfile.flag}" alt="" width="38" height="38" style="border-radius:50%;box-shadow:0 2px 6px rgba(27, 0, 103,.12)">`
               : `<span style="width:38px;height:38px;border-radius:19px;background:${activeProfile.badgeBg};color:#fff;font-weight:900;display:grid;place-items:center">${activeProfile.badgeLetter}</span>`}
             <div style="flex:1;min-width:0">
               <strong style="display:block;font-size:16px;font-weight:800">${escapeHtml(activeProfile.name)}</strong>
@@ -3961,7 +3961,7 @@ function renderNetraCard() {
         ${pausedProfiles.map((pr) => `
           <div class="card" style="display:flex;align-items:center;gap:12px">
             ${pr.flag
-              ? `<img src="${pr.flag}" alt="" width="38" height="38" style="border-radius:50%;box-shadow:0 2px 6px rgba(10,26,60,.12)">`
+              ? `<img src="${pr.flag}" alt="" width="38" height="38" style="border-radius:50%;box-shadow:0 2px 6px rgba(27, 0, 103,.12)">`
               : `<span style="width:38px;height:38px;border-radius:19px;background:${pr.badgeBg};color:#fff;font-weight:900;display:grid;place-items:center">${pr.badgeLetter}</span>`}
             <div style="flex:1;min-width:0">
               <strong style="display:block;font-size:15.5px;font-weight:800">${escapeHtml(pr.name)}</strong>
@@ -4556,7 +4556,7 @@ function openNamedSheet(sheetName, extra = {}) {
               <strong>${o.label}</strong>
               ${o.sub ? `<small>${o.sub}</small>` : ''}
             </span>
-            <span class="opt-radio" style="width:22px;height:22px;border-radius:50%;border:${state.tempSort === o.id ? '7px solid var(--brand-primary-strong)' : '2px solid #cbd3e3'}"></span>
+            <span class="opt-radio" style="width:22px;height:22px;border-radius:50%;border:${state.tempSort === o.id ? '7px solid var(--brand-primary-strong)' : '2px solid #cfcbe3'}"></span>
           </button>
         `).join('')}
       </div>
@@ -4566,7 +4566,7 @@ function openNamedSheet(sheetName, extra = {}) {
     state.tempTheme = currentTheme();
     const cur = state.tempTheme;
     const opts = [
-      ['default', 'Default', 'Biru bersih, terang dan flat.'],
+      // ['default', 'Default', 'Biru bersih, terang dan flat.'],
       ['glass', 'Glass', 'A soft, see-through glass look.'],
       ['dark', 'Dark', 'Dark and easy on the eyes at night.'],
     ];
@@ -4596,12 +4596,12 @@ function openNamedSheet(sheetName, extra = {}) {
         <button type="button" class="list-row" style="${state.tempCurrency === 'IDR' ? 'background:var(--brand-primary-soft)' : ''}" data-action="pick-temp-currency" data-val="IDR">
           <img src="${FLAGS.id}" alt="IDR" width="30" height="30" style="border-radius:50%">
           <span class="row-text"><strong>Indonesian Rupiah</strong><small>e.g. IDR 185.000</small></span>
-          <span style="width:22px;height:22px;border-radius:50%;border:${state.tempCurrency === 'IDR' ? '7px solid var(--brand-primary-strong)' : '2px solid #cbd3e3'}"></span>
+          <span style="width:22px;height:22px;border-radius:50%;border:${state.tempCurrency === 'IDR' ? '7px solid var(--brand-primary-strong)' : '2px solid #cfcbe3'}"></span>
         </button>
         <button type="button" class="list-row" style="${state.tempCurrency === 'USD' ? 'background:var(--brand-primary-soft)' : ''}" data-action="pick-temp-currency" data-val="USD">
-          <span style="width:30px;height:30px;border-radius:50%;background:#1e3a8a;color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center">$</span>
+          <span style="width:30px;height:30px;border-radius:50%;background:#321e8a;color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center">$</span>
           <span class="row-text"><strong>US Dollar</strong><small>e.g. USD 11,40</small></span>
-          <span style="width:22px;height:22px;border-radius:50%;border:${state.tempCurrency === 'USD' ? '7px solid var(--brand-primary-strong)' : '2px solid #cbd3e3'}"></span>
+          <span style="width:22px;height:22px;border-radius:50%;border:${state.tempCurrency === 'USD' ? '7px solid var(--brand-primary-strong)' : '2px solid #cfcbe3'}"></span>
         </button>
       </div>
       <div style="background:var(--surface-bg);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--text-secondary);margin-bottom:16px">
@@ -4800,7 +4800,7 @@ function openNamedSheet(sheetName, extra = {}) {
             return `
               <details class="cb06-op-details">
                 <summary>
-                  <img src="${r.flag}" alt="${escapeHtml(r.country)}" width="28" height="28" style="border-radius:50%;box-shadow:0 1px 4px rgba(10,26,60,.12)">
+                  <img src="${r.flag}" alt="${escapeHtml(r.country)}" width="28" height="28" style="border-radius:50%;box-shadow:0 1px 4px rgba(27, 0, 103,.12)">
                   <strong style="font-size:14.5px;font-weight:800;color:var(--text-ink)">${escapeHtml(r.country)}</strong>
                   <span class="op-toggle-label">${r.operators.length} operator ${ICONS.chevronDown}</span>
                 </summary>
@@ -4817,7 +4817,7 @@ function openNamedSheet(sheetName, extra = {}) {
           }
           return `
             <div class="list-row" style="padding:13px 14px">
-              <img src="${r.flag}" alt="${escapeHtml(r.country)}" width="28" height="28" style="border-radius:50%;box-shadow:0 1px 4px rgba(10,26,60,.12)">
+              <img src="${r.flag}" alt="${escapeHtml(r.country)}" width="28" height="28" style="border-radius:50%;box-shadow:0 1px 4px rgba(27, 0, 103,.12)">
               <strong style="flex:1;font-size:14.5px;font-weight:800;color:var(--text-ink)">${escapeHtml(r.country)}</strong>
               <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary)">${escapeHtml(r.net)}</span>
             </div>
@@ -4880,7 +4880,7 @@ function openNamedSheet(sheetName, extra = {}) {
       </div>
       <p style="font-size:14px;color:var(--text-secondary);line-height:1.45;margin-bottom:16px">Keep your eSIMs in one place, top up and receive gifts. Looking around doesn't need an account.</p>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <button type="button" class="btn btn--full" style="background:#0a1a3c;color:#fff" data-action="complete-login" data-provider="Apple">Continue with Apple</button>
+        <button type="button" class="btn btn--full" style="background:#1b0067;color:#fff" data-action="complete-login" data-provider="Apple">Continue with Apple</button>
         <button type="button" class="btn btn--secondary btn--full" data-action="complete-login" data-provider="Google">Continue with Google</button>
         <button type="button" class="btn btn--secondary btn--full" data-action="complete-login" data-provider="Discord">Continue with Discord</button>
       </div>
@@ -4906,7 +4906,7 @@ function openNamedSheet(sheetName, extra = {}) {
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0 8px">
         <div style="background:#fff;border:1.5px solid var(--surface-border);border-radius:20px;padding:16px">
-          <svg width="200" height="200" viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#0a1a3c" role="img" aria-label="QR code">${cells.join('')}</svg>
+          <svg width="200" height="200" viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#1b0067" role="img" aria-label="QR code">${cells.join('')}</svg>
         </div>
         <strong style="font-size:15px">TKY26A</strong>
         <small style="font-size:12.5px;color:var(--text-secondary);text-align:center">Friends scan this to join the squad. Demo code only.</small>
@@ -4945,15 +4945,15 @@ function openNamedSheet(sheetName, extra = {}) {
         <div style="background:var(--surface-bg);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
           <strong style="font-size:14px;font-weight:800;color:var(--text-ink)">Have these ready</strong>
           <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-ink)">
-            <span style="width:32px;height:32px;border-radius:50%;background:#ffffff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 4px rgba(10,26,60,.08)">${ICONS.idCard}</span>
+            <span style="width:32px;height:32px;border-radius:50%;background:#ffffff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 4px rgba(27, 0, 103,.08)">${ICONS.idCard}</span>
             <span>NIK, the 16-digit number on your KTP</span>
           </div>
           <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-ink)">
-            <span style="width:32px;height:32px;border-radius:50%;background:#ffffff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 4px rgba(10,26,60,.08)">${ICONS.hash}</span>
+            <span style="width:32px;height:32px;border-radius:50%;background:#ffffff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 4px rgba(27, 0, 103,.08)">${ICONS.hash}</span>
             <span>KK, your family card number</span>
           </div>
           <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-ink)">
-            <span style="width:32px;height:32px;border-radius:50%;background:#ffffff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 4px rgba(10,26,60,.08)">${ICONS.clock}</span>
+            <span style="width:32px;height:32px;border-radius:50%;background:#ffffff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 1px 4px rgba(27, 0, 103,.08)">${ICONS.clock}</span>
             <span>Register once after you install</span>
           </div>
         </div>
@@ -5124,8 +5124,8 @@ function openNamedSheet(sheetName, extra = {}) {
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px">
         <div class="promo-claimed-seal" aria-hidden="true">
           <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
-            <path d="M40 4l7.8 5.2 9.4-1.1 4.1 8.5 8.5 4.1-1.1 9.4L74 38l-5.2 7.8 1.1 9.4-8.5 4.1-4.1 8.5-9.4-1.1L40 72l-7.8-5.2-9.4 1.1-4.1-8.5-8.5-4.1 1.1-9.4L6 38l5.2-7.8-1.1-9.4 8.5-4.1 4.1-8.5 9.4 1.1L40 4Z" fill="#a4ea6b"/>
-            <circle cx="40" cy="38" r="24" fill="#8fd952" fill-opacity="0.45"/>
+            <path d="M40 4l7.8 5.2 9.4-1.1 4.1 8.5 8.5 4.1-1.1 9.4L74 38l-5.2 7.8 1.1 9.4-8.5 4.1-4.1 8.5-9.4-1.1L40 72l-7.8-5.2-9.4 1.1-4.1-8.5-8.5-4.1 1.1-9.4L6 38l5.2-7.8-1.1-9.4 8.5-4.1 4.1-8.5 9.4 1.1L40 4Z" fill="#7ee2be"/>
+            <circle cx="40" cy="38" r="24" fill="#59d2a6" fill-opacity="0.45"/>
             <path d="M30 38.5l6.8 6.8L51 31" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
@@ -5500,9 +5500,9 @@ function completePayment() {
 // ============================================================================
 /* ---------- Theme: default | glass ---------- */
 function setTheme(t, { silent = false } = {}) {
-  const next = t === 'glass' || t === 'dark' ? t : 'default';
-  if (next === 'default') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', next);
+  // Default disembunyikan dulu: apa pun selain Dark tampil sebagai Glass
+  const next = t === 'dark' ? 'dark' : 'glass';
+  document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem('netra-theme', next); } catch (_) {}
   for (const b of document.querySelectorAll('[data-set-theme]')) {
     b.setAttribute('aria-pressed', String(b.dataset.setTheme === next));
@@ -5521,7 +5521,7 @@ function setTheme(t, { silent = false } = {}) {
   }
   if (!silent) showToast({ glass: 'Glass theme on', dark: 'Dark theme on', default: 'Default theme on' }[next]);
 }
-setTheme(document.documentElement.getAttribute('data-theme') || 'default', { silent: true });
+setTheme(document.documentElement.getAttribute('data-theme') || 'glass', { silent: true });
 window.addEventListener('storage', (e) => { if (e.key === 'netra-theme') setTheme(e.newValue, { silent: true }); });
 
 document.addEventListener('click', (e) => {
@@ -6556,7 +6556,7 @@ document.addEventListener('submit', (e) => {
           id: 'esim-promo-tsel',
           name: 'Telkomsel Perdana',
           label: 'Promo Voucher',
-          labelBg: '#eefbe2',
+          labelBg: '#e3f8f0',
           logo: './assets/logo-telkomsel.png',
           countries: ['id'],
           primary: false,

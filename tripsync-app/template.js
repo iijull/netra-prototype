@@ -40,8 +40,8 @@ V.tpl=r=>{const x=tpls()[r.id];const n=tplN(x);
 SH.tplshare=()=>{const t=T(),x=tplFromTrip(t);const n=tplN(x);
  return {title:'Share as template',sub:'Others can use this itinerary without starting from scratch.',body:`<div class="stack">
   <div class="card row">${ib('cal')}<span class="grow"><span class="t-sub b" style="display:block">${esc(x.name)}</span><span class="t-cap c2">${n} days · ${tplEv(x)} activities</span></span></div>
-  <div class="oid"><span class="t-sub b">${tplUrl(x)}</span><button class="copy" data-act="tplCopy" data-id="${x.code}">${ic(P.copy,'#0089d0',14)}Copy</button></div>
-  <div class="row" style="gap:8px"><button class="es-btn es-lime" data-act="tplWa" data-id="${x.code}">${ic(P.chat,'#0a1a3c',18)}WhatsApp</button><button class="es-btn es-soft" data-act="tplUse" data-id="${x.code}" data-own="1">${ic(P.copy,'#0072b1',18)}Duplicate trip</button></div>
+  <div class="oid"><span class="t-sub b">${tplUrl(x)}</span><button class="copy" data-act="tplCopy" data-id="${x.code}">${ic(P.copy,'#5233fd',14)}Copy</button></div>
+  <div class="row" style="gap:8px"><button class="es-btn es-lime" data-act="tplWa" data-id="${x.code}">${ic(P.chat,'#1b0067',18)}WhatsApp</button><button class="es-btn es-soft" data-act="tplUse" data-id="${x.code}" data-own="1">${ic(P.copy,'#4526e0',18)}Duplicate trip</button></div>
   <div class="t-cap c2"><b>Copied:</b> days, activities, times and notes.<br><b>Not copied:</b> squad members, live location, check-ins and reminders.</div></div>`};};
 SH.tplwa=p=>{const x=tpls()[p.id];return {title:'WhatsApp message',sub:'Preview of the message',body:`<div class="stack"><div class="chatbubble">Use the itinerary <b>${esc(x.name)}</b> on NETRA TripSync, no planning from scratch.<br><span class="cp b">${tplUrl(x)}</span></div>
  ${bp('Send','data-act="closeToast" data-msg="Template link sent (demo)."')}${bs('View as recipient','data-act="tplOpen" data-id="'+x.code+'"')}</div>`};};

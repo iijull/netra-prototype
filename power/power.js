@@ -18,7 +18,7 @@ export const PW_PHASES = [
    ok = eSIM NETRA terpasang · other = pakai paket lain · bought = sudah beli, belum dipasang · none = belum menyiapkan.
    Sumber: pembelian eSIM di NETRA + jawaban anggota saat gabung ("Koneksimu selama trip?"). */
 const SQUAD = [
-  { k: 'R', n: 'Raka', c: '#0089d0', esim: 'ok' },
+  { k: 'R', n: 'Raka', c: '#5233fd', esim: 'ok' },
   { k: 'D', n: 'Dinda', c: '#e8453c', esim: 'other' },
   { k: 'B', n: 'Bima', c: '#0ea672', esim: 'ok' },
   { k: 'S', n: 'Sasa', c: '#e8890c', esim: 'bought' },
@@ -62,7 +62,7 @@ export function phaseHeadline(pw, signedIn) {
 /* ---- Data trip untuk hero. Trip A = Jepang–Korea (jpkr), Trip B = Keluarga Bangkok (fam) ---- */
 const FAM = [
   { k: 'H', n: 'Hana', c: '#0d8a8a' },
-  { k: 'R', n: 'Raka', c: '#0089d0' },
+  { k: 'R', n: 'Raka', c: '#5233fd' },
   { k: 'J', n: 'Joko', c: '#8a5a00' },
   { k: 'G', n: 'Gita', c: '#d6336c' },
 ];
@@ -70,7 +70,7 @@ const TRIPS = [
   {
     id: 'jpkr', name: 'Japan–Korea Trip', squad: SQUAD.slice(0, 4), meta: '8 days · 5 people · TripMix 15 GB',
     done: 3, total: 5, checks: [['Your TripMix eSIM is ready', 'Japan + Korea · starts when you land'], ['8-day itinerary set', 'Day 1: Asakusa · Senso-ji']],
-    pins: [['20%', '62%', '#0089d0', 'R'], ['52%', '40%', '#e8453c', 'D'], ['76%', '58%', '#0ea672', 'B']],
+    pins: [['20%', '62%', '#5233fd', 'R'], ['52%', '40%', '#e8453c', 'D'], ['76%', '58%', '#0ea672', 'B']],
     place: 'Kaminarimon Gate · 14.00', last: ['Bima', 'Having coffee at Nakamise', '3 min ago'], next: 'Senso-ji · 14.00 · 3 Live, 1 Check-in',
     dates: '20–27 Dec 2026 · 5 people', stats: [['8', 'days'], ['6.4', 'GB used'], ['23', 'moments'], ['11', 'meeting points']],
   },
@@ -221,13 +221,13 @@ export function renderBantuSheet(ICONS) {
    Penerima diberi tahu dan bisa berhenti berbagi kapan saja. */
 const GIFTS = [
   { id: 'yoga', labelColor: '#c084fc', label: 'Squad', pkg: 'Japan · Korea eSIM', bg: '#ede9fe', countries: ['jp', 'kr'], daysTotal: 15, used: 0, name: 'Yoga', title: 'Japan · Korea Trip', total: 10, left: 10, days: 15, until: '4 Jan 2027', cover: 'Japan, South Korea', order: 'NTR-48213', since: 'just now', needsPaid: true },
-  { id: 'rafi', labelColor: '#60b7eb', label: 'Cousin', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '26 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
+  { id: 'rafi', labelColor: '#7960eb', label: 'Cousin', pkg: 'Korea eSIM', bg: '#e5e0fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '26 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
   { id: 'sasa', labelColor: '#f472b6', label: 'Family', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '31 Dec 2026', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
   { id: 'nadia', labelColor: '#fbbf24', label: 'Work', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Nadia', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '22 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
-  { id: 'bima', labelColor: '#a4ea6b', label: 'College friend', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '28 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
+  { id: 'bima', labelColor: '#7ee2be', label: 'College friend', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '28 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
 ];
 /* Badge label pembeli: warna pilihan sebagai titik dan latar tipis */
-export const labelBadge = (label, color = '#a4ea6b') => (label
+export const labelBadge = (label, color = '#7ee2be') => (label
   ? `<span class="badge" style="background:${color}38;color:var(--text-ink);align-self:flex-start"><i style="width:8px;height:8px;border-radius:50%;background:${color};flex-shrink:0"></i>${String(label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')}</span>`
   : '');
 const giftPct = (g) => Math.round((g.left / g.total) * 100);
@@ -299,7 +299,7 @@ export function renderGiftCard(g, ICONS, ring) {
     <section class="active-esim-card esim-card-clickable pw-gift-card" aria-label="${g.name}’s ${g.title}, open details" role="button" tabindex="0" data-action="pw-gift-detail" data-gift="${g.id}">
       <div class="active-esim-top">
         <div class="progress-ring-wrapper">
-          ${ring({ pct, size: 64, thickness: 6, fillColor: '#0089d0', trackColor: '#e6ecf5' })}
+          ${ring({ pct, size: 64, thickness: 6, fillColor: '#5233fd', trackColor: '#e9e6f5' })}
           <div class="progress-ring-content" aria-hidden="true">${pct}%</div>
         </div>
         <div class="active-esim-meta">

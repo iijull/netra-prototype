@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="glass" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=261230110806">
+  <link rel="stylesheet" href="./styles.css?v=261230113558">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./gift-reveal.css?v=261230110806">
-  <link rel="stylesheet" href="./power.css?v=261230110806">
+  <link rel="stylesheet" href="./gift-reveal.css?v=261230113558">
+  <link rel="stylesheet" href="./power.css?v=261230113558">
   <script>
     try {
       var q = new URLSearchParams(location.search).get('theme');
@@ -24,7 +24,7 @@
   <!-- Desktop Prototype Controls Sidebar -->
   <aside class="proto-rail" aria-label="Prototype flow navigator">
     <div class="proto-brand">
-      <img src="../assets/netra-logo.svg" alt="NETRA" class="proto-logo" width="88" height="56">
+      <img src="../assets/netra2027-logo-white.png" alt="NETRA" class="proto-logo" width="88" height="23">
       <div>
         <span class="proto-badge">NETRA POWER · KONSEP</span>
         <h1 class="proto-title">Trip-first Prototype</h1>
@@ -45,8 +45,8 @@
     <div class="proto-theme" role="group" aria-label="Tema tampilan">
       <small>Tema tampilan</small>
       <div class="proto-seg">
-        <button type="button" data-set-theme="default" aria-pressed="true"><span class="sw"></span> Default</button>
-        <button type="button" data-set-theme="glass" aria-pressed="false"><span class="sw sw--glass"></span> Glass</button>
+        <button type="button" data-set-theme="default" aria-pressed="false" hidden style="display:none"><span class="sw"></span> Default</button>
+        <button type="button" data-set-theme="glass" aria-pressed="true"><span class="sw sw--glass"></span> Glass</button>
         <button type="button" data-set-theme="dark" aria-pressed="false"><span class="sw sw--dark"></span> Dark</button>
       </div>
     </div>
@@ -178,7 +178,7 @@
           <span class="tab-label">My eSIM</span>
         </button>
         <button type="button" class="tab-item" data-tab="netra-card" aria-label="Netra Card">
-          <span class="tab-icon tab-icon--logo"><img class="logo-color" src="../assets/netra-tab-mark.svg" alt="" width="40" height="16" draggable="false"><i class="logo-mono" aria-hidden="true"></i></span>
+          <span class="tab-icon tab-icon--logo"><i class="logo-mono" aria-hidden="true"></i></span>
           <span class="tab-label">Netra Card</span>
         </button>
         <button type="button" class="tab-item" data-tab="profile" aria-label="Profile">
@@ -208,6 +208,6 @@
   <p class="visually-hidden">Screen reader announcements</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./app.js?v=261230110806"></script>
+  <script type="module" src="./app.js?v=261230113558"></script>
 </body>
 </html>

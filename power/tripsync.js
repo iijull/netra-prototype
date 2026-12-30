@@ -17,7 +17,7 @@ export const setTripEntry = (id) => { TRIPSYNC_ENTRY['tripsync-trip'] = id && id
 export const setNewTripHash = (h) => { TRIPSYNC_ENTRY['tripsync-new'] = h; };
 export const isTripSyncScreen = (screen) => Object.hasOwn(TRIPSYNC_ENTRY, screen);
 
-const SRC = 'tripsync-app/index.html?embed=1&v=261230110806';
+const SRC = 'tripsync-app/index.html?embed=1&v=261230113558';
 
 export function renderTripSyncEmbed(screen, resume = false) {
   const hash = TRIPSYNC_ENTRY[screen] || '#trips';
@@ -28,7 +28,7 @@ export function renderTripSyncEmbed(screen, resume = false) {
 const LIVE_TRIPS = [
   {
     title: 'Japan–Korea Trip', day: 1, next: 'Senso-ji · 14.00', place: 'Meet at Kaminarimon Gate', live: 3, checkin: 1,
-    people: [['R', '#0089d0'], ['D', '#e8453c'], ['B', '#0ea672'], ['S', '#e8890c'], ['Y', '#6c47e8']],
+    people: [['R', '#5233fd'], ['D', '#e8453c'], ['B', '#0ea672'], ['S', '#e8890c'], ['Y', '#6c47e8']],
     tone: '',
   },
   {

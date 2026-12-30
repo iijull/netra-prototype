@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html data-theme="glass" lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="netra-build" content="261230110806">
+  <meta name="netra-build" content="261230113558">
   <title>NETRA — Prototype</title>
   <meta name="claude:search" content="One link with two clickable iPhone prototypes of the NETRA travel eSIM product: the NETRA 2027 V2 app (eSIM plans, vouchers, NETRA Card, TripSync group trips) and the NETRA Microsite embedded in a partner app (buy eSIM, compare plans, pay with QRIS/VA/card, top up)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
   <script>try{var q=new URLSearchParams(location.search).get("theme")||localStorage.getItem("netra-theme");if(q==="glass"||q==="dark")document.documentElement.setAttribute("data-theme",q);if(q)localStorage.setItem("netra-theme",q)}catch(e){}</script>
   <style>
-    :root { --blue: #0089d0; --blue-strong: #0072b1; --ink: #0a1a3c; --lime: #a4ea6b; --bg: #f4f6fb; --line: #e1e7f0; --bar-h: 56px; }
+    :root { --blue: #5233fd; --blue-strong: #4526e0; --ink: #1b0067; --lime: #7ee2be; --bg: #f7f7fc; --line: #e4e1f0; --bar-h: 56px; }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body { font-family: "Nunito Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
@@ -20,22 +20,22 @@
     .brand img { height: 28px; width: auto; display: block; }
     .brand b { font-weight: 900; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
     .tabs { margin-left: auto; margin-right: auto; display: inline-flex; padding: 4px; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
-    .tab { appearance: none; border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 14px; color: #5b6b86; padding: 8px 18px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background .18s, color .18s; }
+    .tab { appearance: none; border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 14px; color: #635b86; padding: 8px 18px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background .18s, color .18s; }
     .tab:hover { color: var(--ink); }
-    .tab[aria-selected="true"] { background: var(--blue-strong); color: #fff; box-shadow: 0 2px 8px rgba(0, 114, 177, .3); }
+    .tab[aria-selected="true"] { background: var(--blue-strong); color: #fff; box-shadow: 0 2px 8px rgba(69, 38, 224, .3); }
     .tab small { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--lime); color: var(--ink); }
     .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .spacer { width: 190px; flex: none; }
-    html[data-theme="dark"] { --bg: #0a101d; --line: #27334d; --ink: #eef3fb; color-scheme: dark; }
-    html[data-theme="dark"] .topbar { background: #0f1830; }
-    html[data-theme="dark"] .tab { color: #aeb9cf; } html[data-theme="dark"] .tab:hover { color: #fff; }
-    html[data-theme="dark"] .brand img { filter: brightness(1.15); }
-    html[data-theme="glass"] { --bg: #eef0fb; }
+    html[data-theme="dark"] { --bg: #0d0a22; --line: #312a63; --ink: #f1effe; color-scheme: dark; }
+    html[data-theme="dark"] .topbar { background: #170f30; }
+    html[data-theme="dark"] .tab { color: #b9b5dc; } html[data-theme="dark"] .tab:hover { color: #fff; }
+    html[data-theme="dark"] .brand img { content: url("assets/netra2027-logo-white.png"); }
+    html[data-theme="glass"] { --bg: #f0eefb; }
     html[data-theme="glass"] .topbar { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
     .theme-cycle { display: none; appearance: none; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; align-items: center; justify-content: center; padding: 0; }
-    .theme-cycle i { width: 18px; height: 18px; border-radius: 50%; display: block; background: #0072b1; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #0072b1; }
-    html[data-theme="glass"] .theme-cycle i { background: linear-gradient(135deg,#7dd3fc,#c4b5fd 60%,#f9a8d4); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #a78bfa; }
-    html[data-theme="dark"] .theme-cycle i { background: #0a101d; box-shadow: 0 0 0 2px #0f1830, 0 0 0 3.5px #8793ad; }
+    .theme-cycle i { width: 18px; height: 18px; border-radius: 50%; display: block; background: #4526e0; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #4526e0; }
+    html[data-theme="glass"] .theme-cycle i { background: linear-gradient(135deg,#947dfc,#c4b5fd 60%,#f9a8d4); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #a78bfa; }
+    html[data-theme="dark"] .theme-cycle i { background: #0d0a22; box-shadow: 0 0 0 2px #170f30, 0 0 0 3.5px #918cbd; }
     @media (max-width: 900px) { .theme-cycle { display: inline-flex; } }
     .views { flex: 1; position: relative; min-height: 0; }
     .views iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
@@ -45,7 +45,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><img src="assets/netra-tab-logo.svg" alt="NETRA"><b>Prototype</b></div>
+    <div class="brand"><img src="assets/netra2027-logo.png" alt="NETRA"><b>Prototype</b></div>
     <div class="tabs" role="tablist" aria-label="Pilih prototype">
       <button class="tab" role="tab" id="tab-netra2027" data-view="netra2027" aria-selected="true" aria-controls="view-netra2027">NETRA 2027 <small>App</small></button>
       <button class="tab" role="tab" id="tab-microsite" data-view="microsite" aria-selected="false" aria-controls="view-microsite">Microsite <small>Web</small></button>
@@ -56,10 +56,10 @@
     <button type="button" class="theme-cycle" id="themeCycle" aria-label="Ganti tema (Default)" title="Ganti tema"><i></i></button>
   </header>
   <main class="views">
-    <iframe id="view-netra2027" title="NETRA 2027 V2 — aplikasi" src="netra.html?v=261230110806"></iframe>
-    <iframe id="view-microsite" title="NETRA Microsite di aplikasi rekanan" data-src="microsite/index.html?v=261230110806" hidden></iframe>
-    <iframe id="view-power" title="NETRA Power — konsep trip-first" data-src="power/index.html?v=261230110806" hidden></iframe>
-    <iframe id="view-desktop" title="NETRA 2027 — Web Desktop" data-src="desktop/index.html?v=261230110806" hidden></iframe>
+    <iframe id="view-netra2027" title="NETRA 2027 V2 — aplikasi" src="netra.html?v=261230113558"></iframe>
+    <iframe id="view-microsite" title="NETRA Microsite di aplikasi rekanan" data-src="microsite/index.html?v=261230113558" hidden></iframe>
+    <iframe id="view-power" title="NETRA Power — konsep trip-first" data-src="power/index.html?v=261230113558" hidden></iframe>
+    <iframe id="view-desktop" title="NETRA 2027 — Web Desktop" data-src="desktop/index.html?v=261230113558" hidden></iframe>
   </main>
   <script>
     /* Auto-update: bandingkan versi halaman ini dengan version.json (selalu diambil baru, tanpa cache).
@@ -74,7 +74,7 @@
         if (document.getElementById('updPill')) return;
         var b = document.createElement('button');
         b.id = 'updPill'; b.type = 'button'; b.textContent = 'Ada versi baru · Muat ulang';
-        b.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0a1a3c;color:#fff;font:800 13px "Nunito Sans",system-ui,sans-serif;padding:11px 18px;border-radius:999px;border:0;box-shadow:0 10px 30px rgba(10,26,60,.35);cursor:pointer';
+        b.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#1b0067;color:#fff;font:800 13px "Nunito Sans",system-ui,sans-serif;padding:11px 18px;border-radius:999px;border:0;box-shadow:0 10px 30px rgba(27, 0, 103,.35);cursor:pointer';
         b.addEventListener('click', function () { go(build); });
         document.body.appendChild(b);
       }
@@ -95,18 +95,18 @@
   <script>
     (function () {
       function apply(t) {
-        t = (t === 'glass' || t === 'dark') ? t : 'default';
-        if (t === 'default') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+        t = t === 'dark' ? 'dark' : 'glass';
+        document.documentElement.setAttribute('data-theme', t);
         document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === t)); });
       }
-      apply(document.documentElement.getAttribute('data-theme') || 'default');
-      var order = ['default', 'glass', 'dark'], names = { default: 'Default', glass: 'Glass', dark: 'Dark' };
+      apply(document.documentElement.getAttribute('data-theme'));
+      var order = ['glass', 'dark'], names = { default: 'Default', glass: 'Glass', dark: 'Dark' };
       var cyc = document.getElementById('themeCycle');
-      function label(t) { t = (t === 'glass' || t === 'dark') ? t : 'default'; cyc.setAttribute('aria-label', 'Tema: ' + names[t] + '. Ketuk untuk ganti'); cyc.title = 'Tema: ' + names[t]; }
+      function label(t) { t = t === 'dark' ? 'dark' : 'glass'; cyc.setAttribute('aria-label', 'Tema: ' + names[t] + '. Ketuk untuk ganti'); cyc.title = 'Tema: ' + names[t]; }
       label(document.documentElement.getAttribute('data-theme'));
       cyc.addEventListener('click', function () {
-        var cur = document.documentElement.getAttribute('data-theme') || 'default';
-        var next = order[(order.indexOf(cur) + 1) % 3];
+        var cur = document.documentElement.getAttribute('data-theme') || 'glass';
+        var next = order[(order.indexOf(cur) + 1) % order.length];
         try { localStorage.setItem('netra-theme', next); } catch (e) {}
         apply(next); label(next);
       });

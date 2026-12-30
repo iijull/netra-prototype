@@ -34,7 +34,7 @@ function destCard(t){const k=kumpul(t),cur=k&&k.mp?k.mp:null;
 
 /* kartu orang yang dipantau Home Crew */
 function mpFor(t,k){const m=mpCur();if(!m||!mpWho(t,m).includes(k))return '';const s=mpSt(t,m,k);
- return `<span class="stline" style="display:block">${ic(P.flag,'#0089d0',13)} Asked to meet at ${esc(m.n)} · ${m.t}${s?' · '+PEOPLE[k].n+': '+MP_LBL[s]:''}</span>`;}
+ return `<span class="stline" style="display:block">${ic(P.flag,'#5233fd',13)} Asked to meet at ${esc(m.n)} · ${m.t}${s?' · '+PEOPLE[k].n+': '+MP_LBL[s]:''}</span>`;}
 
 /* ---------- form ---------- */
 const mpTime=x=>x.tin?(/^\d{1,2}:\d{2}$/.test(x.tin)?x.tin.replace(':','.').replace(/^(\d)\./,'0$1.'):''):x.t;
@@ -55,7 +55,7 @@ SH.mp=()=>{const t=T(),x=S.mpf,now=nowOf(t),isJ=t.id==='jpkr',to=mpTo(t,S.me);
  const v=mpOk(),custom=isJ&&x.n&&!x.me&&!MP_SPOTS.includes(x.n);
  return {title:x.id?'Change meeting point':'Meeting point',sub:'Everyone gets notified. The nearest time becomes the destination.',body:`<div class="stack">
   <div class="caps">Location</div>
-  ${isJ?`<div class="row" style="flex-wrap:wrap;gap:8px"><button class="selchip ${custom?'on':''}" ${custom?'':'style="border-style:dashed;color:var(--link-strong)" '}data-act="mpPickOpen">${ic(P.pin,custom?'#fff':'#0089d0',15)}${custom?esc(x.n):'Pick on the map / find a place'}</button>${meOk?`<button class="selchip ${x.n===me&&x.me?'on':''}" data-act="mpPlace" data-v="@me">${ic(P.pin,x.n===me&&x.me?'#fff':'#0089d0',15)}My location now</button>`:''}${MP_SPOTS.map(spot).join('')}</div>`
+  ${isJ?`<div class="row" style="flex-wrap:wrap;gap:8px"><button class="selchip ${custom?'on':''}" ${custom?'':'style="border-style:dashed;color:var(--link-strong)" '}data-act="mpPickOpen">${ic(P.pin,custom?'#fff':'#5233fd',15)}${custom?esc(x.n):'Pick on the map / find a place'}</button>${meOk?`<button class="selchip ${x.n===me&&x.me?'on':''}" data-act="mpPlace" data-v="@me">${ic(P.pin,x.n===me&&x.me?'#fff':'#5233fd',15)}My location now</button>`:''}${MP_SPOTS.map(spot).join('')}</div>`
    :`<input class="input" data-bind="mpf.n" maxlength="40" placeholder="Place name, e.g. Hotel lobby" value="${esc(x.n).replace(/"/g,'&quot;')}" autocomplete="off">`}
   <div class="caps">Time (today)</div>
   <div class="row" style="flex-wrap:wrap;gap:8px">${tchip('Now',0)}${tchip('+15 min',15)}${tchip('+30 min',30)}${tchip('+1 hour',60)}<input class="input" type="time" data-bind="mpf.tin" value="${(x.tin||x.t).replace('.',':')}" style="width:120px" aria-label="Time"></div>
