@@ -1,0 +1,238 @@
+/* Overlay buka hadiah. Latar dan amplop mengikuti warna kartu pilihan pengirim. */
+.gr {
+  --env-y: calc(50% + 30px);
+  --gr-tint: #16386e;
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(120% 80% at 50% 38%, color-mix(in srgb, var(--gr-tint) 46%, #0b1530) 0%, color-mix(in srgb, var(--gr-tint) 20%, #080d1c) 55%, #05080f 100%);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.gr.is-in { opacity: 1; }
+.gr button { font: inherit; cursor: pointer; }
+.gr button:focus-visible { outline: 2.5px solid #a4ea6b; outline-offset: 3px; }
+
+.gr-glow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 420px;
+  height: 420px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gr-tint) 45%, transparent), transparent 65%);
+  animation: gr-breathe 3.6s ease-in-out infinite;
+}
+
+.gr-head {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 118px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: opacity 0.3s ease, translate 0.3s ease;
+}
+.gr-head strong { font-size: 24px; font-weight: 900; line-height: 1.2; }
+.gr-head span { font-size: 14px; opacity: 0.75; }
+.gr.is-in .gr-head { animation: gr-up 0.6s 0.15s both; }
+.gr.is-breaking .gr-head { opacity: 0; translate: 0 -10px; animation: none; }
+
+/* ---------- amplop ---------- */
+.gr-env {
+  position: absolute;
+  left: 50%;
+  top: var(--env-y);
+  width: 300px;
+  height: 196px;
+  border-radius: 18px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.45s ease;
+}
+.gr.is-in .gr-env,
+.gr.is-in .gr-seal { animation: gr-drop 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) both, gr-float 3.2s 0.75s ease-in-out infinite; }
+.gr-env-back { z-index: 1; background: color-mix(in srgb, var(--gr-tint) 55%, #fff); box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45); }
+.gr-env-front {
+  z-index: 3;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gr-tint) 8%, #fff) 0%, color-mix(in srgb, var(--gr-tint) 24%, #fff) 100%);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.gr-env-flap {
+  z-index: 4;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gr-tint) 16%, #fff), color-mix(in srgb, var(--gr-tint) 36%, #fff));
+  clip-path: polygon(0 0, 100% 0, 50% 63%);
+  transform-origin: 50% 0;
+  transform: translate(-50%, -50%) perspective(900px) rotateX(0deg);
+}
+.gr.is-flapped .gr-env-flap { transform: translate(-50%, -50%) perspective(900px) rotateX(180deg); }
+.gr.is-flap-back .gr-env-flap { z-index: 1; }
+
+.gr-seal {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--env-y) + 24px);
+  z-index: 5;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c9f79a, #7fce46 70%);
+  color: #0a1a3c;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 0 0 5px rgba(255, 255, 255, 0.28);
+}
+.gr-seal span { font-size: 26px; font-weight: 900; }
+.gr-seal::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #a4ea6b;
+  animation: gr-ring 1.8s ease-out infinite;
+}
+.gr.is-breaking .gr-seal {
+  opacity: 0;
+  transform: scale(1.7) rotate(24deg);
+  pointer-events: none;
+  animation: none;
+  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+/* ---------- kartu dari dalam amplop ---------- */
+.gr-card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  border-radius: 34px;
+  transform: translateY(40px) scale(0.42);
+  clip-path: inset(22% 0 28% 0 round 34px);
+  transition: transform 0.6s cubic-bezier(0.3, 1.1, 0.45, 1), clip-path 0.6s cubic-bezier(0.3, 0.9, 0.3, 1), border-radius 0.6s ease, opacity 0.2s ease;
+}
+.gr.is-flapped .gr-card { opacity: 1; }
+.gr.is-rising .gr-card { transform: translateY(-110px) scale(0.5); clip-path: inset(6% 0 14% 0 round 34px); }
+.gr.is-open .gr-card { z-index: 6; transform: none; clip-path: inset(0 0 0 0 round 0); border-radius: 0; transition-duration: 0.8s; }
+.gr.is-open .gr-env { transform: translate(-50%, 90%); opacity: 0; animation: none; pointer-events: none; }
+.gr.is-open .gr-env-flap { transform: translate(-50%, 90%) perspective(900px) rotateX(180deg); }
+.gr.is-open .gr-seal { visibility: hidden; }
+.gr-card .gc { --gc-top: 112px; --gc-hint-bottom: 158px; }
+.gr-card canvas { touch-action: none; }
+
+/* ---------- aksi ---------- */
+.gr-chip {
+  position: absolute;
+  top: 58px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(10, 12, 24, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.gr-skip { right: 16px; }
+.gr-share { left: 16px; width: 40px; padding: 0; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+.gr.is-open .gr-share { opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 1.1s; }
+
+.gr-actions {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 22px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 12, 24, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  translate: 0 20px;
+  pointer-events: none;
+  transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.gr.is-open .gr-actions { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: 0.7s; }
+.gr-from { padding: 0 4px; }
+.gr-from small { display: block; font-size: 12px; opacity: 0.75; }
+.gr-from b { display: block; font-size: 14px; font-weight: 900; }
+.gr-row { display: flex; gap: 10px; }
+.gr-row .gr-btn { flex: 1; }
+.gr-btn { height: 46px; border: 0; border-radius: 16px; font-size: 15px !important; font-weight: 900 !important; background: rgba(255, 255, 255, 0.13); color: #fff; }
+.gr-btn--lime { background: #a4ea6b; color: #0a1a3c; }
+.gr-btn--ghost { background: rgba(255, 255, 255, 0.13); color: #fff; }
+.gr-btn:active { scale: 0.97; }
+.gr-btn:disabled { cursor: default !important; }
+
+.gr-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: rgba(6, 8, 16, 0.98);
+}
+.gr-sheet[hidden], .gr-sheet [hidden] { display: none; }
+.gr-sheet img { height: min(470px, 52%); aspect-ratio: 9 / 16; border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); }
+.gr-sheet .gr-btn { width: 264px; flex-shrink: 0; }
+.gr-sheet p { margin: 0; font-size: 12px; line-height: 1.45; text-align: center; color: #aab1c8; }
+
+.gr-fx { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.gr-bit { position: absolute; left: 50%; top: 42%; display: grid; place-items: center; font-style: normal; line-height: 1; opacity: 0; }
+.gr-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+@keyframes gr-drop { from { translate: 0 -90px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes gr-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes gr-ring { from { scale: 1; opacity: 0.9; } to { scale: 1.6; opacity: 0; } }
+@keyframes gr-breathe { 0%, 100% { scale: 0.92; opacity: 0.7; } 50% { scale: 1.08; opacity: 1; } }
+@keyframes gr-up { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gr, .gr * { animation: none !important; transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}
+
+/* ---------- kartu ucapan ---------- */
+.gc { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; font-family: 'Nunito Sans', system-ui, sans-serif; }
+.gc canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.gc-text { position: absolute; left: 6cqw; right: 6cqw; top: var(--gc-top, 20.5cqw); text-align: center; color: var(--gc-ink); pointer-events: none; text-shadow: 0 2px 18px var(--gc-shade); }
+.gc-title { display: block; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 10cqw; line-height: 1.08; letter-spacing: -0.01em; }
+.gc-word { display: inline-block; white-space: nowrap; }
+.gc-ch { display: inline-block; opacity: 0; translate: 0 18px; scale: 0.9; filter: blur(8px); transition: opacity 0.6s ease, translate 0.7s cubic-bezier(0.2, 1.5, 0.4, 1), scale 0.7s cubic-bezier(0.2, 1.5, 0.4, 1), filter 0.6s ease; transition-delay: calc(var(--i) * 45ms); }
+.gc-name, .gc-msg { display: block; opacity: 0; translate: 0 10px; overflow-wrap: anywhere; transition: opacity 0.7s ease, translate 0.7s ease; }
+.gc-name { margin-top: 2.6cqw; font-size: 4.36cqw; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; }
+.gc-msg { margin-top: 2cqw; font-size: max(12px, 3.85cqw); font-weight: 700; }
+.gc.is-shown .gc-ch { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+.gc.is-shown .gc-name { opacity: 1; translate: 0 0; transition-delay: 0.65s; }
+.gc.is-shown .gc-msg { opacity: 1; translate: 0 0; transition-delay: 0.9s; }
+.gc-hint { position: absolute; left: 50%; bottom: var(--gc-hint-bottom, 4cqw); translate: -50% 0; white-space: nowrap; padding: 6px 12px; border-radius: 99px; background: rgba(8, 10, 20, 0.52); color: #fff; font-size: max(11px, 3.1cqw); font-weight: 800; pointer-events: none; transition: opacity 0.4s; }
+.gc-hint.is-off { opacity: 0; }
+
+/* preview di halaman "Send as a gift" */
+.gc-slot { width: min(100%, 280px); aspect-ratio: 39 / 66; flex-shrink: 0; margin: 0 auto; overflow: hidden; border-radius: 28px; background: #0b1530; box-shadow: 0 16px 36px rgba(10, 26, 60, 0.22); }
+.gc-slot canvas { touch-action: pan-y; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gc * { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}

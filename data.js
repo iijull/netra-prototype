@@ -483,7 +483,7 @@ export const TRAVEL_PLANS = [
   },
   {
     id: 'sg-10gb',
-    title: 'Singapore 5G',
+    title: 'Singapura 5G',
     regionLabel: 'Singapore',
     countries: ['sg'],
     countryNames: 'Singapore',
@@ -499,7 +499,7 @@ export const TRAVEL_PLANS = [
     hotspot: true,
     topup: true,
     badge: 'Best value',
-    twinGroup: null,
+    twinGroup: '10gb-15d',
     coverageList: [
       { country: 'Singapore', flag: FLAGS.sg, net: '5G · Singtel, StarHub' },
     ],
@@ -680,11 +680,11 @@ export const INITIAL_NETRA_PROFILES = [
 ];
 
 export const INITIAL_CART = [
-  { id: 'c1', type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days', tag: 'For me', tagClass: 'badge--blue', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 185000, qty: 1, selected: true },
-  { id: 'c2', type: 'Travel', title: 'Malaysia', spec: '5 GB · 7 days', tag: 'Promo', tagClass: 'badge--success', flags: [FLAGS.my], priceIDR: 45000, oldPriceIDR: 59000, qty: 1, selected: true },
-  { id: 'c3', type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days × 4', tag: 'Group gift', tagClass: 'badge--lime-soft', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 740000, qty: 1, selected: true, recipients: ['D', 'A', 'S', 'B'] },
-  { id: 'c4', type: 'Indonesia', title: 'Telkomsel · Indonesia', spec: '3 GB · 30 days', tag: 'Instant gift', tagClass: 'badge--lime-soft', logo: './assets/logo-telkomsel.png', phone: '0812 3456 7890', priceIDR: 35000, qty: 1, selected: false },
-  { id: 'c5', type: 'Netra Card', title: 'Netra Card adapter', spec: 'Untuk HP Android tanpa eSIM', tag: 'Ships · JNE', tagClass: 'badge--blue', priceIDR: 350000, qty: 1, selected: false },
+  { id: 'c1', key: 'jp-tw-5g|me|', whoFor: 'me', planId: 'jp-tw-5g', countries: ['jp', 'tw'], quotaGB: 10, days: 15, primary: true, type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days · 5G', tag: 'For me', tagClass: 'badge--blue', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 185000, qty: 1, selected: true },
+  { id: 'c2', key: 'my-5gb|me|', whoFor: 'me', planId: 'my-5gb', countries: ['my'], quotaGB: 5, days: 7, type: 'Travel', title: 'Malaysia', spec: '5 GB · 7 days · 5G', tag: 'Promo', tagClass: 'badge--success', flags: [FLAGS.my], priceIDR: 45000, oldPriceIDR: 59000, qty: 1, selected: true },
+  { id: 'c3', key: 'gift|jp-tw-5g|andi@email.com,bima@email.com,dinda@email.com,sasa@email.com', whoFor: 'gift', planId: 'jp-tw-5g', type: 'Travel', title: 'Japan · Taiwan', spec: '10 GB · 15 days · 5G', tag: 'Gift for 4', tagClass: 'badge--lime-soft', flags: [FLAGS.jp, FLAGS.tw], priceIDR: 185000, qty: 4, selected: true, recipients: [{ name: 'Dinda', email: 'dinda@email.com', label: 'College friend', color: '#a4ea6b' }, { name: 'Andi', email: 'andi@email.com', label: 'Work', color: '#60b7eb' }, { name: 'Sasa', email: 'sasa@email.com', label: 'Family', color: '#f472b6' }, { name: 'Bima', email: 'bima@email.com', label: 'College friend', color: '#a4ea6b' }] },
+  { id: 'c4', key: 'id-tsel-3gb|gift|0812 3456 7890', whoFor: 'gift', type: 'Indonesia', title: 'Telkomsel · Indonesia', spec: '3 GB · 30 days', tag: 'Gift', tagClass: 'badge--lime-soft', logo: './assets/logo-telkomsel.png', phone: '0812 3456 7890', priceIDR: 35000, qty: 1, selected: false },
+  { id: 'c5', key: 'netra-card|plain', type: 'Netra Card', title: 'Netra Card adapter', spec: 'Untuk HP Android tanpa eSIM', tag: 'Ships · JNE', tagClass: 'badge--blue', priceIDR: 350000, qty: 1, selected: false },
 ];
 
 // Exact Figma TX-01 Transactions

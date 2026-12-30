@@ -3,14 +3,16 @@ import {
   TRAVEL_PLANS, INDONESIA_PLANS, PAYMENT_METHODS, VOUCHERS, voucherDiscount,
   INITIAL_ESIMS, INITIAL_NETRA_PROFILES, INITIAL_CART,
   TRANSACTIONS, NOTIFICATIONS, NETRA_CARD_FAQS, HOW_IT_WORKS_FAQS,
-} from './data.js?v=261222102926';
+} from './data.js?v=261230083429';
+import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230083429';
+import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230083429';
 import { ICONS } from './icons.js';
 // TripMix brand icon (Figma gis:search-map), inlined so the lens and pin can animate separately (see .tmx-* in styles.css)
 const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#354567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#0089D0"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
 const tripmixIcon = (h = 24) => `<svg class="tmx-icon" viewBox="0 0 22 24.0392" width="${Math.round(h * 22 / 24)}" height="${h}" aria-hidden="true" focusable="false">${TMX_INNER}</svg>`;
 
-import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry } from './tripsync.js?v=261222102926';
-import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, allGifts, renderSentGift } from './power.js?v=261222102926';
+import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry } from './tripsync.js?v=261230083429';
+import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230083429';
 
 // ============================================================================
 // APP STATE
@@ -85,7 +87,7 @@ const state = {
   planSort: 'value',         // value | price-asc | price-desc | quota-desc | quota-asc | days-desc
   tempSort: 'value',
   compareMode: false,
-  compareIds: ['jp-tw-5g', 'asia-13-5g'],
+  compareIds: ['jp-tw-5g', 'jp-tw-4g'],
   cb06Search: '',
   cb06PlanId: 'asia-13-5g',
   cb06FromCompare: false,
@@ -93,16 +95,22 @@ const state = {
   // Plan Detail & Who is it for
   selectedPlanId: 'jp-tw-5g',
   whoFor: 'me',
-  customLabel: 'Japan Trip',
+  customLabel: '',
+  giftDraft: null,
+  sentGifts: [],
+  sentQuery: '',
+  giftSeen: false, // animasi buka hadiah otomatis hanya sekali
   customColor: '#a4ea6b',
   makePrimary: true,
 
   // 06 Send as a gift (exact Figma fields)
   gift: {
     occasion: 'Travel',
-    recipientName: 'Dinda Pratama',
-    recipientEmail: 'dinda@email.com',
-    message: 'Have the best trip, Dinda!',
+    cardColor: 0,
+    recipients: [{ name: 'Dinda Pratama', email: 'dinda@email.com', label: '', color: '#a4ea6b' }],
+    message: 'Have the best trip!',
+    previewIndex: 0,
+    editLineId: null,
     scheduleType: 'now',
     scheduleDate: '2026-12-24',
     scheduleTime: '09:00',
@@ -325,14 +333,42 @@ function formatPrice(idr) {
   return `IDR ${new Intl.NumberFormat('id-ID').format(Math.round(idr))}`;
 }
 
+// ---- Daftar paket: paket negara yang dipilih dulu, baru yang cakupannya lebih luas ----
+function planCoverage(p) {
+  const ids = new Set(p.countries);
+  (p.coverageList || []).forEach((c) => {
+    const match = ALL_COUNTRIES.find((x) => x.flag === c.flag);
+    if (match) ids.add(match.id);
+  });
+  return ids;
+}
+
+function getPlanSections(sel = state.selectedCountries.length ? state.selectedCountries : ['jp', 'tw']) {
+  const covers = (p) => { const c = planCoverage(p); return sel.every((id) => c.has(id)); };
+  const isExact = (p) => p.countryCount === sel.length && covers(p);
+  const generated = generatePlans(sel);
+  const exact = TRAVEL_PLANS.filter(isExact);
+  if (exact.length < 2) {
+    generated
+      .filter((p) => isExact(p) && !exact.some((e) => e.quotaGB === p.quotaGB && e.network === p.network))
+      .forEach((p) => exact.push(p));
+  }
+  const wider = TRAVEL_PLANS.filter((p) => !isExact(p) && covers(p));
+  if (!wider.some((p) => p.badge === 'Regional')) {
+    const regional = generated.find((p) => !isExact(p) && covers(p));
+    if (regional) wider.push(regional);
+  }
+  return { exact, wider };
+}
+
+const getExactPlanIds = () => new Set(getPlanSections().exact.map((p) => p.id));
+
 function getDynamicPlansForSelection() {
-  const sel = state.selectedCountries;
-  const isDefaultJpTw =
-    sel.length === 0 ||
-    (sel.length === 2 && sel.includes('jp') && sel.includes('tw'));
+  const { exact, wider } = getPlanSections();
+  return [...exact, ...wider];
+}
 
-  if (isDefaultJpTw) return [...TRAVEL_PLANS];
-
+function generatePlans(sel) {
   const picked = sel.map((id) => getCountry(id));
   const titleBase = picked.slice(0, 2).map((c) => c.idName).join(' · ') + (picked.length > 2 ? ` +${picked.length - 2}` : '');
   const regionLabel = picked.slice(0, 2).map((c) => c.name).join(' · ') + (picked.length > 2 ? ` +${picked.length - 2}` : '');
@@ -470,6 +506,11 @@ function getPaymentMethod(id = state.paymentMethodId) {
 
 function getActiveEsim(id = state.activeEsimId) {
   if (typeof id === 'string' && id.startsWith('gift-')) return giftEsim(id.slice(5));
+  if (typeof id === 'string' && id.startsWith('sent-')) {
+    const g = findSentGift(id.slice(5));
+    const who = g.to.split(' ')[0];
+    return { id, gift: true, sentId: g.id, who, tag: g.label, tagColor: g.color, name: g.title, label: `${who}’s eSIM`, labelBg: '#e0f2fe', countries: g.countries, quotaTotalGB: g.quotaGB, quotaLeftGB: g.quotaGB, daysTotal: g.days, daysLeft: g.days };
+  }
   return state.esims.find((e) => e.id === id) || state.esims[0];
 }
 
@@ -523,6 +564,7 @@ function getFilteredPlans() {
   else if (state.planSort === 'quota-desc') list.sort((a, b) => b.quotaGB - a.quotaGB);
   else if (state.planSort === 'quota-asc') list.sort((a, b) => a.quotaGB - b.quotaGB);
   else if (state.planSort === 'days-desc') list.sort((a, b) => b.days - a.days);
+  else list.sort((a, b) => a.priceIDR - b.priceIDR);
   return list;
 }
 
@@ -597,9 +639,10 @@ function getCheckoutSummary() {
   if (state.checkoutMode === 'cart') {
     const items = state.cart.filter((i) => i.selected);
     subtotal = items.reduce((sum, i) => sum + i.priceIDR * i.qty, 0);
-    title = `${items.length} selected items`;
-    spec = items.map((i) => i.title).slice(0, 2).join(' + ') + (items.length > 2 ? ` +${items.length - 2}` : '');
-    flags = [FLAGS.jp, FLAGS.tw, FLAGS.my];
+    const names = [...new Set(items.map((i) => i.title))];
+    title = plural(cartUnits(items), 'item');
+    spec = names.slice(0, 2).join(' + ') + (names.length > 2 ? ` +${names.length - 2}` : '');
+    flags = [...new Set(items.flatMap((i) => i.flags || []))];
     tags = [{ text: 'Mixed cart', cls: 'badge--blue' }];
   } else if (state.checkoutMode === 'indonesia') {
     const p = getIdPlan();
@@ -624,7 +667,18 @@ function getCheckoutSummary() {
     title = `Top up · ${esim.name}`;
     spec = `+${opt.label}`;
     flags = esim.countries.map((c) => FLAGS[c] || FLAGS.jp);
-    tags = [{ text: 'Top-up', cls: 'badge--blue' }, { text: esim.label, cls: 'badge--lime-soft' }];
+    tags = [{ text: 'Top-up', cls: 'badge--blue' }, ...(esim.gift ? [{ text: `To: ${esim.who}`, cls: 'badge--blue' }] : []), ...((esim.gift ? esim.tag : esim.label) ? [{ text: esim.gift ? esim.tag : esim.label, cls: 'badge--lime-soft', ...(esim.gift ? { dot: esim.tagColor } : {}) }] : [])];
+  } else if (state.checkoutMode === 'gift') {
+    const draft = state.giftDraft || planBase(getPlan());
+    const people = state.gift.recipients;
+    subtotal = draft.priceIDR * people.length;
+    title = draft.title;
+    spec = `${draft.spec}${people.length > 1 ? ` × ${people.length}` : ''}`;
+    flags = draft.flags;
+    tags = [
+      { text: state.gift.scheduleType === 'later' ? 'Scheduled gift' : 'Instant gift', cls: 'badge--lime-soft' },
+      { text: `To: ${recipientList(people)}`, cls: 'badge--blue' },
+    ];
   } else if (state.checkoutMode === 'netra-card') {
     subtotal = 350000 * state.ncQty + (state.ncBundleAdded ? 35000 : 0);
     title = `Netra Card × ${state.ncQty}${state.ncBundleAdded ? ' + Telkomsel 3 GB' : ''}`;
@@ -633,21 +687,15 @@ function getCheckoutSummary() {
     tags = [{ text: 'Android adapter', cls: 'badge--blue' }, { text: 'Free shipping', cls: 'badge--success' }];
   } else {
     const p = getPlan();
-    subtotal = state.whoFor === 'group' ? p.priceIDR * 3 : p.priceIDR;
+    subtotal = p.priceIDR;
     title = p.regionLabel;
-    spec = `${p.quotaLabel} · ${p.days} days${state.whoFor === 'group' ? ' × 3' : ''}`;
+    spec = `${p.quotaLabel} · ${p.days} days`;
     flags = p.countries.map((c) => FLAGS[c]);
-    if (state.checkoutMode === 'gift' || state.whoFor === 'friend') {
-      tags = [{ text: 'Instant gift', cls: 'badge--lime-soft' }, { text: `To: ${state.gift.recipientName}`, cls: 'badge--blue' }];
-    } else if (state.whoFor === 'group') {
-      tags = [{ text: 'Group gift (3)', cls: 'badge--lime-soft' }];
-    } else {
-      tags = [
-        { text: 'For me', cls: 'badge--blue' },
-        ...(state.customLabel ? [{ text: state.customLabel, cls: 'badge--lime-soft', dot: state.customColor }] : []),
-        ...(state.makePrimary ? [{ text: 'Primary eSIM', cls: 'badge--neutral' }] : []),
-      ];
-    }
+    tags = [
+      { text: 'For me', cls: 'badge--blue' },
+      ...(state.customLabel ? [{ text: state.customLabel, cls: 'badge--lime-soft', dot: state.customColor }] : []),
+      ...(state.makePrimary ? [{ text: 'Primary eSIM', cls: 'badge--neutral' }] : []),
+    ];
   }
 
   const serviceFee = 1000;
@@ -1261,7 +1309,7 @@ function renderHome() {
 
       <button type="button" class="search-trigger" data-action="go" data-target="search">
         <span style="color:var(--brand-primary-strong);display:grid">${ICONS.search}</span>
-        <span>${state.signedIn ? 'Search country or TripMix' : 'Where are you going?'}</span>
+        <span>${state.signedIn ? 'Search country or region' : 'Where are you going?'}</span>
       </button>
     </div>
 
@@ -1352,7 +1400,8 @@ function renderHome() {
           <button type="button" class="link-btn" data-action="go" data-target="search">See all</button>
         </div>
         <div class="dest-row">
-          ${[['jp', 'Japan', 'from 45K'], ['kr', 'Korea', 'from 42K'], ['sg', 'Singapore', 'from 29K']].map(([id, label, from]) => {
+          ${[['jp', 'Japan'], ['kr', 'Korea'], ['sg', 'Singapore']].map(([id, label]) => {
+            const from = `from ${Math.round(Math.min(...getPlanSections([id]).exact.map((p) => p.priceIDR)) / 1000)}K`;
             const d = DESTINATIONS.find((x) => x.id === id);
             return d ? `
             <button type="button" class="dest-card" data-action="open-dest" data-dest="${d.id}">
@@ -1577,7 +1626,7 @@ function renderPlans() {
     (state.planFilterHotspot ? 1 : 0);
 
   const sortLabels = {
-    value: 'Sorted by best value',
+    value: 'Lowest price first',
     'price-asc': 'Lowest price',
     'price-desc': 'Highest price',
     'quota-desc': 'Most data',
@@ -1589,8 +1638,12 @@ function renderPlans() {
     ? state.selectedCountries.slice(0, 2).map((id) => getCountry(id).idName).join(' + ') + (state.selectedCountries.length > 2 ? ` +${state.selectedCountries.length - 2}` : '')
     : 'Jepang + Taiwan';
 
-  const twinPlans = list.filter((p) => p.twinGroup === '10gb-15d');
-  const otherPlans = list.filter((p) => p.twinGroup !== '10gb-15d');
+  const exactIds = getExactPlanIds();
+  const minePlans = list.filter((p) => exactIds.has(p.id));
+  const widerPlans = list.filter((p) => !exactIds.has(p.id));
+  if (state.planSort === 'value') widerPlans.sort((a, b) => a.countryCount - b.countryCount || a.priceIDR - b.priceIDR);
+  const twinPlans = minePlans.filter((p) => p.twinGroup === '10gb-15d');
+  const oneCountry = state.selectedCountries.length === 1;
   const pickedPlans = state.compareIds.map((id) => list.find((p) => p.id === id)).filter(Boolean);
   const pickedIds = new Set(pickedPlans.map((p) => p.id));
 
@@ -1678,8 +1731,8 @@ function renderPlans() {
         </button>
       </div>
 
-      ${twinPlans.length > 0 ? `
-        ${!state.compareMode ? `
+      ${minePlans.length ? `<div class="overline">PAKET ${escapeHtml(titleLabel.toUpperCase())}</div>` : ''}
+      ${twinPlans.length > 1 && !state.compareMode ? `
           <div class="twin-banner">
             <span style="color:var(--brand-primary-strong);flex-shrink:0">${ICONS.scale}</span>
             <div style="flex:1;min-width:0">
@@ -1689,13 +1742,12 @@ function renderPlans() {
             </div>
             <button type="button" class="btn btn--primary btn--xs" data-action="toggle-compare-mode">Bandingkan</button>
           </div>
-        ` : `<div class="overline">${twinPlans.length} PAKET 10 GB UNTUK ${escapeHtml(titleLabel.toUpperCase())}</div>`}
-        ${twinPlans.map(renderPlanRow).join('')}
       ` : ''}
+      ${minePlans.map(renderPlanRow).join('')}
 
-      ${otherPlans.length ? `
-        <div class="overline" style="margin-top:4px">PAKET LAIN</div>
-        ${otherPlans.map(renderPlanRow).join('')}
+      ${widerPlans.length && !state.compareMode ? `
+        <div class="overline" style="margin-top:4px">${oneCountry ? 'SEKALIAN KE NEGARA LAIN' : 'CAKUPAN LEBIH LUAS'}</div>
+        ${widerPlans.map(renderPlanRow).join('')}
       ` : ''}
     </div>
 
@@ -1704,8 +1756,8 @@ function renderPlans() {
         <button type="button" class="tripmix-floating-card" data-action="go" data-target="tripmix">
           <span style="width:44px;height:44px;border-radius:14px;background:var(--brand-primary-soft);display:grid;place-items:center;flex-shrink:0">${tripmixIcon(26)}</span>
           <span style="flex:1;min-width:0">
-            <strong style="display:block;font-size:15px;font-weight:900;color:var(--text-ink)">Mau beli per negara?</strong>
-            <small style="display:block;font-size:12.5px;color:var(--text-secondary)">Rakit sendiri kuota tiap negara dengan TripMix.</small>
+            <strong style="display:block;font-size:15px;font-weight:900;color:var(--text-ink)">Buat paket datamu sendiri</strong>
+            <small style="display:block;font-size:12.5px;color:var(--text-secondary)">Dengan TripMix, atur negara, kuota, dan durasi sesukamu.</small>
           </span>
           <span style="color:var(--brand-primary-strong);display:grid;flex-shrink:0">${ICONS.chevronRight}</span>
         </button>
@@ -1759,7 +1811,7 @@ function renderPlanDetail() {
     <div class="nav-bar">
       <button type="button" class="icon-btn" aria-label="Back" data-action="back">${ICONS.chevronLeft}</button>
       <div class="nav-title">Plan details</div>
-      <div class="nav-spacer"></div>
+      ${renderCartButton()}
     </div>
 
     <div class="screen-body screen-body--with-cta">
@@ -1775,6 +1827,12 @@ function renderPlanDetail() {
         </div>
         <div class="hero-divider"></div>
         <div class="hero-price">${formatPrice(p.priceIDR)}</div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:0 4px;font-size:13.5px;line-height:1.5;color:var(--text-secondary)">
+        <span style="display:grid;flex-shrink:0;margin-top:1px;color:var(--brand-primary-strong)">${ICONS.calendar}</span>
+        <span><strong style="color:var(--text-ink)">Your ${p.days === 1 ? '1 day starts' : `${p.days} days start`} when you first connect in ${escapeHtml(p.regionLabel)}.</strong> Install anytime before you fly.
+          <button type="button" class="link-btn" style="display:inline;font-size:13.5px;padding:0;vertical-align:baseline" data-action="go" data-target="how-it-works">How it works</button></span>
       </div>
 
       <button type="button" style="background:var(--status-success-soft);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;width:100%" data-action="go" data-target="phone-check">
@@ -1793,13 +1851,6 @@ function renderPlanDetail() {
         <div class="feature-cell"><span class="f-icon">${ICONS.refresh}</span><small>Top-up</small><strong>Anytime</strong></div>
         <div class="feature-cell"><span class="f-icon is-muted">${ICONS.x}</span><small>Calls</small><strong class="is-muted">Not included</strong></div>
         <div class="feature-cell"><span class="f-icon is-muted">${ICONS.x}</span><small>SMS</small><strong class="is-muted">Not included</strong></div>
-      </div>
-
-      <h2 style="font-size:17px;font-weight:800">How it works</h2>
-      <div class="steps-card">
-        <div class="step-row"><span class="step-num">1</span><div><h4>Install it now</h4><p>Takes about a minute. Do it on Wi-Fi before you fly.</p></div></div>
-        <div class="step-row"><span class="step-num">2</span><div><h4>Land and switch on</h4><p>Turn on Data Roaming for this eSIM when you arrive.</p></div></div>
-        <div class="step-row"><span class="step-num">3</span><div><h4>Your ${p.days} days start</h4><p>Only when it first connects in ${escapeHtml(p.regionLabel)}, not before.</p></div></div>
       </div>
 
       <div class="section-head">
@@ -1824,7 +1875,7 @@ function renderPlanDetail() {
           <strong>${formatPrice(p.priceIDR)}</strong>
         </div>
         <button type="button" class="btn btn--primary" style="flex:1" data-action="open-sheet" data-sheet="who-for">
-          Choose plan
+          Continue
         </button>
       </div>
     </div>
@@ -1835,15 +1886,11 @@ function renderPlanDetail() {
 // 06 · SEND AS A GIFT (1:1 FIGMA PARITY!)
 // ============================================================================
 function renderGiftDetails() {
-  const p = getPlan();
-  const occasions = [
-    { id: 'Travel', bg: 'linear-gradient(148deg, #0089d0 14%, #005c9e 86%)', defaultMsg: `Have the best trip, ${state.gift.recipientName.split(' ')[0] || 'Dinda'}!` },
-    { id: 'Birthday', bg: 'linear-gradient(148deg, #7c3aed 14%, #312e81 86%)', defaultMsg: `Happy Birthday, ${state.gift.recipientName.split(' ')[0] || 'Dinda'}! 🎂` },
-    { id: 'Thank you', bg: 'linear-gradient(148deg, #0e8a45 14%, #065f46 86%)', defaultMsg: `Thank you so much, ${state.gift.recipientName.split(' ')[0] || 'Dinda'}!` },
-    { id: 'Love', bg: 'linear-gradient(148deg, #db2777 14%, #831843 86%)', defaultMsg: `Stay connected always, ${state.gift.recipientName.split(' ')[0] || 'Dinda'} ❤️` },
-  ];
-  const curOcc = occasions.find((o) => o.id === state.gift.occasion) || occasions[0];
-  const msgLen = state.gift.message.length;
+  const g = state.gift;
+  const draft = state.giftDraft || planBase(getPlan());
+  const n = g.recipients.length;
+  g.previewIndex = Math.min(g.previewIndex || 0, n - 1);
+  const view = giftView();
 
   return `
     <div class="nav-bar">
@@ -1853,56 +1900,90 @@ function renderGiftDetails() {
     </div>
 
     <form id="gift-form" class="screen-body screen-body--with-cta" novalidate>
-      <div class="gift-card-art" style="background:${curOcc.bg};justify-content:flex-end;gap:10px;min-height:198px">
-        <span class="badge badge--lime" style="align-self:flex-start">A gift for you</span>
-        <strong style="font-size:26px;font-weight:900;line-height:1.18">${escapeHtml(state.gift.message || curOcc.defaultMsg)}</strong>
-        <small style="opacity:.9;font-size:13px">From ${escapeHtml(state.user.firstName)} · ${p.quotaLabel} ${escapeHtml(p.regionLabel.replace(' · ', ' + '))}</small>
-      </div>
+      <h2 style="font-size:17px;font-weight:800">Who gets it?</h2>
+      <small style="font-size:12.5px;color:var(--text-secondary);margin-top:-6px">Add a label to find them fast when you top up. Only you see it.</small>
+      ${g.recipients.map((r, i) => `
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <strong id="gift-title-${i}" style="font-size:14px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(r.name.trim() || `Recipient ${i + 1}`)}</strong>
+            ${n > 1 ? `<button type="button" class="link-btn" style="font-size:13px" data-action="gift-remove" data-index="${i}">${ICONS.trash} Remove</button>` : ''}
+          </div>
+          <div class="field-group">
+            <label for="gift-name-${i}">Name</label>
+            <input id="gift-name-${i}" class="input-box" data-gift-field="name" data-index="${i}" required minlength="2" value="${escapeHtml(r.name)}" placeholder="Full name">
+            <span class="field-error">Enter a name.</span>
+          </div>
+          <div class="field-group">
+            <label for="gift-email-${i}">Email</label>
+            <input id="gift-email-${i}" type="email" class="input-box" data-gift-field="email" data-index="${i}" required value="${escapeHtml(r.email)}" placeholder="name@email.com">
+            <span class="field-error">Enter a valid email that isn’t already on this list.</span>
+          </div>
+          <div class="field-group">
+            <label for="gift-label-${i}">Label (optional)</label>
+            <input id="gift-label-${i}" class="input-box" data-gift-field="label" data-index="${i}" maxlength="20" value="${escapeHtml(r.label || '')}" placeholder="e.g. Family, Work, Japan Trip">
+          </div>
+          <div class="swatch-row" role="group" aria-label="Label color">
+            ${LABEL_COLORS.map((c) => `<button type="button" class="swatch-btn ${r.color === c ? 'is-selected' : ''}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${r.color === c}" data-action="gift-color" data-index="${i}" data-color="${c}"></button>`).join('')}
+          </div>
+        </div>`).join('')}
+      ${n < MAX_GIFT_RECIPIENTS
+        ? '<button type="button" class="btn btn--soft btn--sm btn--full" data-action="gift-add">+ Add another person</button>'
+        : `<small style="font-size:12.5px;color:var(--text-secondary)">Up to ${MAX_GIFT_RECIPIENTS} people per gift.</small>`}
+      <small style="font-size:12.5px;color:var(--text-secondary)">Each person gets their own eSIM, QR code and setup guide by email.</small>
 
-      <div class="filter-strip">
-        ${occasions.map((o) => `
-          <button type="button" class="filter-pill ${state.gift.occasion === o.id ? 'is-active' : ''}" data-action="set-gift-occasion" data-occ="${o.id}">
-            ${state.gift.occasion === o.id ? `<span style="color:var(--brand-lime);display:grid">${ICONS.check}</span>` : ''} ${o.id}
+      <h2 style="font-size:17px;font-weight:800">Greeting card</h2>
+      <div class="filter-strip" style="flex-shrink:0;flex-wrap:wrap">
+        ${THEMES.map(({ name: id }) => `
+          <button type="button" class="filter-pill ${g.occasion === id ? 'is-active' : ''}" aria-pressed="${g.occasion === id}" data-action="set-gift-occasion" data-occ="${id}">
+            ${g.occasion === id ? `<span style="color:var(--brand-lime);display:grid">${ICONS.check}</span>` : ''} ${id}
           </button>
         `).join('')}
       </div>
-
-      <div class="field-group">
-        <label for="gift-name">Their name</label>
-        <input id="gift-name" name="recipientName" class="input-box" required minlength="2" value="${escapeHtml(state.gift.recipientName)}" placeholder="Dinda Pratama">
-        <span class="field-error">Please enter recipient's name.</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="swatch-row" role="group" aria-label="Card color">
+          ${THEMES.find((t) => t.name === g.occasion).palettes.map((p, i) => `<button type="button" class="swatch-btn ${g.cardColor === i ? 'is-selected' : ''}" style="background:${p.swatch}" aria-label="${p.name}" aria-pressed="${g.cardColor === i}" data-action="set-gift-card-color" data-color="${i}"></button>`).join('')}
+        </div>
+        <small style="font-size:12.5px;color:var(--text-secondary)">${paletteFor(g.occasion, g.cardColor).name}</small>
       </div>
 
-      <div class="field-group">
-        <label for="gift-email">Their email</label>
-        <input id="gift-email" name="recipientEmail" type="email" class="input-box" required value="${escapeHtml(state.gift.recipientEmail)}" placeholder="dinda@email.com">
-        <small style="font-size:12.5px;color:var(--text-secondary)">We send the eSIM QR and a setup guide here.</small>
-        <span class="field-error">Please enter a valid email address.</span>
-      </div>
+      <div class="gc-slot" id="gift-card-slot"></div>
+      <button type="button" class="link-btn" style="align-self:center;margin-top:-6px" data-action="gift-reveal-preview">${ICONS.gift} Preview how they open it</button>
+
+      ${n > 1 ? `
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <small style="font-size:12.5px;color:var(--text-secondary)">Tap a name to see their card.</small>
+          <div class="filter-strip" style="flex-shrink:0">
+            ${g.recipients.map((r, i) => `<button type="button" id="gift-chip-${i}" class="filter-pill ${g.previewIndex === i ? 'is-active' : ''}" aria-pressed="${g.previewIndex === i}" data-action="gift-preview" data-index="${i}">${escapeHtml(giftChipText(r, i))}</button>`).join('')}
+          </div>
+        </div>` : ''}
 
       <div class="field-group">
-        <label for="gift-msg">Your message</label>
+        <label id="gift-msg-label" for="gift-msg">${escapeHtml(view.fieldLabel)}</label>
         <div style="position:relative">
-          <input id="gift-msg" name="message" class="input-box" maxlength="45" style="padding-right:58px" value="${escapeHtml(state.gift.message)}">
-          <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;color:var(--text-tertiary);font-weight:700">${msgLen}/45</span>
+          <input id="gift-msg" name="message" class="input-box" maxlength="45" style="padding-right:58px" value="${escapeHtml(view.message)}" placeholder="Write a short message">
+          <span id="gift-msg-count" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;color:var(--text-tertiary);font-weight:700">${view.message.length}/45</span>
         </div>
+        ${n > 1 ? `<button type="button" id="gift-msg-toggle" class="link-btn" style="font-size:13px;align-self:flex-start" data-action="gift-msg-toggle">${escapeHtml(view.toggleLabel)}</button>` : ''}
       </div>
 
       <div class="field-group">
-        <label>When should it arrive?</label>
+        <label>When should we email the gift?</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <button type="button" class="sheet-option ${state.gift.scheduleType === 'now' ? 'is-selected' : ''}" style="justify-content:center;padding:14px 10px" data-action="set-gift-schedule" data-val="now">
-            ${ICONS.send} <strong style="font-size:14.5px">Right now</strong>
+          <button type="button" class="sheet-option ${g.scheduleType === 'now' ? 'is-selected' : ''}" style="justify-content:center;padding:14px 10px" data-action="set-gift-schedule" data-val="now">
+            ${ICONS.send} <strong style="font-size:14.5px">Send now</strong>
           </button>
-          <button type="button" class="sheet-option ${state.gift.scheduleType === 'later' ? 'is-selected' : ''}" style="justify-content:center;padding:14px 10px" data-action="set-gift-schedule" data-val="later">
-            ${ICONS.calendar} <strong style="font-size:14.5px">Pick a date</strong>
+          <button type="button" class="sheet-option ${g.scheduleType === 'later' ? 'is-selected' : ''}" style="justify-content:center;padding:14px 10px" data-action="set-gift-schedule" data-val="later">
+            ${ICONS.calendar} <strong style="font-size:14.5px">Schedule</strong>
           </button>
         </div>
-        ${state.gift.scheduleType === 'later' ? `
+        <small style="display:block;font-size:12.5px;color:var(--text-secondary);margin-top:8px">${g.scheduleType === 'later'
+          ? 'We’ll email your card and eSIM link on the date you pick.'
+          : 'They’ll get your card and eSIM link by email right after you pay.'}</small>
+        ${g.scheduleType === 'later' ? `
           <button type="button" class="gift-scheduled-bar" data-action="set-gift-schedule" data-val="later">
             <span style="display:flex;align-items:center;gap:8px;color:var(--brand-primary-strong)">
               ${ICONS.calendar}
-              <strong style="color:var(--text-ink);font-size:14px">Arrives ${formatGiftArrival(state.gift.scheduleDate, state.gift.scheduleTime)} WIB</strong>
+              <strong style="color:var(--text-ink);font-size:14px">Sends ${formatGiftArrival(g.scheduleDate, g.scheduleTime)} WIB</strong>
             </span>
             <span style="color:var(--brand-primary-strong);font-size:13px;font-weight:700">Change</span>
           </button>
@@ -1910,7 +1991,16 @@ function renderGiftDetails() {
       </div>
 
       <div class="sticky-cta" style="margin:auto -16px -28px">
-        <button type="submit" class="btn btn--primary btn--full">Continue to checkout</button>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+          <small style="font-size:13px;color:var(--text-secondary)">${plural(n, 'recipient')} · ${formatPrice(draft.priceIDR)} each</small>
+          <strong style="font-size:17px;font-weight:900">${formatPrice(draft.priceIDR * n)}</strong>
+        </div>
+        ${g.editLineId
+          ? '<button type="submit" value="save" class="btn btn--primary btn--full">Save changes</button>'
+          : `<div class="active-esim-actions">
+              <button type="submit" value="cart" class="btn btn--secondary btn--sm">Add to cart</button>
+              <button type="submit" value="checkout" class="btn btn--primary btn--sm">Checkout</button>
+            </div>`}
       </div>
     </form>
   `;
@@ -1931,6 +2021,7 @@ function renderCheckout() {
     </div>
 
     <div class="screen-body screen-body--with-cta">
+      ${state.checkoutMode === 'cart' ? renderOrderLines() : `
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:8px">
           <span class="flag-stack">${sum.flags.slice(0, 3).map((f) => `<img src="${f}" alt="">`).join('')}</span>
@@ -1949,7 +2040,7 @@ function renderCheckout() {
             </span>
           `).join('')}
         </div>
-      </div>
+      </div>`}
 
       ${sum.discount > 0 ? `
         <div style="background:var(--status-success-soft);border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px">
@@ -2012,7 +2103,7 @@ function renderCheckout() {
         </button>
       </div>
       <div style="text-align:center;font-size:12.5px;color:var(--text-secondary)">
-        ${state.signedIn ? 'Kamu akan konfirmasi pembayaran' : 'Login diperlukan sebelum pembayaran'}
+        ${state.signedIn ? 'You’ll confirm the payment on the next screen' : 'Sign in to continue to payment'}
       </div>
     </div>
   `;
@@ -2219,6 +2310,7 @@ function renderSuccess() {
     total: 180000,
     mode: state.checkoutMode,
   };
+  if (order.mode === 'cart' && order.lines) return renderCartSuccess(order);
   const isGift = order.mode === 'gift';
   const isTopup = order.mode === 'topup';
   const isCard = order.mode === 'netra-card';
@@ -2226,10 +2318,14 @@ function renderSuccess() {
   return `
     <div class="success-hero">
       <div class="success-circle">${ICONS.checkLg}</div>
-      <h1>${isGift ? 'Gift sent!' : isTopup ? 'Top-up added!' : isCard ? 'Netra Card ordered!' : "You're all set!"}</h1>
+      <h1>${isGift ? (order.arrives ? 'Gift scheduled' : order.recipients?.length > 1 ? 'Gifts sent!' : 'Gift sent!') : isTopup ? 'Top-up added!' : isCard ? 'Netra Card ordered!' : "You're all set!"}</h1>
       <p>${
-        isGift ? `We emailed the gift card & install link to ${escapeHtml(state.gift.recipientEmail)}.`
-          : isTopup ? `Extra data has been added directly to your active eSIM — no reinstall needed.`
+        isGift ? (order.arrives
+          ? `The gift card & install link will arrive ${escapeHtml(order.arrives)} WIB at ${escapeHtml((order.recipients || []).map((r) => r.email).join(', '))}.`
+          : `We emailed the gift card & install link to ${escapeHtml((order.recipients || []).map((r) => r.email).join(', '))}.`)
+          : isTopup ? (order.topupFor
+            ? `Extra data added to ${escapeHtml(order.topupFor.who)}’s eSIM${order.topupFor.tag ? ` (${escapeHtml(order.topupFor.tag)})` : ''}. Nothing to install.`
+            : `Extra data has been added directly to your active eSIM — no reinstall needed.`)
           : isCard ? `Your Netra Card adapter is being packed and will ship via JNE.`
           : `Your ${escapeHtml(order.title)} eSIM is ready. Install it now while you are on Wi-Fi.`
       }</p>
@@ -2237,20 +2333,21 @@ function renderSuccess() {
 
     <div class="screen-body" style="padding-top:14px">
       ${!isGift && !isTopup && !isCard ? `
-        <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Pasang sekarang</button>
-        <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:-6px">Sekitar 1 menit · pakai Wi-Fi</p>
-        <button type="button" class="btn btn--secondary btn--full" data-action="start-topup" data-esim-id="${state.activeEsimId}">Top up kuota</button>
+        <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install now</button>
+        <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:-6px">About 1 minute · use Wi-Fi</p>
+        <button type="button" class="btn btn--secondary btn--full" data-action="start-topup" data-esim-id="${state.activeEsimId}">Top up data</button>
         ${order.mode === 'tripmix' ? renderTripHandoff(ICONS, state.tripmix) : ''}
       ` : `
         <button type="button" class="btn btn--primary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
       `}
 
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
-        <strong style="font-size:16px;font-weight:800">Before you fly</strong>
+        <strong style="font-size:16px;font-weight:800">${isGift || order.topupFor ? 'Your order' : 'Before you fly'}</strong>
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--status-success);color:#fff;display:grid;place-items:center;flex-shrink:0">${ICONS.check}</span>
           <div><h4>Bought ${escapeHtml(order.spec)}</h4><p>Order ${order.id} · ${formatPrice(order.total)}</p></div>
         </div>
+        ${isGift || order.topupFor ? '' : `
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--surface-bg);color:var(--text-ink);display:grid;place-items:center;flex-shrink:0">${ICONS.wifi}</span>
           <div><h4>Install it on Wi-Fi</h4><p>Do it today, it takes a minute</p></div>
@@ -2259,6 +2356,7 @@ function renderSuccess() {
           <span style="width:32px;height:32px;border-radius:16px;background:var(--surface-bg);color:var(--text-ink);display:grid;place-items:center;flex-shrink:0">${ICONS.plane}</span>
           <div><h4>Turn on Data Roaming when you land</h4><p>Your validity starts then</p></div>
         </div>
+        `}
       </div>
 
       <button type="button" class="link-btn" style="justify-content:center;padding:10px" data-action="jump-home">Back to home</button>
@@ -2715,16 +2813,34 @@ function renderMyEsim() {
           </div>
         </div>
       ` : state.myEsimTab === 'sent' ? `
+        <input id="sent-search" type="search" class="input-box" style="flex-shrink:0" aria-label="Search gifts by name or label" placeholder="Search name or label" value="${escapeHtml(state.sentQuery)}">
+        <div class="filter-strip" style="flex-shrink:0">
+          ${[...new Map([...state.sentGifts, ...allGifts(state.pw), DINDA_GIFT].filter((g) => g.label).map((g) => [g.label, g.color || g.labelColor || '#a4ea6b']))].map(([label, color]) => `
+            <button type="button" class="filter-pill" data-action="sent-chip" data-sent-chip="${escapeHtml(label)}"><i style="width:9px;height:9px;border-radius:50%;background:${color};flex-shrink:0"></i>${escapeHtml(label)}</button>`).join('')}
+        </div>
+        <p id="sent-empty" style="display:none;font-size:13.5px;color:var(--text-secondary);text-align:center;padding:12px 0"></p>
+        ${state.sentGifts.map((g) => `
+          <div class="card" data-find="${escapeHtml(`${g.to} ${g.label} ${g.title}`.toLowerCase())}" style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong style="font-size:15.5px">To: ${escapeHtml(g.to)}</strong>
+              <span class="badge badge--blue">${g.scheduled ? 'Scheduled' : 'Sent'}</span>
+            </div>
+            ${labelBadge(g.label, g.color)}
+            <p style="font-size:13.5px;color:var(--text-secondary)">${escapeHtml(g.title)} · ${escapeHtml(g.spec)}${g.extraGB ? ` · +${g.extraGB} GB top-up` : ''}</p>
+            ${g.scheduled ? '' : `<button type="button" class="btn btn--lime btn--sm btn--full" data-action="sent-topup" data-id="${g.id}">+ Top up</button>`}
+          </div>`).join('')}
         ${allGifts(state.pw).map((g) => renderSentGift(g, 'pw-gift-detail')).join('')}
-        <div class="card esim-card-clickable" role="button" tabindex="0" data-action="go" data-target="sent-detail" style="display:flex;flex-direction:column;gap:10px">
+        <div class="card esim-card-clickable" role="button" tabindex="0" data-action="go" data-target="sent-detail" data-find="dinda pratama college friend japan · taiwan" style="display:flex;flex-direction:column;gap:10px">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="font-size:15.5px">To: Dinda Pratama</strong>
             <span class="badge badge--success">Installed ✓</span>
           </div>
+          ${labelBadge(DINDA_GIFT.label, DINDA_GIFT.color)}
           <p style="font-size:13.5px;color:var(--text-secondary)">Japan · Taiwan 10 GB · 15 days · dinda@email.com</p>
           <div style="background:var(--brand-lime-soft);border-radius:12px;padding:10px 12px;font-size:13px">
             <strong>Dinda replied:</strong> “Makasih banyak ya Raka! Langsung nyala pas mendarat 🙌”
           </div>
+          <button type="button" class="btn btn--lime btn--sm btn--full" data-action="sent-topup" data-id="dinda">+ Top up</button>
         </div>
       ` : `
         <div class="card esim-card-clickable" role="button" tabindex="0" data-action="open-nc-manage" style="display:flex;flex-direction:column;gap:12px">
@@ -2775,6 +2891,7 @@ function renderEsimDetail() {
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="badge" style="background:${esim.labelBg};color:var(--text-ink)">${escapeHtml(esim.label)}</span>
           ${esim.primary ? `<span class="badge badge--ink">Primary</span>` : ''}
+          ${labelBadge(esim.tag, esim.tagColor)}
         </div>
 
         ${isActive ? `
@@ -2846,11 +2963,12 @@ function renderEsimDetail() {
 
       <div class="list-card">
         ${isGift ? `
+        ${esim.tag ? `
         <div class="list-row">
           <span class="esim-setting-icon">${ICONS.tag}</span>
           <span class="row-text"><strong>Label</strong></span>
-          <span class="badge" style="background:${esim.labelBg};color:var(--text-ink)">${escapeHtml(esim.label)}</span>
-        </div>
+          ${labelBadge(esim.tag, esim.tagColor)}
+        </div>` : ''}
         ` : `
         <button type="button" class="list-row" data-action="open-esim-label" data-esim-id="${esim.id}">
           <span class="esim-setting-icon">${ICONS.tag}</span>
@@ -2981,7 +3099,7 @@ function renderSentDetail() {
           ${renderFlags(['jp', 'tw'])}
           <strong style="font-size:15.5px;font-weight:800">Japan · Taiwan · 10 GB · 15 days</strong>
         </div>
-        <div><span class="badge badge--lime-soft">Sent Gift</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge--lime-soft">Sent Gift</span>${labelBadge(DINDA_GIFT.label, DINDA_GIFT.color)}</div>
         <div style="background:var(--surface-bg);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--text-ink)">
           Your message: “Have the best trip, Dinda!”
         </div>
@@ -3103,7 +3221,7 @@ function renderTopup() {
   return `
     <div class="nav-bar">
       <button type="button" class="icon-btn" aria-label="Back" data-action="back">${ICONS.chevronLeft}</button>
-      <div class="nav-title">Top up</div>
+      <div class="nav-title">${esim.gift ? `Top up for ${escapeHtml(esim.who)}` : 'Top up'}</div>
       <div class="nav-spacer"></div>
     </div>
 
@@ -3114,13 +3232,14 @@ function renderTopup() {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <strong style="font-size:15.5px;font-weight:800">${escapeHtml(esim.name)}</strong>
             <span class="badge" style="background:${esim.labelBg};color:var(--text-ink)">${escapeHtml(esim.label)}</span>
+            ${esim.gift ? labelBadge(esim.tag, esim.tagColor) : ''}
           </div>
           <small style="font-size:13px;color:var(--text-secondary)">${esim.quotaLeftGB.toFixed(1)} GB left · ${esim.daysLeft} days left</small>
         </div>
       </div>
 
       <div style="background:var(--status-success-soft);color:var(--status-success);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700">
-        ${ICONS.shield} Same eSIM, same QR. Nothing to install again.
+        ${ICONS.shield} ${esim.gift ? `Goes straight to ${escapeHtml(esim.who)}’s eSIM. Nothing to install.` : 'Same eSIM, same QR. Nothing to install again.'}
       </div>
 
       <h2 style="font-size:17px;font-weight:800">Same plan again</h2>
@@ -3193,6 +3312,323 @@ function renderTopup() {
 // ============================================================================
 // CT-02 · CART
 // ============================================================================
+// ---- Buka hadiah: amplop + kartu ucapan ----
+const revealHost = () => document.getElementById('device-shell');
+
+function openReceivedGift() {
+  state.giftSeen = true;
+  openGiftReveal({
+    host: revealHost(), statusbar, screen: 'received-detail', theme: 'Travel', color: 0,
+    from: 'Budi', to: state.user.firstName, message: 'Have an awesome business trip in SG!',
+    plan: 'Singapore · 10 GB · 15 days',
+    onInstall: () => navigate('install'),
+    onThanks: () => {},
+  });
+}
+
+// Pengirim bisa melihat momen yang akan diterima penerima
+function previewGiftReveal() {
+  const draft = state.giftDraft || planBase(getPlan());
+  const card = giftCardProps();
+  openGiftReveal({
+    host: revealHost(), statusbar, screen: 'gift-details', preview: true,
+    theme: card.theme, color: card.color, to: card.name, message: card.message,
+    from: state.user.firstName, plan: `${draft.title} · ${draft.quotaGB} GB · ${draft.days} days`,
+  });
+}
+
+// ---- Send as a gift: satu alur untuk 1 orang atau lebih ----
+const MAX_GIFT_RECIPIENTS = 10;
+const LABEL_COLORS = ['#a4ea6b', '#60b7eb', '#c084fc', '#f472b6', '#fbbf24', '#6ee7b7'];
+const GIFT_MESSAGES = Object.fromEntries(THEMES.map((t) => [t.name, t.msg]));
+
+const firstName = (r) => (r.name || '').trim().split(' ')[0];
+const giftTag = (recipients) => (recipients.length === 1 ? `Gift to ${firstName(recipients[0])}` : `Gift for ${recipients.length}`);
+function recipientList(recipients, withLabel = false) {
+  const names = recipients.map((r) => (withLabel && r.label && firstName(r) ? `${firstName(r)} (${r.label})` : firstName(r))).filter(Boolean);
+  return names.length > 3 ? `${names.slice(0, 3).join(', ')} +${names.length - 3}` : names.join(', ');
+}
+
+// Kartu ucapan: satu pesan untuk semua, bisa diganti khusus satu orang
+const giftChipText = (r, i) => `${firstName(r) || `Recipient ${i + 1}`}${typeof r.message === 'string' ? ' ✎' : ''}`;
+function giftView() {
+  const g = state.gift;
+  const person = g.recipients[g.previewIndex || 0] || g.recipients[0];
+  const custom = typeof person.message === 'string';
+  const many = g.recipients.length > 1;
+  const message = custom ? person.message : g.message;
+  return {
+    person,
+    custom,
+    message,
+    fieldLabel: custom ? `Message for ${firstName(person) || 'this person'}` : many ? 'Message for everyone' : 'Your message',
+    toggleLabel: custom ? 'Use the same message as everyone' : `Write a different message for ${firstName(person) || 'this person'}`,
+  };
+}
+
+const giftCardProps = () => {
+  const view = giftView();
+  return { theme: state.gift.occasion, color: state.gift.cardColor, name: firstName(view.person) || 'Your friend', message: view.message };
+};
+
+// Perbarui preview tanpa render ulang supaya kursor di kolom tidak loncat
+function refreshGiftPreview() {
+  const view = giftView();
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  updateGiftPreview(giftCardProps());
+  set('gift-msg-label', view.fieldLabel);
+  set('gift-msg-toggle', view.toggleLabel);
+  set('gift-msg-count', `${view.message.length}/45`);
+  state.gift.recipients.forEach((r, i) => set(`gift-chip-${i}`, giftChipText(r, i)));
+}
+
+function planBase(p) {
+  return {
+    planId: p.id,
+    type: 'Travel',
+    title: p.regionLabel,
+    spec: `${p.quotaLabel} · ${p.days} days${p.network ? ` · ${p.network}` : ''}`,
+    flags: p.countries.map((c) => FLAGS[c] || getCountry(c).flag),
+    countries: p.countries,
+    quotaGB: p.quotaGB,
+    days: p.days,
+    priceIDR: p.priceIDR,
+    oldPriceIDR: p.oldPriceIDR,
+  };
+}
+
+const lineBase = (i) => ({
+  planId: i.planId, type: i.type, title: i.title, spec: i.spec, flags: i.flags, countries: i.countries,
+  quotaGB: i.quotaGB, days: i.days, priceIDR: i.priceIDR, oldPriceIDR: i.oldPriceIDR,
+});
+
+function openGiftFlow(draft, preset = {}) {
+  state.giftDraft = draft;
+  Object.assign(state.gift, {
+    recipients: (preset.recipients || [{ name: 'Dinda Pratama', email: 'dinda@email.com' }]).map((r, i) => ({ label: '', color: LABEL_COLORS[i % LABEL_COLORS.length], ...r })),
+    previewIndex: 0,
+    occasion: preset.occasion || 'Travel',
+    cardColor: preset.cardColor || 0,
+    message: preset.message || GIFT_MESSAGES.Travel,
+    scheduleType: preset.scheduleType || 'now',
+    scheduleDate: preset.scheduleDate || state.gift.scheduleDate,
+    scheduleTime: preset.scheduleTime || state.gift.scheduleTime,
+    editLineId: preset.editLineId || null,
+  });
+  navigate('gift-details');
+}
+
+function saveGiftToCart() {
+  const g = state.gift;
+  const draft = state.giftDraft || planBase(getPlan());
+  const recipients = g.recipients.map((r) => ({
+    name: r.name.trim(), email: r.email.trim(), label: (r.label || '').trim(), color: r.color,
+    ...(r.message?.trim() ? { message: r.message.trim() } : {}),
+  }));
+  const key = `gift|${draft.planId}|${recipients.map((r) => r.email.toLowerCase()).sort().join(',')}`;
+  const line = {
+    ...draft,
+    whoFor: 'gift',
+    key,
+    recipients,
+    qty: recipients.length,
+    tag: giftTag(recipients),
+    tagClass: 'badge--lime-soft',
+    occasion: g.occasion,
+    cardColor: g.cardColor,
+    message: g.message,
+    scheduleType: g.scheduleType,
+    scheduleDate: g.scheduleDate,
+    scheduleTime: g.scheduleTime,
+    arrives: g.scheduleType === 'later' ? formatGiftArrival(g.scheduleDate, g.scheduleTime) : '',
+  };
+  const edited = state.cart.find((i) => i.id === g.editLineId);
+  if (edited) {
+    state.cart = state.cart.filter((i) => i === edited || i.key !== key);
+    Object.assign(edited, line);
+    return 'Gift updated';
+  }
+  const same = state.cart.find((i) => i.key === key);
+  if (same) {
+    Object.assign(same, line, { selected: true });
+    return 'Already in your cart. Gift updated.';
+  }
+  state.cart.unshift({ id: `c-${Date.now()}`, selected: true, ...line });
+  return `${line.tag} added to cart`;
+}
+
+// Satu baris riwayat "Sent" per penerima; label ikut sampai ke top up
+let giftSeq = 0;
+const giftEntries = (i) => (i.recipients || [{ name: i.phone }]).map((r) => ({
+  id: `s${++giftSeq}`, to: r.name, label: r.label || '', color: r.color, title: i.title, spec: i.spec,
+  countries: i.countries || ['id'], quotaGB: i.quotaGB || 3, days: i.days || 30, scheduled: Boolean(i.arrives),
+}));
+const DINDA_GIFT = { id: 'dinda', to: 'Dinda Pratama', label: 'College friend', color: '#a4ea6b', title: 'Japan · Taiwan', spec: '10 GB · 15 days', countries: ['jp', 'tw'], quotaGB: 10, days: 15 };
+const findSentGift = (id) => [...state.sentGifts, DINDA_GIFT].find((g) => g.id === id);
+
+// Cari di tab Sent berdasarkan nama, label, atau paket
+function filterSent() {
+  const empty = document.getElementById('sent-empty');
+  if (!empty) return;
+  const q = state.sentQuery.trim().toLowerCase();
+  let shown = 0;
+  viewport.querySelectorAll('[data-find]').forEach((card) => {
+    const match = !q || card.dataset.find.includes(q);
+    card.style.display = match ? 'flex' : 'none';
+    if (match) shown += 1;
+  });
+  viewport.querySelectorAll('[data-sent-chip]').forEach((chip) => chip.classList.toggle('is-active', chip.dataset.sentChip.toLowerCase() === q));
+  empty.style.display = shown ? 'none' : 'block';
+  empty.textContent = `No gift matches “${state.sentQuery.trim()}”. Try a name or a label.`;
+}
+
+// ---- Cart: barang yang sama digabung (qty naik), bukan jadi baris baru ----
+const cartUnits = (items) => items.reduce((s, i) => s + i.qty, 0);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function addToCart(line) {
+  const same = state.cart.find((i) => i.key === line.key);
+  if (same) {
+    same.qty += line.qty;
+    same.selected = true;
+    return same;
+  }
+  const item = { id: `c-${Date.now()}`, selected: true, ...line };
+  state.cart.unshift(item);
+  return item;
+}
+
+function toastAddedToCart(item, added, name) {
+  showToast(item.qty > added ? `${name} ×${item.qty} in your cart` : `${name} added to cart`, { actionLabel: 'View cart', onAction: () => navigate('cart') });
+}
+
+function addPlanToCart() {
+  const p = getPlan();
+  const base = planBase(p);
+  const label = state.customLabel.trim();
+  const item = addToCart({ ...base, whoFor: 'me', key: `${base.planId}|me|${label.toLowerCase()}`, tag: 'For me', tagClass: 'badge--blue', label, primary: state.makePrimary, qty: 1 });
+  state.customLabel = '';
+  toastAddedToCart(item, 1, `${p.regionLabel} ${p.quotaLabel}`);
+}
+
+function renderCartButton() {
+  const n = cartUnits(state.cart);
+  return `
+    <button type="button" class="icon-btn" style="position:relative" aria-label="Cart, ${plural(n, 'item')}" data-action="go" data-target="cart">
+      ${ICONS.bag}
+      ${n ? `<span class="icon-badge">${n}</span>` : ''}
+    </button>`;
+}
+
+// Checkout dari cart: rincian per barang, bukan cuma "7 selected items"
+function renderOrderLines() {
+  const items = state.cart.filter((i) => i.selected);
+  return `
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <strong style="font-size:15px;font-weight:800">Order summary · ${plural(cartUnits(items), 'item')}</strong>
+        <button type="button" class="link-btn" data-action="back">Edit</button>
+      </div>
+      ${items.map((i) => `
+        <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--surface-border);padding-top:10px">
+          <div style="min-width:0">
+            <strong style="display:block;font-size:14px;font-weight:800">${escapeHtml(i.title)}${i.qty > 1 ? ` ×${i.qty}` : ''}</strong>
+            <small style="display:block;font-size:12.5px;color:var(--text-secondary)">${escapeHtml(i.spec)} · ${escapeHtml([i.tag, i.recipients ? (i.qty > 1 ? recipientList(i.recipients, true) : i.recipients[0].label) : '', i.label].filter(Boolean).join(' · '))}</small>
+          </div>
+          <strong style="font-size:14px;white-space:nowrap">${formatPrice(i.priceIDR * i.qty)}</strong>
+        </div>`).join('')}
+    </div>`;
+}
+
+// Setelah bayar: eSIM "For me" benar-benar masuk My eSIM, hadiah masuk tab Sent
+function fulfilCartOrder(lines) {
+  const created = [];
+  lines.filter((i) => i.type === 'Travel' && i.whoFor === 'me').forEach((line) => {
+    for (let n = 0; n < line.qty; n += 1) {
+      const base = line.label || line.title;
+      created.push({
+        primary: Boolean(line.primary) && n === 0,
+        esim: {
+          id: `esim-${Date.now()}-${created.length}`,
+          name: `${line.title} eSIM`,
+          label: n ? `${base} ${n + 1}` : base,
+          labelBg: '#c9f3e4',
+          countries: line.countries,
+          primary: false,
+          status: 'Active',
+          quotaTotalGB: line.quotaGB,
+          quotaLeftGB: line.quotaGB,
+          usedTodayMB: 0,
+          daysTotal: line.days,
+          daysLeft: line.days,
+          until: '5 Jan 2027',
+          iccid: '8981 0020 2721 8840 019',
+          category: 'for-me',
+        },
+      });
+    }
+  });
+  const primary = created.find((c) => c.primary);
+  if (primary) {
+    state.esims.forEach((x) => { x.primary = false; });
+    primary.esim.primary = true;
+  }
+  state.esims.unshift(...created.map((c) => c.esim));
+  if (created.length) state.activeEsimId = (primary || created[0]).esim.id;
+  state.sentGifts.unshift(...lines.filter((i) => i.whoFor === 'gift').flatMap(giftEntries));
+  return created.length;
+}
+
+function renderCartSuccess(order) {
+  const lines = order.lines;
+  const mine = lines.filter((i) => i.type === 'Travel' && i.whoFor === 'me');
+  const gifts = lines.filter((i) => i.whoFor === 'gift');
+  const cards = lines.filter((i) => i.type === 'Netra Card');
+  const giftCount = cartUnits(gifts);
+  const parts = [
+    mine.length ? plural(cartUnits(mine), 'eSIM') : '',
+    giftCount ? plural(giftCount, 'gift') : '',
+    cards.length ? `${cartUnits(cards)} Netra Card` : '',
+  ].filter(Boolean);
+  const giftNote = (i) => {
+    if (!i.recipients) return `Sent to ${i.phone}`;
+    const emails = i.recipients.map((r) => r.email).join(', ');
+    return i.arrives ? `Sends ${i.arrives} WIB · ${emails}` : `Sent to ${emails}`;
+  };
+  const section = (title, rows, note) => (rows.length ? `
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <strong style="font-size:15px;font-weight:800">${title}</strong>
+      ${rows.map((i) => `
+        <div style="border-top:1px solid var(--surface-border);padding-top:10px">
+          <strong style="display:block;font-size:14px;font-weight:800">${escapeHtml(i.title)}${i.qty > 1 ? ` ×${i.qty}` : ''}</strong>
+          <small style="display:block;font-size:12.5px;color:var(--text-secondary)">${escapeHtml(note(i))}</small>
+        </div>`).join('')}
+    </div>` : '');
+
+  return `
+    <div class="success-hero">
+      <div class="success-circle">${ICONS.checkLg}</div>
+      <h1>Payment received</h1>
+      <p>${parts.join(' · ')}</p>
+    </div>
+
+    <div class="screen-body" style="padding-top:14px">
+      ${mine.length ? `
+        <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install eSIM</button>
+        <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:-6px">About 1 minute · use Wi-Fi</p>
+        <button type="button" class="btn btn--secondary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
+      ` : `
+        <button type="button" class="btn btn--primary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
+      `}
+      ${section('Your eSIMs', mine, (i) => `${i.spec}${i.label ? ` · ${i.label}` : ''} · Ready to install`)}
+      ${section('Gifts', gifts, (i) => `${i.spec} · ${giftNote(i)}`)}
+      ${section('Shipping', cards, () => 'JNE Regular · arrives in 2–3 days')}
+      <p style="text-align:center;font-size:13px;color:var(--text-secondary)">Order ${order.id} · ${formatPrice(order.total)}</p>
+      <button type="button" class="link-btn" style="justify-content:center;padding:10px" data-action="jump-home">Back to home</button>
+    </div>
+  `;
+}
+
 function renderCart() {
   const categories = ['All', 'Travel', 'Indonesia', 'Netra Card'];
   const visible = state.cart.filter((i) => state.cartCategory === 'All' || i.type === state.cartCategory);
@@ -3211,7 +3647,7 @@ function renderCart() {
     <div class="screen-body screen-body--with-cta">
       <div class="filter-strip">
         ${categories.map((cat) => {
-          const count = cat === 'All' ? state.cart.length : state.cart.filter((i) => i.type === cat).length;
+          const count = cartUnits(cat === 'All' ? state.cart : state.cart.filter((i) => i.type === cat));
           return `<button type="button" class="filter-pill ${state.cartCategory === cat ? 'is-active' : ''}" data-action="set-cart-cat" data-cat="${cat}">${cat} · ${count}</button>`;
         }).join('')}
       </div>
@@ -3227,7 +3663,7 @@ function renderCart() {
         <div style="display:flex;align-items:center;justify-content:space-between">
           <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;cursor:pointer">
             <input type="checkbox" class="custom-check" data-action="cart-select-all" ${allSelected ? 'checked' : ''}>
-            ${selectedItems.length} of ${state.cart.length} selected
+            ${cartUnits(selectedItems)} of ${plural(cartUnits(state.cart), 'item')} selected
           </label>
           ${selectedItems.length ? `<button type="button" style="font-size:13.5px;font-weight:700;color:var(--status-danger)" data-action="cart-remove-selected">Remove selected</button>` : ''}
         </div>
@@ -3252,16 +3688,22 @@ function renderCart() {
                 </div>
               </div>
 
-              ${item.recipients ? `<div style="display:flex;gap:4px">${item.recipients.map((r, i) => `<span style="width:24px;height:24px;border-radius:12px;background:${['#a4ea6b', '#e6f4fb', '#fef3c7', '#e3f6ea'][i]};font-size:11px;font-weight:800;display:grid;place-items:center">${r}</span>`).join('')}</div>` : ''}
+              ${item.recipients && item.qty > 1 ? `<div style="display:flex;gap:4px;flex-wrap:wrap">${item.recipients.map((r, i) => `<span title="${escapeHtml(r.name)}" style="width:24px;height:24px;border-radius:12px;background:${r.color || LABEL_COLORS[i % LABEL_COLORS.length]};color:#0a1a3c;font-size:11px;font-weight:800;display:grid;place-items:center">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>`).join('')}</div>` : ''}
               ${item.phone ? `<small style="font-size:12.5px;color:var(--text-secondary)">Number: <strong>${item.phone}</strong></small>` : ''}
+              ${item.label || item.recipients || item.qty > 1 ? `<small style="font-size:12.5px;color:var(--text-secondary)">${[
+                item.label ? `Name: ${escapeHtml(item.label)}` : '',
+                item.recipients ? `To ${escapeHtml(recipientList(item.recipients, true))}` : '',
+                item.qty > 1 ? `${formatPrice(item.priceIDR)} each` : '',
+              ].filter(Boolean).join(' · ')}</small>` : ''}
 
               <div style="display:flex;align-items:center;justify-content:space-between">
                 <button type="button" class="link-btn" style="font-size:13px" data-action="cart-remove-one" data-id="${item.id}">${ICONS.trash} Remove</button>
+                ${item.whoFor === 'gift' ? (item.recipients ? `<button type="button" class="link-btn" style="font-size:13px" data-action="cart-edit-gift" data-id="${item.id}">Edit recipients</button>` : '') : `
                 <div class="stepper">
                   <button type="button" aria-label="Decrease quantity" data-action="cart-qty" data-id="${item.id}" data-delta="-1">−</button>
                   <span>${item.qty}</span>
                   <button type="button" class="is-plus" aria-label="Increase quantity" data-action="cart-qty" data-id="${item.id}" data-delta="1">+</button>
-                </div>
+                </div>`}
               </div>
             </div>
           </div>
@@ -3275,12 +3717,12 @@ function renderCart() {
       <div class="sticky-cta">
         <div class="sticky-cta-row">
           <div class="cta-price-col">
-            <small>Total · ${selectedItems.length} items</small>
+            <small>Total · ${plural(cartUnits(selectedItems), 'item')}</small>
             <strong>${formatPrice(totalIDR)}</strong>
             ${savedIDR > 0 ? `<span class="save-note">You save ${formatPrice(savedIDR)}</span>` : ''}
           </div>
           <button type="button" class="btn btn--primary" style="flex:1" ${selectedItems.length ? '' : 'disabled'} data-action="checkout-cart">
-            Checkout (${selectedItems.length})
+            Checkout (${cartUnits(selectedItems)})
           </button>
         </div>
       </div>
@@ -3779,7 +4221,9 @@ function renderHowItWorks() {
     </div>
 
     <div class="sticky-cta">
-      <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="search">Find your destination</button>
+      ${state.stack[state.stack.length - 2]?.screen === 'plan-detail'
+        ? '<button type="button" class="btn btn--primary btn--full" data-action="back">Back to plan</button>'
+        : '<button type="button" class="btn btn--primary btn--full" data-action="go" data-target="search">Find your destination</button>'}
     </div>
   `;
 }
@@ -3831,7 +4275,7 @@ function openNamedSheet(sheetName, extra = {}) {
   let html = '';
 
   if (sheetName === 'who-for') {
-    const colors = ['#a4ea6b', '#60b7eb', '#c084fc', '#f472b6', '#fbbf24', '#6ee7b7'];
+    const colors = LABEL_COLORS;
     html = `
       <div class="sheet-head">
         <h1 id="sheet-title">Who's this eSIM for?</h1>
@@ -3843,15 +4287,10 @@ function openNamedSheet(sheetName, extra = {}) {
           <span class="opt-text"><strong>For me</strong><small>Install it on this phone.</small></span>
           <span class="opt-radio">${state.whoFor === 'me' ? ICONS.check : ''}</span>
         </button>
-        <button type="button" class="sheet-option ${state.whoFor === 'friend' ? 'is-selected' : ''}" data-action="set-who-for" data-val="friend">
+        <button type="button" class="sheet-option ${state.whoFor === 'gift' ? 'is-selected' : ''}" data-action="set-who-for" data-val="gift">
           <span class="opt-icon">${ICONS.gift}</span>
-          <span class="opt-text"><strong>Gift to a friend</strong><small>We email it with a card you design.</small></span>
-          <span class="opt-radio">${state.whoFor === 'friend' ? ICONS.check : ''}</span>
-        </button>
-        <button type="button" class="sheet-option ${state.whoFor === 'group' ? 'is-selected' : ''}" data-action="set-who-for" data-val="group">
-          <span class="opt-icon">${ICONS.users}</span>
-          <span class="opt-text"><strong>Gift to a group</strong><small>Kirim ke beberapa teman, sekali checkout.</small></span>
-          <span class="opt-radio">${state.whoFor === 'group' ? ICONS.check : ''}</span>
+          <span class="opt-text"><strong>Send as a gift</strong><small>To one person or more, with a greeting card.</small></span>
+          <span class="opt-radio">${state.whoFor === 'gift' ? ICONS.check : ''}</span>
         </button>
 
         ${state.whoFor === 'me' ? `
@@ -3868,10 +4307,14 @@ function openNamedSheet(sheetName, extra = {}) {
           </div>
         ` : ''}
 
-        <div class="active-esim-actions" style="margin-top:8px">
-          <button type="button" class="btn btn--secondary btn--sm" data-action="add-plan-to-cart">Add to cart</button>
-          <button type="button" class="btn btn--primary btn--sm" data-action="buy-plan-now">Buy now</button>
-        </div>
+        ${state.whoFor === 'gift' ? `
+          <button type="button" class="btn btn--primary btn--full" style="margin-top:8px" data-action="buy-plan-now">Continue</button>
+        ` : `
+          <div class="active-esim-actions" style="margin-top:8px">
+            <button type="button" class="btn btn--secondary btn--sm" data-action="add-plan-to-cart">Add to cart</button>
+            <button type="button" class="btn btn--primary btn--sm" data-action="buy-plan-now">Buy now</button>
+          </div>
+        `}
       </div>
     `;
   } else if (sheetName === 'tm-countries') {
@@ -4162,10 +4605,13 @@ function openNamedSheet(sheetName, extra = {}) {
       </div>
     `;
   } else if (sheetName === 'compare') {
-    const avail = getFilteredPlans();
-    const validPicked = state.compareIds.map((id) => avail.find((p) => p.id === id)).filter(Boolean);
-    const p1 = validPicked[0] || avail[1] || avail[0] || getPlan('jp-tw-5g');
-    const p2 = validPicked[1] || avail.find((p) => p.id !== p1.id) || getPlan('asia-13-5g');
+    const exactIds = getExactPlanIds();
+    const same = getFilteredPlans().filter((p) => exactIds.has(p.id));
+    const twins = same.filter((p) => p.twinGroup === '10gb-15d');
+    const avail = twins.length > 1 ? twins : same;
+    const validPicked = state.compareIds.map((id) => same.find((p) => p.id === id)).filter(Boolean);
+    const p1 = validPicked[0] || avail[0] || getPlan('jp-tw-4g');
+    const p2 = validPicked[1] || avail.find((p) => p.id !== p1.id) || getPlan('jp-tw-5g');
     const diff = (a, b) => (a !== b ? 'is-diff' : '');
     const renderHeadFlags = (p) => {
       const extraCount = p.countryCount > 3 ? p.countryCount - 3 : 0;
@@ -4492,7 +4938,7 @@ function openNamedSheet(sheetName, extra = {}) {
       </div>
     `;
   } else if (sheetName === 'gift-date') {
-    const first = state.gift.recipientName.trim().split(' ')[0] || 'Dinda';
+    const first = recipientList(state.gift.recipients) || 'them';
     const year = state.gift.calYear;
     const month = state.gift.calMonth;
     const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -4523,7 +4969,7 @@ function openNamedSheet(sheetName, extra = {}) {
     html = `
       <div class="sheet-head">
         <div>
-          <h1 id="sheet-title">When should it arrive?</h1>
+          <h1 id="sheet-title">When should we email the gift?</h1>
           <small style="display:block;font-size:13.5px;color:var(--text-secondary);margin-top:2px">We email ${escapeHtml(first)} at the time you pick.</small>
         </div>
         <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
@@ -4561,7 +5007,7 @@ function openNamedSheet(sheetName, extra = {}) {
       </div>
 
       <button type="button" class="btn btn--primary btn--full" data-action="gift-confirm-date">
-        Arrives ${formatGiftArrival(state.gift.tempDate, state.gift.tempTime)}
+        Schedule for ${formatGiftArrival(state.gift.tempDate, state.gift.tempTime)}
       </button>
     `;
   } else if (sheetName === 'esim-label') {
@@ -4841,6 +5287,13 @@ function render() {
 
   viewport.innerHTML = (renderers[screen] || renderHome)();
   initBannerCarousel();
+  filterSent();
+  syncGiftPreview(screen === 'gift-details' ? document.getElementById('gift-card-slot') : null, screen === 'gift-details' ? giftCardProps() : null);
+  syncGiftReveal(screen);
+  if (screen === 'received-detail' && !state.giftSeen) {
+    state.giftSeen = true;
+    setTimeout(() => { if (currentRoute().screen === 'received-detail') openReceivedGift(); }, 420);
+  }
 
   if (screen === 'payment') {
     const pm = getPaymentMethod();
@@ -4872,10 +5325,36 @@ function completePayment() {
   if (state.checkoutMode === 'topup') {
     const esim = getActiveEsim();
     const opt = getTopupOption();
-    esim.quotaTotalGB += opt.gb;
-    esim.quotaLeftGB += opt.gb;
-    esim.daysLeft += opt.days;
+    if (esim.sentId) {
+      const sent = findSentGift(esim.sentId);
+      sent.quotaGB += opt.gb;
+      sent.days += opt.days;
+      sent.extraGB = (sent.extraGB || 0) + opt.gb;
+    } else if (esim.gift) {
+      const gift = giftById(esim.giftId);
+      gift.total += opt.gb;
+      gift.left += opt.gb;
+      gift.days += opt.days;
+    } else {
+      esim.quotaTotalGB += opt.gb;
+      esim.quotaLeftGB += opt.gb;
+      esim.daysLeft += opt.days;
+    }
+    if (esim.gift) {
+      state.lastOrder.topupFor = { who: esim.who, tag: esim.tag };
+      state.myEsimTab = 'sent';
+    }
+  } else if (state.checkoutMode === 'gift') {
+    const g = state.gift;
+    const draft = state.giftDraft || planBase(getPlan());
+    const arrives = g.scheduleType === 'later' ? formatGiftArrival(g.scheduleDate, g.scheduleTime) : '';
+    state.lastOrder.recipients = g.recipients.map((r) => ({ ...r }));
+    state.lastOrder.arrives = arrives;
+    state.myEsimTab = 'sent';
+    state.sentGifts.unshift(...giftEntries({ ...draft, recipients: g.recipients, arrives }));
   } else if (state.checkoutMode === 'cart') {
+    state.lastOrder.lines = state.cart.filter((i) => i.selected);
+    fulfilCartOrder(state.lastOrder.lines);
     state.cart = state.cart.filter((i) => !i.selected);
   } else if (state.checkoutMode === 'single' || state.checkoutMode === 'tripmix') {
     const p = getPlan();
@@ -5013,17 +5492,23 @@ document.addEventListener('click', (e) => {
     case 'pw-gift-remind':
       showToast(`Reminder sent to ${giftById(el.dataset.gift).name}`);
       break;
-    case 'pw-gift-topup': {
+    case 'pw-gift-topup':
       closeSheet();
-      const g = giftById(el.dataset.gift);
-      state.pw.buyFor = g.name;
-      state.gift.recipientName = g.name;
-      state.gift.recipientEmail = `${g.name.toLowerCase()}@email.com`;
-      state.gift.message = `Extra data for you, ${g.name}!`;
-      state.gift.occasion = 'Travel';
-      state.selectedPlanId = 'jp-kr-tw-5g';
-      state.checkoutMode = 'gift';
-      navigate('gift-details');
+      state.activeEsimId = `gift-${el.dataset.gift}`;
+      state.selectedTopupPlan = 'same';
+      navigate('topup');
+      break;
+    case 'sent-topup':
+      state.activeEsimId = `sent-${el.dataset.id}`;
+      state.selectedTopupPlan = 'same';
+      navigate('topup');
+      break;
+    case 'sent-chip': {
+      const label = el.dataset.sentChip;
+      state.sentQuery = state.sentQuery.trim().toLowerCase() === label.toLowerCase() ? '' : label;
+      const input = document.getElementById('sent-search');
+      if (input) input.value = state.sentQuery;
+      filterSent();
       break;
     }
     case 'pw-see-all':
@@ -5051,13 +5536,7 @@ document.addEventListener('click', (e) => {
     case 'pw-buy-for':
       closeSheet();
       state.pw.buyFor = 'Yoga';
-    state.gift.recipientName = 'Yoga Pratama';
-    state.gift.recipientEmail = 'yoga@email.com';
-    state.gift.message = 'Have the best trip, Yoga!';
-    state.gift.occasion = 'Travel';
-    state.selectedPlanId = 'jp-kr-tw-5g';
-      state.checkoutMode = 'gift';
-      navigate('gift-details');
+      openGiftFlow(planBase(getPlan('jp-kr-tw-5g')), { recipients: [{ name: 'Yoga Pratama', email: 'yoga@email.com' }] });
       break;
     case 'pw-link-yoga':
       closeSheet();
@@ -5127,7 +5606,7 @@ document.addEventListener('click', (e) => {
       render();
       break;
     case 'open-dest':
-      state.selectedCountries = [el.dataset.dest, ...(el.dataset.dest === 'jp' ? ['tw'] : [])];
+      state.selectedCountries = [el.dataset.dest];
       navigate('plans');
       break;
     case 'open-plan':
@@ -5218,7 +5697,8 @@ document.addEventListener('click', (e) => {
     case 'toggle-compare-mode': {
       state.compareMode = !state.compareMode;
       if (state.compareMode) {
-        const avail = getFilteredPlans();
+        const exactIds = getExactPlanIds();
+        const avail = getFilteredPlans().filter((p) => exactIds.has(p.id));
         const valid = state.compareIds.filter((id) => avail.some((p) => p.id === id));
         if (valid.length === 0) {
           const best = avail.find((p) => p.badge === 'Best value') || avail[0];
@@ -5252,46 +5732,62 @@ document.addEventListener('click', (e) => {
       state.customColor = el.dataset.color;
       openNamedSheet('who-for');
       break;
-    case 'add-plan-to-cart': {
-      const p = getPlan();
-      state.cart.unshift({
-        id: `c-${Date.now()}`,
-        type: 'Travel',
-        title: p.regionLabel,
-        spec: `${p.quotaLabel} · ${p.days} days`,
-        tag: state.whoFor === 'me' ? 'For me' : state.whoFor === 'friend' ? 'Instant gift' : 'Group gift',
-        tagClass: state.whoFor === 'me' ? 'badge--blue' : 'badge--lime-soft',
-        flags: p.countries.map((c) => FLAGS[c]),
-        priceIDR: state.whoFor === 'group' ? p.priceIDR * 3 : p.priceIDR,
-        qty: 1,
-        selected: true,
-      });
+    case 'add-plan-to-cart':
       closeSheet();
+      addPlanToCart();
       render();
-      showToast(`Added ${p.regionLabel} ${p.quotaLabel} to cart`, { actionLabel: 'View cart', onAction: () => navigate('cart') });
       break;
-    }
     case 'buy-plan-now':
       closeSheet();
-      if (state.whoFor === 'friend') {
-        state.checkoutMode = 'gift';
-        navigate('gift-details');
+      if (state.whoFor === 'gift') {
+        openGiftFlow(planBase(getPlan()));
       } else {
         state.checkoutMode = 'single';
         navigate('checkout');
       }
       break;
-    case 'set-gift-occasion': {
-      state.gift.occasion = el.dataset.occ;
-      const first = state.gift.recipientName.split(' ')[0] || 'Dinda';
-      const map = {
-        Travel: `Have the best trip, ${first}!`,
-        Birthday: `Happy Birthday, ${first}!`,
-        'Thank you': `Thank you so much, ${first}!`,
-        Love: `Stay connected always, ${first}!`,
-      };
-      state.gift.message = map[el.dataset.occ] || state.gift.message;
+    case 'gift-add': {
+      if (state.gift.recipients.length >= MAX_GIFT_RECIPIENTS) break;
+      state.gift.recipients.push({ name: '', email: '', label: '', color: LABEL_COLORS[state.gift.recipients.length % LABEL_COLORS.length] });
       render();
+      document.getElementById(`gift-name-${state.gift.recipients.length - 1}`)?.focus();
+      break;
+    }
+    case 'gift-remove':
+      state.gift.recipients.splice(Number(el.dataset.index), 1);
+      if (state.gift.previewIndex > Number(el.dataset.index)) state.gift.previewIndex -= 1;
+      render();
+      break;
+    case 'cart-edit-gift': {
+      const item = state.cart.find((i) => i.id === el.dataset.id);
+      if (item) openGiftFlow(lineBase(item), { ...item, editLineId: item.id });
+      break;
+    }
+    case 'set-gift-occasion':
+      if (state.gift.occasion !== el.dataset.occ) state.gift.cardColor = 0;
+      state.gift.occasion = el.dataset.occ;
+      // pesan yang sudah diketik sendiri tidak ditimpa
+      if (!state.gift.message.trim() || Object.values(GIFT_MESSAGES).includes(state.gift.message)) state.gift.message = GIFT_MESSAGES[el.dataset.occ];
+      render();
+      break;
+    case 'set-gift-card-color':
+      state.gift.cardColor = Number(el.dataset.color);
+      render();
+      break;
+    case 'gift-color':
+      state.gift.recipients[Number(el.dataset.index)].color = el.dataset.color;
+      render();
+      break;
+    case 'gift-preview':
+      state.gift.previewIndex = Number(el.dataset.index);
+      render();
+      break;
+    case 'gift-msg-toggle': {
+      const view = giftView();
+      if (view.custom) delete view.person.message;
+      else view.person.message = state.gift.message;
+      render();
+      if (!view.custom) document.getElementById('gift-msg')?.focus({ preventScroll: true });
       break;
     }
     case 'set-gift-schedule':
@@ -5520,7 +6016,10 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'show-gift-card-preview':
-      showToast('Gift card from Budi · Singapore 10 GB');
+      openReceivedGift();
+      break;
+    case 'gift-reveal-preview':
+      previewGiftReveal();
       break;
     case 'resend-gift':
       showToast('Gift email resent to dinda@email.com');
@@ -5597,20 +6096,23 @@ document.addEventListener('click', (e) => {
       state.ncQty = Math.max(1, state.ncQty + Number(el.dataset.delta));
       render();
       break;
-    case 'nc-add-cart':
-      state.cart.unshift({
-        id: `nc-${Date.now()}`,
+    case 'nc-add-cart': {
+      const added = state.ncQty;
+      const item = addToCart({
+        key: `netra-card|${state.ncBundleAdded ? 'bundle' : 'plain'}`,
         type: 'Netra Card',
         title: 'Netra Card adapter',
         spec: state.ncBundleAdded ? 'Adapter + Telkomsel 3 GB' : 'Untuk HP Android tanpa eSIM',
         tag: 'Ships · JNE',
         tagClass: 'badge--blue',
         priceIDR: 350000 + (state.ncBundleAdded ? 35000 : 0),
-        qty: state.ncQty,
-        selected: true,
+        qty: added,
       });
-      showToast('Netra Card added to cart', { actionLabel: 'View cart', onAction: () => navigate('cart') });
+      state.ncQty = 1;
+      render();
+      toastAddedToCart(item, added, 'Netra Card');
       break;
+    }
     case 'nc-buy-now':
       state.checkoutMode = 'netra-card';
       navigate('checkout');
@@ -5800,16 +6302,22 @@ document.addEventListener('input', (e) => {
     if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
   } else if (id === 'esim-label-input') {
     state.customLabel = e.target.value;
-  } else if (id === 'gift-name') {
-    state.gift.recipientName = e.target.value;
-  } else if (id === 'gift-email') {
-    state.gift.recipientEmail = e.target.value;
+  } else if (e.target.dataset.giftField) {
+    const person = state.gift.recipients[Number(e.target.dataset.index)];
+    if (!person) return;
+    person[e.target.dataset.giftField] = e.target.value;
+    e.target.setCustomValidity('');
+    const heading = document.getElementById(`gift-title-${e.target.dataset.index}`);
+    if (heading) heading.textContent = person.name.trim() || `Recipient ${Number(e.target.dataset.index) + 1}`;
+    refreshGiftPreview();
+  } else if (id === 'sent-search') {
+    state.sentQuery = e.target.value;
+    filterSent();
   } else if (id === 'gift-msg') {
-    state.gift.message = e.target.value;
-    const pos = e.target.selectionStart;
-    render();
-    const inp = document.getElementById('gift-msg');
-    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    const view = giftView();
+    if (view.custom) view.person.message = e.target.value;
+    else state.gift.message = e.target.value;
+    refreshGiftPreview();
   } else if (id === 'gift-date') {
     state.gift.scheduleDate = e.target.value;
   } else if (id === 'card-num') {
@@ -5862,9 +6370,21 @@ document.addEventListener('change', (e) => {
 document.addEventListener('submit', (e) => {
   if (e.target.id === 'gift-form') {
     e.preventDefault();
-    if (!e.target.reportValidity()) return;
-    state.checkoutMode = 'gift';
-    navigate('checkout');
+    const form = e.target;
+    const emails = state.gift.recipients.map((r) => r.email.trim().toLowerCase());
+    form.querySelectorAll('[data-gift-field="email"]').forEach((input) => {
+      const i = Number(input.dataset.index);
+      input.setCustomValidity(emails.indexOf(emails[i]) !== i ? 'This email is already on the list.' : '');
+    });
+    if (!form.reportValidity()) return;
+    if ((e.submitter?.value || 'checkout') === 'checkout') {
+      state.checkoutMode = 'gift';
+      navigate('checkout');
+      return;
+    }
+    const message = saveGiftToCart();
+    goBack();
+    showToast(message, { actionLabel: 'View cart', onAction: () => navigate('cart') });
   } else if (e.target.id === 'card-pay-form') {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
@@ -6007,13 +6527,7 @@ window.addEventListener('message', (e) => {
   // NETRA Power: aksi dari kartu eSIM squad di TripSync
   if (e.data.type === 'power-buy-for') {
     state.pw.buyFor = 'Yoga';
-    state.gift.recipientName = 'Yoga Pratama';
-    state.gift.recipientEmail = 'yoga@email.com';
-    state.gift.message = 'Have the best trip, Yoga!';
-    state.gift.occasion = 'Travel';
-    state.selectedPlanId = 'jp-kr-tw-5g';
-    state.checkoutMode = 'gift';
-    navigate('gift-details');
+    openGiftFlow(planBase(getPlan('jp-kr-tw-5g')), { recipients: [{ name: 'Yoga Pratama', email: 'yoga@email.com' }] });
   }
   if (e.data.type === 'power-link' && e.data.who === 'Y' && state.pw.yoga !== 'paid') state.pw.yoga = 'link';
   // Warna status bar mengikuti halaman TripSync (putih di atas header biru / layar kunci)

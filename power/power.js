@@ -220,12 +220,16 @@ export function renderBantuSheet(ICONS) {
    Pembeli hanya melihat pemakaian (sisa kuota, masa aktif, status pasang), tanpa lokasi atau aplikasi.
    Penerima diberi tahu dan bisa berhenti berbagi kapan saja. */
 const GIFTS = [
-  { id: 'yoga', pkg: 'Japan · Korea eSIM', bg: '#ede9fe', countries: ['jp', 'kr'], daysTotal: 15, used: 0, name: 'Yoga', title: 'Japan · Korea Trip', total: 10, left: 10, days: 15, until: '4 Jan 2027', cover: 'Japan, South Korea', order: 'NTR-48213', since: 'just now', needsPaid: true },
-  { id: 'rafi', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
-  { id: 'sasa', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
-  { id: 'nadia', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Nadia', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '24 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
-  { id: 'bima', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '30 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
+  { id: 'yoga', labelColor: '#c084fc', label: 'Squad', pkg: 'Japan · Korea eSIM', bg: '#ede9fe', countries: ['jp', 'kr'], daysTotal: 15, used: 0, name: 'Yoga', title: 'Japan · Korea Trip', total: 10, left: 10, days: 15, until: '4 Jan 2027', cover: 'Japan, South Korea', order: 'NTR-48213', since: 'just now', needsPaid: true },
+  { id: 'rafi', labelColor: '#60b7eb', label: 'Cousin', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
+  { id: 'sasa', labelColor: '#f472b6', label: 'Family', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
+  { id: 'nadia', labelColor: '#fbbf24', label: 'Work', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Nadia', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '24 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
+  { id: 'bima', labelColor: '#a4ea6b', label: 'College friend', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '30 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
 ];
+/* Badge label pembeli: warna pilihan sebagai titik dan latar tipis */
+export const labelBadge = (label, color = '#a4ea6b') => (label
+  ? `<span class="badge" style="background:${color}38;color:var(--text-ink);align-self:flex-start"><i style="width:8px;height:8px;border-radius:50%;background:${color};flex-shrink:0"></i>${String(label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')}</span>`
+  : '');
 const giftPct = (g) => Math.round((g.left / g.total) * 100);
 export const giftById = (id) => GIFTS.find((g) => g.id === id);
 
@@ -275,14 +279,16 @@ export function renderSentGift(g, action) {
   const pct = giftPct(g);
   const low = urgent(g);
   return `
-    <div class="card esim-card-clickable" role="button" tabindex="0" data-action="${action}" data-gift="${g.id}" style="display:flex;flex-direction:column;gap:10px">
+    <div class="card esim-card-clickable" role="button" tabindex="0" data-action="${action}" data-gift="${g.id}" data-find="${`${g.name} ${g.label || ''} ${g.title}`.toLowerCase()}" style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <strong style="font-size:15.5px">To: ${g.name}</strong>
         <span class="badge ${low ? 'badge--warn' : 'badge--success'}">${low ? 'Running low' : 'Active'}</span>
       </div>
+      ${labelBadge(g.label, g.labelColor)}
       <p style="font-size:13.5px;color:var(--text-secondary)">${g.title} · ${g.total} GB · ${g.daysTotal} days</p>
       <div style="height:6px;border-radius:99px;background:var(--surface-subtle);overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:${low ? '#f59e0b' : 'var(--brand-primary)'}"></i></div>
       <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary)"><span>${g.left.toFixed(1)} GB left</span><span>${g.days} days left · until ${g.until}</span></div>
+      <button type="button" class="btn btn--lime btn--sm btn--full" data-action="pw-gift-topup" data-gift="${g.id}">+ Top up</button>
     </div>`;
 }
 
@@ -298,7 +304,7 @@ export function renderGiftCard(g, ICONS, ring) {
         </div>
         <div class="active-esim-meta">
           <div class="active-esim-title-row"><h3>${g.name}’s ${g.title}</h3><span class="badge badge--success">Active</span></div>
-          <p style="font-size:14px;color:var(--text-secondary)">${g.left.toFixed(1)} GB left of ${g.total} GB</p>
+          <p style="font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;flex-wrap:wrap">${g.left.toFixed(1)} GB left of ${g.total} GB${labelBadge(g.label, g.labelColor)}</p>
           <p style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:5px">${ICONS.clock} ${g.days} days left · until ${g.until}</p>
         </div>
       </div>
@@ -322,7 +328,7 @@ export function giftEsim(id) {
   const g = giftById(id);
   if (!g) return null;
   return {
-    id: `gift-${g.id}`, gift: true, giftId: g.id, topupAction: 'pw-gift-topup',
+    id: `gift-${g.id}`, gift: true, giftId: g.id, who: g.name, tag: g.label || '', tagColor: g.labelColor, topupAction: 'pw-gift-topup',
     name: g.pkg, label: `${g.name}’s ${g.title}`, labelBg: g.bg, countries: g.countries, primary: false, status: 'Active',
     quotaTotalGB: g.total, quotaLeftGB: g.left, usedTodayMB: g.used, daysTotal: g.daysTotal, daysLeft: g.days, until: g.until,
     cover: g.cover, giftOrder: g.order, giftSince: g.since,
