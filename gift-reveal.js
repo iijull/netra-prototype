@@ -1,6 +1,6 @@
 /* Momen buka hadiah: amplop bersegel, isinya kartu ucapan pilihan pengirim.
    Amplop dan kartu hanya bergerak lewat transform, opacity, dan clip-path. */
-import { createCard, paletteFor } from './gift-card.js?v=261230101058';
+import { createCard, paletteFor } from './gift-card.js?v=261230104923';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

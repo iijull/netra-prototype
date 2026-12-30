@@ -24,8 +24,8 @@ import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230101058';
-import { createLocale } from './locale.js?v=261230101058';
+} from './gift.js?v=261230104923';
+import { createLocale } from './locale.js?v=261230104923';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);
@@ -1639,7 +1639,7 @@ function renderDestinations() {
     ${['hotspot', 'topup'].map((k) => `<label><input type="checkbox" data-filter="${k}" ${state.filters[k] ? 'checked' : ''}> ${k === 'hotspot' ? 'Bisa hotspot' : 'Bisa isi ulang'}</label>`).join('')}
     <button type="button" data-action="nav" data-page="tripmix" class="catalog-tripmix">
       <span class="catalog-tripmix-icon" aria-hidden="true"><img src="../assets/icon-tripmix.svg" alt="" width="28" height="30"></span>
-      <span class="catalog-tripmix-copy"><strong>${lang('Rakit paket TripMix', 'Build a TripMix plan')}</strong><span>${lang('Pilih negara, kuota, dan durasi sendiri.', 'Choose your countries, data, and duration.')}</span></span>
+      <span class="catalog-tripmix-copy"><strong>${lang('Rakit paket data sendiri', 'Build your own data plan')}</strong><span>${lang('Dengan TripMix, pilih negara, kuota, dan durasi.', 'With TripMix, choose countries, data and days.')}</span></span>
       ${ICONS.chevronRight}
     </button>
   </aside>
@@ -1774,8 +1774,8 @@ function renderTripMix() {
         <div class="section-head">
           <div>
             <span class="badge badge--lime" style="margin-bottom:6px">✦ TRIPMIX BUILDER</span>
-            <h2>Rakit paket lintas negara</h2>
-            <p>Pilih negara, kuota, dan durasi perjalanan untuk satu eSIM 5G.</p>
+            <h2>${lang('Rakit paket data sendiri', 'Build your own data plan')}</h2>
+            <p>${lang('Dengan TripMix, pilih negara, kuota, dan durasi untuk satu eSIM 5G.', 'With TripMix, choose countries, data and days for one 5G eSIM.')}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="pill-btn" data-action="tm-preset" data-ids="jp,kr,tw">Jepang + Korea + Taiwan</button>
@@ -3369,7 +3369,11 @@ const giftFlow = createGiftFlow({
 // ============================================================================
 // MAIN RENDER
 // ============================================================================
+// gambar ulang di halaman yang sama tidak boleh menggeser posisi (Safari)
+let renderedPage = '';
 function render() {
+  const keepY = state.page === renderedPage ? window.scrollY : null;
+  renderedPage = state.page;
   renderNav();
   if (state.page === 'gift' && !state.gift.draft) state.page = 'home';
   const views = {
@@ -3400,6 +3404,7 @@ function render() {
   giftFlow.afterRender();
   if (state.page === 'my-esim' && state.sentQuery) filterSent();
   initCampaignCarousel();
+  if (keepY !== null && window.scrollY !== keepY) window.scrollTo({ top: keepY, behavior: 'instant' });
 }
 
 // ============================================================================

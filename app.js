@@ -3,16 +3,16 @@ import {
   TRAVEL_PLANS, INDONESIA_PLANS, PAYMENT_METHODS, VOUCHERS, voucherDiscount,
   INITIAL_ESIMS, INITIAL_NETRA_PROFILES, INITIAL_CART,
   TRANSACTIONS, NOTIFICATIONS, NETRA_CARD_FAQS, HOW_IT_WORKS_FAQS,
-} from './data.js?v=261230101058';
-import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230101058';
-import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230101058';
+} from './data.js?v=261230104923';
+import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230104923';
+import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230104923';
 import { ICONS } from './icons.js';
-import { esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './esim-deck.js?v=261230101058';
+import { esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './esim-deck.js?v=261230104923';
 // TripMix brand icon (Figma gis:search-map), inlined so the lens and pin can animate separately (see .tmx-* in styles.css)
 const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#354567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#0089D0"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
 const tripmixIcon = (h = 24) => `<svg class="tmx-icon" viewBox="0 0 22 24.0392" width="${Math.round(h * 22 / 24)}" height="${h}" aria-hidden="true" focusable="false">${TMX_INNER}</svg>`;
 
-import { renderTripSyncEmbed, renderHomeTripSyncWidget, isTripSyncScreen } from './tripsync.js?v=261230101058';
+import { renderTripSyncEmbed, renderHomeTripSyncWidget, isTripSyncScreen } from './tripsync.js?v=261230104923';
 
 // ============================================================================
 // APP STATE
@@ -4536,7 +4536,6 @@ function openNamedSheet(sheetName, extra = {}) {
     `;
   } else if (sheetName === 'sort') {
     // Exact Figma 18 · Sort plans by sheet
-    state.tempSort = state.planSort;
     const opts = [
       { id: 'value', label: 'Best value', sub: 'Suggested. Most data for the price' },
       { id: 'price-asc', label: 'Lowest price' },
@@ -4588,7 +4587,6 @@ function openNamedSheet(sheetName, extra = {}) {
     `;
   } else if (sheetName === 'currency') {
     // Exact Figma 19 · Show prices in sheet
-    state.tempCurrency = state.currency;
     html = `
       <div class="sheet-head">
         <h1 id="sheet-title">Show prices in</h1>
@@ -5282,8 +5280,22 @@ function initBannerCarousel() {
   }
 }
 
+// Safari di iPhone melompat ke atas saat isi layar ditulis ulang, jadi posisi
+// disimpan selama yang digambar masih layar yang sama.
+let renderedRoute = null;
+
+// pindah nama di kartu ucapan tidak menutup keyboard yang sedang terbuka
+document.addEventListener('mousedown', (e) => {
+  if (document.activeElement?.id === 'gift-msg' && e.target.closest?.('[data-action="gift-preview"]')) e.preventDefault();
+});
+
 function render() {
-  const { screen } = currentRoute();
+  const route = currentRoute();
+  const { screen } = route;
+  const sameScreen = route === renderedRoute;
+  const keepTop = sameScreen ? viewport.scrollTop : 0;
+  const keepStrips = sameScreen ? [...viewport.querySelectorAll('.filter-strip')].map((s) => s.scrollLeft) : [];
+  renderedRoute = route;
   if (isTripSyncScreen(screen)) state.tripBuy = null;
 
   statusbar.dataset.theme = LIGHT_STATUSBAR_SCREENS.has(screen) ? 'light' : 'dark';
@@ -5366,9 +5378,11 @@ function render() {
   initBannerCarousel();
   filterSent();
   syncGiftPreview(screen === 'gift-details' ? document.getElementById('gift-card-slot') : null, screen === 'gift-details' ? giftCardProps() : null);
+  viewport.querySelectorAll('.filter-strip').forEach((s, i) => { if (keepStrips[i]) s.scrollLeft = keepStrips[i]; });
   const themeStrip = document.getElementById('gift-theme-strip');
   const themeOn = themeStrip?.querySelector('.is-active');
   if (themeOn) themeStrip.scrollLeft = themeOn.offsetLeft - (themeStrip.clientWidth - themeOn.offsetWidth) / 2;
+  if (sameScreen) viewport.scrollTop = keepTop;
   syncGiftReveal(screen);
   if (screen === 'received-detail' && !state.giftSeen) {
     state.giftSeen = true;
@@ -5630,6 +5644,8 @@ document.addEventListener('click', (e) => {
     case 'open-sheet':
       if (el.dataset.sheet === 'tm-data') state.tripmix.tempDataGB = state.tripmix.dataGB || 20;
       if (el.dataset.sheet === 'tm-days') state.tripmix.tempDays = state.tripmix.days || 14;
+      if (el.dataset.sheet === 'sort') state.tempSort = state.planSort;
+      if (el.dataset.sheet === 'currency') state.tempCurrency = state.currency;
       if (el.dataset.sheet === 'vouchers') state.tempVoucher = state.appliedVoucher || 'NETRA10';
       openNamedSheet(el.dataset.sheet);
       break;
@@ -5803,14 +5819,20 @@ document.addEventListener('click', (e) => {
       break;
     case 'gift-preview':
       state.gift.previewIndex = Number(el.dataset.index);
-      render();
+      for (const chip of el.parentElement.children) {
+        chip.classList.toggle('is-active', chip === el);
+        chip.setAttribute('aria-pressed', chip === el);
+      }
+      document.getElementById('gift-msg').value = giftView().message;
+      refreshGiftPreview();
       break;
     case 'gift-msg-toggle': {
       const view = giftView();
       if (view.custom) delete view.person.message;
       else view.person.message = state.gift.message;
-      render();
-      if (!view.custom) document.getElementById('gift-msg')?.focus({ preventScroll: true });
+      document.getElementById('gift-msg').value = giftView().message;
+      refreshGiftPreview();
+      if (!view.custom) document.getElementById('gift-msg').focus({ preventScroll: true });
       break;
     }
     case 'set-gift-schedule':

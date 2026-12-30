@@ -5294,7 +5294,7 @@
     background-color: rgba(40, 56, 120, 0.3);
   }
   /* cards inside a sheet get a lighter fill so they don't double-blur */
-  html[data-theme="glass"] dialog.bottom-sheet :is(.sheet-option, .card, .list-card, .input-box, .filter-pill) {
+  html[data-theme="glass"] dialog.bottom-sheet :is(.sheet-option, .card, .list-card, .input-box, .filter-pill):not(.is-active) {
     background: rgba(255, 255, 255, 0.55);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
