@@ -4482,60 +4482,30 @@ button.shared-plan:hover {
   }
 }
 
+/* TripMix: strip di atas daftar paket, bukan di kolom filter */
 .catalog-tripmix {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   width: 100%;
-  padding: 16px 12px;
-  margin-top: 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--brand-primary) 32%, var(--surface-border));
-  border-radius: 14px;
-  background: var(--brand-primary-soft);
-  color: var(--text-ink);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(100deg, #3c17d9 0%, #5233fd 60%, #6868fc 78%, #7ee2be 101%);
+  box-shadow: 0 10px 24px #2607b129;
+  color: #fff;
   text-align: left;
   cursor: pointer;
 }
-.catalog-tripmix:hover {
-  border-color: var(--brand-primary);
-  box-shadow: 0 3px 12px #2607b112;
-}
-.catalog-tripmix:focus-visible {
-  outline: 3px solid var(--brand-primary);
-  outline-offset: 3px;
-}
-.catalog-tripmix-icon {
-  display: grid;
-  place-items: start center;
-  align-self: flex-start;
-  padding-top: 2px;
-  width: 38px;
-  height: 42px;
-  flex: none;
-}
-.catalog-tripmix-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-.catalog-tripmix-copy strong {
-  color: var(--brand-primary-strong);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.catalog-tripmix-copy > span {
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
-}
-.catalog-tripmix > svg {
-  flex: none;
-  margin-left: auto;
-  color: var(--brand-primary-strong);
-}
+.catalog-tripmix:hover { filter: brightness(1.07); }
+.catalog-tripmix:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 3px; }
+.catalog-tripmix-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 14px; background: #fff; }
+.catalog-tripmix-copy { display: flex; flex: 1 1 260px; flex-direction: column; gap: 4px; min-width: 0; }
+.catalog-tripmix-copy strong { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.catalog-tripmix-copy > span { font-size: 13px; font-weight: 500; line-height: 1.5; color: #fff; }
+.catalog-tripmix-cta { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 14px; background: #fff; color: #1b0067; font-size: 14px; font-weight: 800; white-space: nowrap; }
 
 /* ---------- Send as a gift ---------- */
 .gift-page { padding-top: 24px; padding-bottom: 48px; }

@@ -18,14 +18,14 @@ import {
   HOW_IT_WORKS_FAQS,
 } from '../data.js';
 import { allGifts, giftById, labelBadge } from '../esim-deck.js';
-import { ICONS } from '../icons.js?v=261230140435';
+import { ICONS } from '../icons.js?v=261230141348';
 
 import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230140435';
-import { createLocale } from './locale.js?v=261230140435';
+} from './gift.js?v=261230141348';
+import { createLocale } from './locale.js?v=261230141348';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);
@@ -1637,13 +1637,14 @@ function renderDestinations() {
     ${filterField('budget', 'Harga maksimal', { 0: 'Semua harga', ...Object.fromEntries([100000, 150000, 200000, 300000].map((n) => [n, formatPrice(n)])) })}
     ${filterField('net', 'Jaringan', { 0: 'Semua jaringan', '4G': '4G', '5G': '5G' })}
     ${['hotspot', 'topup'].map((k) => `<label><input type="checkbox" data-filter="${k}" ${state.filters[k] ? 'checked' : ''}> ${k === 'hotspot' ? 'Bisa hotspot' : 'Bisa isi ulang'}</label>`).join('')}
-    <button type="button" data-action="nav" data-page="tripmix" class="catalog-tripmix">
-      <span class="catalog-tripmix-icon" aria-hidden="true"><img src="../assets/icon-tripmix.svg" alt="" width="28" height="30"></span>
-      <span class="catalog-tripmix-copy"><strong>${lang('Rakit paket data sendiri', 'Build your own data plan')}</strong><span>${lang('Dengan TripMix, pilih negara, kuota, dan durasi.', 'With TripMix, choose countries, data and days.')}</span></span>
-      ${ICONS.chevronRight}
-    </button>
   </aside>
-  <div class="results"><div class="row toolbar"><b aria-live="polite">${plans.length} paket</b>
+  <div class="results">
+  <button type="button" data-action="nav" data-page="tripmix" class="catalog-tripmix">
+    <span class="catalog-tripmix-icon" aria-hidden="true"><img src="../assets/icon-tripmix.svg" alt="" width="28" height="30"></span>
+    <span class="catalog-tripmix-copy"><strong>${lang('TripMix: rakit satu eSIM untuk semua negara tujuanmu', 'TripMix: build one eSIM for all your countries')}</strong><span>${lang('Kamu pilih negaranya, kuotanya, dan berapa hari. Nggak perlu beli eSIM per negara.', 'You choose the countries, how much data and how many days. No separate eSIM for each country.')}</span></span>
+    <span class="catalog-tripmix-cta">${lang('Rakit paketku', 'Build my plan')} ${ICONS.chevronRight}</span>
+  </button>
+  <div class="row toolbar"><b aria-live="polite">${plans.length} paket</b>
   <select aria-label="Urutkan paket" id="d-plan-sort">${Object.entries({
     value: 'Termurah per GB',
     'price-asc': 'Harga terendah',
@@ -3599,6 +3600,9 @@ document.addEventListener('click', (e) => {
         state.draft.length
       )
         state.tripmix.countries = [...state.draft];
+      // dari strip di daftar paket, negara yang sedang dilihat ikut terpilih
+      if (el.classList.contains('catalog-tripmix') && state.selectedCountries.length)
+        state.tripmix.countries = [...state.selectedCountries];
       if (el.dataset.page === 'home') state.homeQuery = '';
       if (el.dataset.page === 'browse') {
         state.destSearch = '';
