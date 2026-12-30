@@ -1,5 +1,5 @@
 /* Kartu ucapan hidup: adegan canvas + tulisan. Dipakai di halaman pengirim dan saat hadiah dibuka. */
-import { THEMES, W, H } from './gift-scenes.js?v=261230143207';
+import { THEMES, W, H } from './gift-scenes.js?v=261230144008';
 
 export { THEMES };
 export const themeFor = (name) => THEMES.find((t) => t.name === name) || THEMES[0];

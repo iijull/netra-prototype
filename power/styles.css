@@ -5799,8 +5799,8 @@ html[data-theme] .toast-item[popover].push-note {
   cursor: pointer;
 }
 html[data-theme] .toast-item[popover].push-note:not(:popover-open):not(.\:popover-open) { display: none; }
-.push-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #efecff; }
-.push-icon img { width: 26px; height: 26px; object-fit: contain; }
+.push-icon { display: block; width: 40px; height: 40px; }
+.push-icon img { display: block; width: 100%; height: 100%; border-radius: 11px; }
 .push-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
 .push-text small { font-size: 11.5px; font-weight: 700; color: #6b6890; }
 .push-text strong { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
@@ -5823,8 +5823,7 @@ html[data-theme='dark'] .push-note .push-cta { background: #5233fd; }
 .ph-app small { font-size: 11.5px; font-weight: 700; }
 .ph-tile { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 15px; color: #fff; }
 .ph-tile svg { width: 28px; height: 28px; }
-.ph-netra .ph-tile { background: #fff; }
-.ph-netra .ph-tile img { width: 40px; height: 40px; object-fit: contain; }
+.ph-netra .ph-tile img { display: block; width: 100%; height: 100%; border-radius: 15px; }
 .ph-badge { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: #ef4444; color: #fff; font-size: 12px; font-style: normal; font-weight: 800; }
 .ph-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding: 14px 10px; border-radius: 28px; background: rgba(255, 255, 255, 0.18); }
 .ph-dock small { display: none; }
