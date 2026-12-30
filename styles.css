@@ -2272,6 +2272,11 @@
     display: block;
   }
 
+  .mail-hint { display: block; font-size: 13px; font-weight: 700; color: #a14f06; }
+  .mail-hint:empty { display: none; }
+  .mail-hint .link-btn { font-size: 13px; margin-left: 4px; }
+  html[data-theme="dark"] .mail-hint { color: #fbbf24; }
+
   /* Modern Toggle Switch */
   .toggle-switch {
     position: relative;
@@ -4556,6 +4561,16 @@
     [popover]:not(.\:popover-open) {
       display: none;
     }
+  }
+
+  /* toast: tinggi seragam, teks satu baris; yang punya tombol lebarnya sama */
+  .toast-item[popover] { min-height: 54px; }
+
+  .toast-item[popover]:has(.toast-action) {
+    width: min(340px, calc(100vw - 32px));
+
+    & > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    & > button { flex: none; white-space: nowrap; }
   }
 
   .toast-action {

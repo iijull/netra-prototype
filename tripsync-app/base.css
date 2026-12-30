@@ -94,6 +94,7 @@ body.native .status-pad{height:env(safe-area-inset-top,20px)}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .bottombar{flex:none;background:var(--card);padding:14px 16px calc(14px + 26px);box-shadow:0 -6px 20px rgba(10,26,60,.06);display:flex;flex-direction:column;gap:8px}
 body.native .bottombar{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.why{font-size:13px;color:var(--secondary);text-align:center}.why:empty{display:none}
 .bar-row{display:flex;align-items:center;gap:12px}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:99px;background:var(--bg);font-size:13px;color:var(--secondary);white-space:nowrap}
 .chip svg{flex:none}

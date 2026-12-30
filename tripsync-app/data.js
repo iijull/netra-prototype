@@ -31,35 +31,35 @@ const FLAG_PNG=new Set('ae au cn de fr gb hk id in jp kh kr la my ph qa sa sg th
 const FLAG=c=>{c=String(c).toLowerCase();return FLAG_PNG.has(c)?`../assets/flag-${c}.png`:`../assets/flags/${c}.svg`};
 /* semua negara (kode ISO); nama diambil dari kamus bawaan perangkat. Daftar final harus ikut cakupan NETRA (PERLU DATA). */
 const ISO='AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MQ MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TC TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WS XK YE YT ZA ZM ZW'.split(' ');
-const regionId=new Intl.DisplayNames(['id'],{type:'region'}),regionEn=new Intl.DisplayNames(['en'],{type:'region'});
-const CN=Object.fromEntries(ISO.map(c=>[c.toLowerCase(),regionId.of(c)]));Object.assign(CN,{hk:'Hong Kong',mo:'Makau'});
+const regionLocal=new Intl.DisplayNames(['en'],{type:'region'}),regionId=new Intl.DisplayNames(['id'],{type:'region'}),regionEn=new Intl.DisplayNames(['en'],{type:'region'});
+const CN=Object.fromEntries(ISO.map(c=>[c.toLowerCase(),regionLocal.of(c)]));Object.assign(CN,{hk:'Hong Kong',mo:'Macau'});
 const POPULER=['jp','kr','sg','th','tw','my'];
 const ALIAS={gb:'uk inggris britain england',ae:'uae dubai abu dhabi',cn:'cina china',sa:'umroh haji',us:'usa amerika'};
-const cKey=c=>`${CN[c]} ${regionEn.of(c.toUpperCase())} ${ALIAS[c]||''}`.toLowerCase();
+const cKey=c=>`${CN[c]} ${regionId.of(c.toUpperCase())} ${ALIAS[c]||''}`.toLowerCase();
 const PEOPLE={R:{n:'Raka',c:'#0089d0'},D:{n:'Dinda',c:'#e8453c'},B:{n:'Bima',c:'#0ea672'},S:{n:'Sasa',c:'#e8890c'},Y:{n:'Yoga',c:'#6c47e8'},G:{n:'Gita',c:'#d6336c'},H:{n:'Hana',c:'#0d8a8a'},J:{n:'Joko',c:'#8a5a00'}};
 const idr=n=>'IDR '+n.toLocaleString('id-ID');
 const PLANS={
- jk5:{name:'Jepang · Korea Selatan',flags:['jp','kr'],cc:['jp','kr'],quota:'5 GB',days:10,price:129000,cov:'2 negara'},
- a10:{name:'Asia 13 negara',flags:['jp','kr','sg'],cc:['jp','kr','sg','th','tw','my'],quota:'10 GB',days:15,price:185000,cov:'13 negara'},
- a20:{name:'Asia 13 negara',flags:['jp','kr','sg'],cc:['jp','kr','sg','th','tw','my'],quota:'20 GB',days:30,price:320000,cov:'13 negara'}};
+ jk5:{name:'Japan · South Korea',flags:['jp','kr'],cc:['jp','kr'],quota:'5 GB',days:10,price:129000,cov:'2 countries'},
+ a10:{name:'Asia 13 countries',flags:['jp','kr','sg'],cc:['jp','kr','sg','th','tw','my'],quota:'10 GB',days:15,price:185000,cov:'13 countries'},
+ a20:{name:'Asia 13 countries',flags:['jp','kr','sg'],cc:['jp','kr','sg','th','tw','my'],quota:'20 GB',days:30,price:320000,cov:'13 countries'}};
 /* titik acuan pencarian tempat per negara */
-const BIAS={jp:[35.7148,139.7967,'Tokyo'],kr:[37.5665,126.978,'Seoul'],sg:[1.2903,103.852,'Singapura'],th:[13.7563,100.5018,'Bangkok'],tw:[25.033,121.5654,'Taipei'],my:[3.139,101.6869,'Kuala Lumpur'],hk:[22.3193,114.1694,'Hong Kong'],mo:[22.1987,113.5439,'Makau']};
+const BIAS={jp:[35.7148,139.7967,'Tokyo'],kr:[37.5665,126.978,'Seoul'],sg:[1.2903,103.852,'Singapore'],th:[13.7563,100.5018,'Bangkok'],tw:[25.033,121.5654,'Taipei'],my:[3.139,101.6869,'Kuala Lumpur'],hk:[22.3193,114.1694,'Hong Kong'],mo:[22.1987,113.5439,'Macau']};
 /* data OpenStreetMap menandai Hong Kong & Makau sebagai CN */
 const OSM_CC={hk:'CN',mo:'CN'};
 
 const PL={
- sensoji:{n:'Senso-ji',c:'jp',city:'Tokyo',area:'Asakusa',type:'Budaya',tags:['Wajib','Budaya'],art:'pagoda',access:'Stasiun Asakusa',likes:['D','B','R'],desc:'Kuil Buddha tertua di Tokyo. Masuk lewat gerbang Kaminarimon, lalu jalan menyusuri Nakamise-dori yang penuh kios camilan dan oleh-oleh menuju aula utama.'},
- shibuyax:{n:'Shibuya Crossing',c:'jp',city:'Tokyo',area:'Shibuya',type:'Ikon kota',tags:['Wajib'],art:'city',likes:['S']},
- skytree:{n:'Tokyo Skytree',c:'jp',city:'Tokyo',area:'Sumida',type:'Pemandangan',tags:['Wajib'],art:'sky',likes:['Y','R']},
- shibuyasky:{n:'Shibuya Sky',c:'jp',city:'Tokyo',area:'Shibuya',type:'Pemandangan',tags:['Wajib'],art:'city',likes:['D','B','S','R']},
- tsukiji:{n:'Tsukiji Outer Market',c:'jp',city:'Tokyo',area:'Chuo',type:'Pasar & jajanan',tags:['Kuliner'],art:'market',likes:['S','Y','B']},
- omoide:{n:'Omoide Yokocho',c:'jp',city:'Tokyo',area:'Shinjuku',type:'Gang makan malam',tags:['Kuliner'],art:'city',likes:[]},
- nakamise:{n:'Nakamise-dori',c:'jp',city:'Tokyo',area:'Asakusa',type:'Belanja',tags:['Belanja','Budaya'],art:'market',likes:[]},
- ueno:{n:'Ueno Park',c:'jp',city:'Tokyo',area:'Taito',type:'Taman',tags:['Alam'],art:'fuji',likes:[]},
- gyeong:{n:'Gyeongbokgung',c:'kr',city:'Seoul',area:'Jongno',type:'Istana',tags:['Wajib','Budaya'],art:'pagoda',likes:['D']},
- namsan:{n:'N Seoul Tower',c:'kr',city:'Seoul',area:'Namsan',type:'Pemandangan',tags:['Wajib','Alam'],art:'namsan',likes:['R']},
- myeong:{n:'Myeongdong Street Food',c:'kr',city:'Seoul',area:'Jung-gu',type:'Jajanan',tags:['Kuliner','Belanja'],art:'market',likes:['D','B','Y']},
- lotte:{n:'Lotte World',c:'kr',city:'Seoul',area:'Songpa',type:'Taman hiburan',tags:['Wajib'],art:'city',likes:['B','Y']}};
+ sensoji:{n:'Senso-ji',c:'jp',city:'Tokyo',area:'Asakusa',type:'Culture',tags:['Must-see','Culture'],art:'pagoda',access:'Asakusa Station',likes:['D','B','R'],desc:'Tokyo’s oldest Buddhist temple. Enter through Kaminarimon gate, then walk down Nakamise-dori, lined with snack and souvenir stalls, to the main hall.'},
+ shibuyax:{n:'Shibuya Crossing',c:'jp',city:'Tokyo',area:'Shibuya',type:'City icon',tags:['Must-see'],art:'city',likes:['S']},
+ skytree:{n:'Tokyo Skytree',c:'jp',city:'Tokyo',area:'Sumida',type:'View',tags:['Must-see'],art:'sky',likes:['Y','R']},
+ shibuyasky:{n:'Shibuya Sky',c:'jp',city:'Tokyo',area:'Shibuya',type:'View',tags:['Must-see'],art:'city',likes:['D','B','S','R']},
+ tsukiji:{n:'Tsukiji Outer Market',c:'jp',city:'Tokyo',area:'Chuo',type:'Markets & snacks',tags:['Food'],art:'market',likes:['S','Y','B']},
+ omoide:{n:'Omoide Yokocho',c:'jp',city:'Tokyo',area:'Shinjuku',type:'Dinner alley',tags:['Food'],art:'city',likes:[]},
+ nakamise:{n:'Nakamise-dori',c:'jp',city:'Tokyo',area:'Asakusa',type:'Shopping',tags:['Shopping','Culture'],art:'market',likes:[]},
+ ueno:{n:'Ueno Park',c:'jp',city:'Tokyo',area:'Taito',type:'Park',tags:['Alam'],art:'fuji',likes:[]},
+ gyeong:{n:'Gyeongbokgung',c:'kr',city:'Seoul',area:'Jongno',type:'Palace',tags:['Must-see','Culture'],art:'pagoda',likes:['D']},
+ namsan:{n:'N Seoul Tower',c:'kr',city:'Seoul',area:'Namsan',type:'View',tags:['Must-see','Alam'],art:'namsan',likes:['R']},
+ myeong:{n:'Myeongdong Street Food',c:'kr',city:'Seoul',area:'Jung-gu',type:'Street food',tags:['Food','Shopping'],art:'market',likes:['D','B','Y']},
+ lotte:{n:'Lotte World',c:'kr',city:'Seoul',area:'Songpa',type:'Theme park',tags:['Must-see'],art:'city',likes:['B','Y']}};
 
 /* ilustrasi vektor placeholder (bukan foto) */
 const ART=k=>{const sky=(a,b)=>`<defs><linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="200" fill="url(#g-${k})"/>`;
@@ -76,27 +76,27 @@ const ART=k=>{const sky=(a,b)=>`<defs><linearGradient id="g-${k}" x1="0" y1="0" 
 const art=(k,h,cls='')=>`<span class="art ${cls}" ${h?`style="height:${h}px"`:''}>${ART(k)}</span>`;
 
 /* ================= STATE ================= */
-const DAYNAME=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
-const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const DAYNAME=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const S0=()=>({
  stack:[{n:'home'}],me:'R',tid:'jpkr',tab:'plan',day:1,
  trips:{
-  jpkr:{id:'jpkr',name:'Trip Jepang–Korea',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,host:'R',co:['D'],
+  jpkr:{id:'jpkr',name:'Japan–Korea Trip',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,host:'R',co:['D'],
    hostMode:'tour',guests:[{k:'G',for:'B'}],
-   status:{D:[{a:5,text:'Lagi antre Senso-ji'},{a:95,text:'Lagi makan ramen'}],B:[{a:45,text:'Lagi ngopi di Nakamise'},{a:60,text:'Aku aman'}],S:[{a:240,text:'Lagi istirahat di hotel'}],R:[{a:25,text:'Kumpul di Kaminarimon jam 14.00 ya'}]},
-   updates:[{by:'B',text:'mengabari “Aku aman”',to:['G']}],
+   status:{D:[{a:5,text:'Queuing at Senso-ji'},{a:95,text:'Having ramen'}],B:[{a:45,text:'Having coffee at Nakamise'},{a:60,text:'I’m safe'}],S:[{a:240,text:'Resting at the hotel'}],R:[{a:25,text:'Let’s meet at Kaminarimon at 14.00'}]},
+   updates:[{by:'B',text:'reported “I’m safe”',to:['G']}],
    members:['R','D','B','S','Y'],pending:['Y'],
    share:{R:'live',D:'live',B:'live',S:'checkin',Y:'off'},
    esim:{R:'ok',D:'ok',B:'ok',S:'bought',Y:'none'},
-   days:{1:[{t:'08.00',n:'Tiba di Bandara Narita',s:'Semua anggota',i:'plane',addr:'Bandara Narita',place:true},{t:'11.30',n:'Check-in hotel',s:'Hotel Asakusa',i:'bed',spot:'Hotel Asakusa',place:true,demo:true},{t:'14.00',n:'Senso-ji',s:'Asakusa · usulan Dinda',i:'temple',bell:true,pl:'sensoji',spot:'Kaminarimon Gate',place:true,demo:true},{t:'19.00',n:'Makan malam bersama',s:'Shibuya',i:'food',addr:'Shibuya, Tokyo',place:true}],
-         5:[{t:'09.00',n:'Terbang ke Seoul',s:'Bandara Incheon (ICN)',i:'plane',addr:'Bandara Incheon (ICN)',place:true}]},
+   days:{1:[{t:'08.00',n:'Arrive at Narita Airport',s:'All members',i:'plane',addr:'Narita Airport',place:true},{t:'11.30',n:'Hotel check-in',s:'Asakusa Hotel',i:'bed',spot:'Asakusa Hotel',place:true,demo:true},{t:'14.00',n:'Senso-ji',s:'Asakusa · Dinda’s suggestion',i:'temple',bell:true,pl:'sensoji',spot:'Kaminarimon Gate',place:true,demo:true},{t:'19.00',n:'Dinner together',s:'Shibuya',i:'food',addr:'Shibuya, Tokyo',place:true}],
+         5:[{t:'09.00',n:'Fly to Seoul',s:'Incheon Airport (ICN)',i:'plane',addr:'Incheon Airport (ICN)',place:true}]},
    props:[{pl:'shibuyasky',by:'D',day:2},{pl:'lotte',by:'B',day:6}],
-   moments:[{by:'D',where:'Senso-ji, Asakusa · 14.20',art:'pagoda',text:'Akhirnya sampai! Antre omikuji dulu.',likes:4,cm:2},{by:'B',where:'Tokyo Tower · 19.05',art:'tower',text:'Lampunya menyala pas kita sampai.',likes:3,cm:1}],
-   important:[['bed','Hotel Asakusa','Check-in 20 Des · dibagikan Raka'],['plane','Bandara Narita (NRT)','Tiba 20 Des · Tokyo'],['route','Stasiun Tokyo','Stasiun utama kereta antarkota'],['plane','Bandara Incheon (ICN)','Lanjut ke Seoul · 24 Des']]}
+   moments:[{by:'D',where:'Senso-ji, Asakusa · 14.20',art:'pagoda',text:'Finally here! Queuing for omikuji first.',likes:4,cm:2},{by:'B',where:'Tokyo Tower · 19.05',art:'tower',text:'The lights came on just as we arrived.',likes:3,cm:1}],
+   important:[['bed','Asakusa Hotel','Check-in 20 Dec · shared by Raka'],['plane','Narita Airport (NRT)','Arrive 20 Dec · Tokyo'],['route','Tokyo Station','Main intercity train station'],['plane','Incheon Airport (ICN)','On to Seoul · 24 Dec']]}
  },
  order:['jpkr'],invite:'open',recapSg:false,
  likes:{},checkin:{},reminded:{},lost:false,
- form:{name:'Trip Jepang–Korea',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,mode:'tour'},
+ form:{name:'Japan–Korea Trip',countries:['jp','kr'],start:'2026-12-20',end:'2026-12-27',cover:0,mode:'tour'},
  who:{name:'Yoga',phone:'0812 0000 0000'},pick:null,
  buy:{for:'self',plan:'a10',e1:'',e2:'',agree:false},
  draft:null,find:null,ev:null,tw:null,shown:[],

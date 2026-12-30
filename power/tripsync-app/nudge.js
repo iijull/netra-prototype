@@ -19,28 +19,28 @@ const ngReady=st=>st==='ok'||st==='other';
 function esimNudge(t){
  if(!isHost()||t.id!=='jpkr')return '';
  const who=crew(t),sts=who.map(k=>[k,ngSt(t,k)]),ok=sts.filter(x=>ngReady(x[1])).length;
- if(S.ngHide)return `<button class="card row ng-off" data-act="ngShow"><span class="grow t-sub b">Kesiapan koneksi squad · ${ok} dari ${who.length} siap</span><span class="t-foot link">Tampilkan</span></button>`;
+ if(S.ngHide)return `<button class="card row ng-off" data-act="ngShow"><span class="grow t-sub b">Squad data readiness · ${ok} of ${who.length} ready</span><span class="t-foot link">Show</span></button>`;
  const row=([k,st])=>{const n=PEOPLE[k].n;
-  const lbl=st==='link'?'Link beli terkirim · menunggu '+n:(ESIM[st]||ESIM.none)[0];
-  const right=ngReady(st)?'<span class="pill ok">Siap</span>'
-   :st==='bought'||st==='gift'?(S.reminded[k]?'<button class="mini" disabled>Terkirim</button>':`<button class="mini" data-act="remind" data-id="${k}">Ingatkan</button>`)
-   :st==='link'?`<button class="mini" data-act="sheet" data-s="esim" data-id="${k}">Link terkirim</button>`
-   :k===S.me?'':`<button class="mini lime" data-act="sheet" data-s="esim" data-id="${k}">Bantu</button>`;
-  return `<div class="li ng-row">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${n}${k===S.me?' (kamu)':''}</span><span class="t-cap ${ngReady(st)?'cok':'c2'}">${lbl}</span></span>${right}</div>`;};
- return `<div class="card stack ng-card" style="gap:10px"><div class="row" style="gap:8px">${ib('sim',1)}<span class="grow"><span class="t-head" style="display:block">Kesiapan koneksi squad</span><span class="t-cap c2">${ok} dari ${who.length} sudah siap untuk trip ini</span></span><button class="link t-foot" data-act="ngHide">Sembunyikan</button></div>
+  const lbl=st==='link'?'Buy link sent · waiting '+n:(ESIM[st]||ESIM.none)[0];
+  const right=ngReady(st)?'<span class="pill ok">Ready</span>'
+   :st==='bought'||st==='gift'?(S.reminded[k]?'<button class="mini" disabled>Sent</button>':`<button class="mini" data-act="remind" data-id="${k}">Remind</button>`)
+   :st==='link'?`<button class="mini" data-act="sheet" data-s="esim" data-id="${k}">Link sent</button>`
+   :k===S.me?'':`<button class="mini lime" data-act="sheet" data-s="esim" data-id="${k}">Help</button>`;
+  return `<div class="li ng-row">${av(k,1)}<span class="grow"><span class="t-sub b" style="display:block">${n}${k===S.me?' (you)':''}</span><span class="t-cap ${ngReady(st)?'cok':'c2'}">${lbl}</span></span>${right}</div>`;};
+ return `<div class="card stack ng-card" style="gap:10px"><div class="row" style="gap:8px">${ib('sim',1)}<span class="grow"><span class="t-head" style="display:block">Squad data readiness</span><span class="t-cap c2">${ok} of ${who.length} ready for this trip</span></span><button class="link t-foot" data-act="ngHide">Hide</button></div>
  <div class="list">${sts.map(row).join('')}</div>
- <div class="t-cap c2">Status dari pembelian eSIM di NETRA dan jawaban anggota saat gabung. Kamu hanya melihat siap atau belum, bukan detail pembelian.</div></div>`;}
+ <div class="t-cap c2">Status comes from eSIM purchases on NETRA and members’ answers when joining. You only see ready or not, not purchase details.</div></div>`;}
 
 SH.esim=p=>{const k=p.id,n=PEOPLE[k].n,link=ngSt(T(),k)==='link';
- return {title:`Bantu ${n}`,sub:link?'Link beli sudah dikirim. Kamu masih bisa membelikan langsung.':`${n} belum menyiapkan koneksi untuk Jepang–Korea. Bisa jadi ${n} sudah punya cara lain; kamu yang memutuskan.`,body:`<div class="list">
- ${li('gift','Belikan sekarang','Jepang · Korea · Taiwan, 10 GB · 15 hari. Dikirim ke '+n+' sebagai hadiah',`data-act="ngBuy" data-id="${k}"`)}
- ${link?'':li('link','Kirim link beli ke '+n,n+' pilih dan bayar sendiri, paket sudah sama dengan squad',`data-act="ngLink" data-id="${k}"`)}
- ${li('bell','Ingatkan saja','Kirim pengingat lewat WhatsApp',`data-act="ngRemind" data-id="${k}"`)}</div>`};};
+ return {title:`Help ${n}`,sub:link?'Buy link sent. You can still buy it for them.':`${n} hasn’t set up data for Japan–Korea yet. ${n} may already have another way; it’s your call.`,body:`<div class="list">
+ ${li('gift','Buy it now','Japan · Korea · Taiwan, 10 GB · 15 days. Sent to '+n+' sebagai hadiah',`data-act="ngBuy" data-id="${k}"`)}
+ ${link?'':li('link','Send a buy link to '+n,n+' picks and pays, with the same plan as the squad',`data-act="ngLink" data-id="${k}"`)}
+ ${li('bell','Just remind them','Send a reminder on WhatsApp',`data-act="ngRemind" data-id="${k}"`)}</div>`};};
 
 const NG_A={
- ngBuy(d){closeSheet();try{parent.postMessage({type:'power-buy-for',who:d.id,name:PEOPLE[d.id].n},'*');}catch(e){}toast('Membuka alur hadiah eSIM untuk '+PEOPLE[d.id].n+'.');},
- ngLink(d){(S.ngL=S.ngL||{})[d.id]=true;if(d.id==='Y'){const p=ngPw();if(p&&p.yoga!=='paid')p.yoga='link';}try{parent.postMessage({type:'power-link',who:d.id},'*');}catch(e){}closeSheet();refresh();toast('Link beli dikirim ke '+PEOPLE[d.id].n+' lewat WhatsApp.');},
- ngRemind(d){closeSheet();toast('Pengingat dikirim ke '+PEOPLE[d.id].n+'.');},
+ ngBuy(d){closeSheet();try{parent.postMessage({type:'power-buy-for',who:d.id,name:PEOPLE[d.id].n},'*');}catch(e){}toast('Opening the eSIM gift flow for '+PEOPLE[d.id].n+'.');},
+ ngLink(d){(S.ngL=S.ngL||{})[d.id]=true;if(d.id==='Y'){const p=ngPw();if(p&&p.yoga!=='paid')p.yoga='link';}try{parent.postMessage({type:'power-link',who:d.id},'*');}catch(e){}closeSheet();refresh();toast('Buy link sent to '+PEOPLE[d.id].n+' on WhatsApp.');},
+ ngRemind(d){closeSheet();toast('Reminder sent to '+PEOPLE[d.id].n+'.');},
  ngHide(){S.ngHide=true;refresh();},
  ngShow(){S.ngHide=false;refresh();},
  connPick(d){S.conn=d.v;refresh();}

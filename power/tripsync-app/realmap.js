@@ -6,17 +6,17 @@
 const PLACES={
  'Kaminarimon Gate':[35.71096,139.79668],
  'Nakamise-dori':[35.7126,139.79665],
- 'Nakamise-dori utara':[35.7137,139.79668],
+ 'North Nakamise-dori':[35.7137,139.79668],
  'Jl. Kaminarimon':[35.7108,139.7952],
- 'Persimpangan Asakusa':[35.7104,139.7938],
- 'Stasiun Asakusa':[35.71043,139.79786],
+ 'Asakusa crossing':[35.7104,139.7938],
  'Asakusa Station':[35.71043,139.79786],
- 'Hotel Asakusa':[35.7089,139.7931],
- 'Stasiun Ueno':[35.71378,139.77741],
+ 'Asakusa Station':[35.71043,139.79786],
+ 'Asakusa Hotel':[35.7089,139.7931],
+ 'Ueno Station':[35.71378,139.77741],
  'Ueno Park':[35.7148,139.7742],
  'Senso-ji':[35.71476,139.79662],
- 'Pusat Informasi Wisata Asakusa':[35.70967,139.79679],
- 'Taman Sumida':[35.7123,139.8009],
+ 'Asakusa Tourist Information Center':[35.70967,139.79679],
+ 'Sumida Park':[35.7123,139.8009],
  'Tokyo Skytree':[35.71006,139.8107]
 };
 const RM={d:null,p:null,failed:false};
@@ -34,7 +34,7 @@ function rmTrail(t,k,ago){if(!ago||(t.cleared||{})[k])return null;const g=(HIST[
 /* tab Peta (host/peserta) */
 function rmTab(t,hk){const me=S.me,mem=joined(t).filter(k=>!remote(t,k)),pins=[],my=PLACES[WHERE[me]];
  mem.forEach(k=>{const m=modeOf(t,k);if(m==='off'&&k!==me)return;const ll=PLACES[WHERE[k]];if(!ll)return;
-  const tg=k===me?'Kamu':k===t.host?'Tour Leader':m==='live'?(my?rmFmt(rmDist(my,ll)):DIST[k]):(S.checkin[k]||'11.45');
+  const tg=k===me?'You':k===t.host?'Tour Leader':m==='live'?(my?rmFmt(rmDist(my,ll)):DIST[k]):(S.checkin[k]||'11.45');
   pins.push({k,ll,cls:(k===me?'me ':'')+(m==='checkin'&&k!==me?'old':''),html:`${stBubble(t,k)}${av(k)}<span class="tg">${tg}</span>`});});
  const kp=kumpul(t);
  const nv=rmNavState(t);
@@ -64,7 +64,7 @@ function rmRender(box){const d=RM.d;if(!d)return;
   LM.map=L.map(LM.el,{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,attributionControl:true}).setView(PLACES['Kaminarimon Gate'],16);
   LM.layer=L.layerGroup().addTo(LM.map);
   LM.map.on('click',e=>{if(RM.d&&RM.d.pickMode&&typeof mpPicked==='function')mpPicked([e.latlng.lat,e.latlng.lng]);});
-  LM.hint=document.createElement('div');LM.hint.className='rm-hint';LM.hint.textContent='Pakai dua jari untuk menggeser peta';LM.el.appendChild(LM.hint);
+  LM.hint=document.createElement('div');LM.hint.className='rm-hint';LM.hint.textContent='Use two fingers to move the map';LM.el.appendChild(LM.hint);
   let ht=null;LM.el.addEventListener('touchmove',e=>{if(e.touches.length===1){LM.hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>LM.hint.classList.remove('on'),1400);}},{passive:true});}
  if(LM.broken)return;
  box.classList.add('real');box.classList.toggle('picking',!!d.pickMode);
@@ -105,13 +105,13 @@ const RM_MOD={left:'kiri',right:'kanan','slight left':'kiri sedikit','slight rig
 const RM_ARR={left:'↰',right:'↱','slight left':'↖','slight right':'↗','sharp left':'↰','sharp right':'↱',straight:'↑',uturn:'↶'};
 const rmCompass=b=>['utara','timur laut','timur','tenggara','selatan','barat daya','barat','barat laut'][Math.round(((b%360)+360)%360/45)%8];
 function rmStep(s,dest){const m=s.maneuver||{},ty=m.type,md=m.modifier,nm=(s.name||'').trim();
- if(ty==='arrive')return {a:'⚑',t:'Tiba di '+dest,d:0};
- if(ty==='depart')return {a:'↑',t:'Mulai jalan ke arah '+rmCompass(m.bearing_after||0)+(nm?' di '+nm:''),d:s.distance};
- if(ty==='roundabout'||ty==='rotary')return {a:'↻',t:'Masuk bundaran'+(nm?', lanjut ke '+nm:''),d:s.distance};
- if(ty==='exit roundabout'||ty==='exit rotary')return {a:'↑',t:'Keluar dari bundaran'+(nm?' ke '+nm:''),d:s.distance};
- if(md==='straight'||ty==='continue'||ty==='new name')return {a:'↑',t:'Lanjut lurus'+(nm?' di '+nm:''),d:s.distance};
- if(md&&RM_MOD[md])return {a:RM_ARR[md]||'↑',t:(ty==='fork'?'Ambil jalur ':'Belok ')+RM_MOD[md]+(nm?' ke '+nm:''),d:s.distance};
- return {a:'↑',t:'Lanjut'+(nm?' di '+nm:''),d:s.distance};}
+ if(ty==='arrive')return {a:'⚑',t:'Arrive at '+dest,d:0};
+ if(ty==='depart')return {a:'↑',t:'Start walking toward '+rmCompass(m.bearing_after||0)+(nm?' onto '+nm:''),d:s.distance};
+ if(ty==='roundabout'||ty==='rotary')return {a:'↻',t:'Enter the roundabout'+(nm?', continue to '+nm:''),d:s.distance};
+ if(ty==='exit roundabout'||ty==='exit rotary')return {a:'↑',t:'Exit the roundabout'+(nm?' toward '+nm:''),d:s.distance};
+ if(md==='straight'||ty==='continue'||ty==='new name')return {a:'↑',t:'Continue straight'+(nm?' onto '+nm:''),d:s.distance};
+ if(md&&RM_MOD[md])return {a:RM_ARR[md]||'↑',t:(ty==='fork'?'Take the lane ':'Turn ')+RM_MOD[md]+(nm?' toward '+nm:''),d:s.distance};
+ return {a:'↑',t:'Continue'+(nm?' onto '+nm:''),d:s.distance};}
 
 function rmNavState(t){const nv=S.nav;if(!nv||nv.trip!==t.id||nv.me!==S.me||isGuest())return null;
  const from=PLACES[WHERE[S.me]];if(!from)return null;let to,name,meet=false;
@@ -131,18 +131,18 @@ function rmFetch(nv){if(RM.routes[nv.key]||RM.pend[nv.key])return;
 
 const rmMin=s=>Math.max(1,Math.round(s/60));
 function rmNavCard(t){const nv=rmNavState(t);if(!nv)return '';rmFetch(nv);const r=nv.route;
- const head=`<div class="row" style="gap:10px"><span class="navic">${ic(P.nav,'#fff',18)}</span><span class="grow"><span class="t-sub b" style="display:block">Ke ${esc(nv.name)}</span><span class="t-cap c2">${!r?'Mencari rute jalan kaki…':r.near?'Kamu sudah di lokasi ini':rmFmt(r.dist)+' · jalan kaki ± '+rmMin(r.dur)+' menit'}</span></span><button class="link t-foot" data-act="navOff">Selesai</button></div>`;
+ const head=`<div class="row" style="gap:10px"><span class="navic">${ic(P.nav,'#fff',18)}</span><span class="grow"><span class="t-sub b" style="display:block">To ${esc(nv.name)}</span><span class="t-cap c2">${!r?'Finding a walking route…':r.near?'You’re already there':rmFmt(r.dist)+' · about '+rmMin(r.dur)+' min'}</span></span><button class="link t-foot" data-act="navOff">Done</button></div>`;
  if(!r)return `<div class="card stack navcard">${head}<div class="skel"></div></div>`;
  if(r.near)return `<div class="card stack navcard">${head}</div>`;
  const st=r.steps||[],open=S.navOpen,shown=open?st:st.slice(0,2);
  const li=s=>`<div class="nst"><span class="nar">${s.a}</span><span class="grow t-body">${esc(s.t)}</span>${s.d?`<span class="t-cap c2">${rmFmt(s.d)}</span>`:''}</div>`;
  return `<div class="card stack navcard">${head}
-  ${r.fail?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Rute detail belum bisa dimuat. Garis lurus ditampilkan sebagai perkiraan.</div>`:''}
-  ${st.length?`<div class="nsteps">${shown.map(li).join('')}</div>${st.length>2?`<button class="link t-foot" data-act="navSteps">${open?'Ringkas':'Lihat semua langkah ('+st.length+')'}</button>`:''}`:''}
+  ${r.fail?`<div class="es-note" style="background:var(--warning-soft);color:var(--warning)">${ic(P.alert,'#b25e00',16)}Detailed route couldn’t load. The straight line is an estimate.</div>`:''}
+  ${st.length?`<div class="nsteps">${shown.map(li).join('')}</div>${st.length>2?`<button class="link t-foot" data-act="navSteps">${open?'Show less':'See all steps ('+st.length+')'}</button>`:''}`:''}
 </div>`;}
 
 const RM_A={
- navTo(d){const t=T();if(d.id==='meet'&&!kumpul(t)){toast('Belum ada tujuan. Tambahkan kegiatan di tab Rencana.');return;}
+ navTo(d){const t=T();if(d.id==='meet'&&!kumpul(t)){toast('No destination yet. Add an activity in the Plan tab.');return;}
   closeSheet();S.nav={to:d.id,me:S.me,trip:t.id};S.navOpen=false;S.tab='map';refresh();
   setTimeout(()=>{const e=document.querySelector('#app .page .map[data-rm]');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},80);},
  navOff(){S.nav=null;S.navOpen=false;refresh();},

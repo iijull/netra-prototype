@@ -3,16 +3,16 @@ import {
   TRAVEL_PLANS, INDONESIA_PLANS, PAYMENT_METHODS, VOUCHERS, voucherDiscount,
   INITIAL_ESIMS, INITIAL_NETRA_PROFILES, INITIAL_CART,
   TRANSACTIONS, NOTIFICATIONS, NETRA_CARD_FAQS, HOW_IT_WORKS_FAQS,
-} from './data.js?v=261230083429';
-import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230083429';
-import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230083429';
+} from './data.js?v=261230101058';
+import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230101058';
+import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230101058';
 import { ICONS } from './icons.js';
 // TripMix brand icon (Figma gis:search-map), inlined so the lens and pin can animate separately (see .tmx-* in styles.css)
 const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#354567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#0089D0"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
 const tripmixIcon = (h = 24) => `<svg class="tmx-icon" viewBox="0 0 22 24.0392" width="${Math.round(h * 22 / 24)}" height="${h}" aria-hidden="true" focusable="false">${TMX_INNER}</svg>`;
 
-import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry } from './tripsync.js?v=261230083429';
-import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230083429';
+import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry, isTripSyncScreen } from './tripsync.js?v=261230101058';
+import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230101058';
 
 // ============================================================================
 // APP STATE
@@ -62,19 +62,19 @@ const state = {
         stub: 'FREE',
         stubStyle: 'lime',
         title: 'eSIM Telkomsel Perdana 3GB, 30 Hr',
-        meta: 'Printed brochure voucher · Activate before 31 Oct 2026',
+        meta: 'Printed brochure voucher · Activate before 31 Jan 2027',
         isFreeEsim: true,
         esimNumber: '081234567890',
         data: '3GB',
         validity: '30 Days',
-        activateBefore: 'Oct 31, 2026',
+        activateBefore: 'Jan 31, 2027',
       },
     ],
   },
 
   // BC-20 Cari Destinasi (multi-select matching Figma)
   searchQuery: '',
-  selectedRegion: null, // null | 'Asia' | 'Eropa' | 'Timur Tengah'
+  selectedRegion: null, // null | 'Asia' | 'Europe' | 'Middle East'
   selectedCountries: ['jp', 'tw'],
 
   // Plans & Filters (12 Filters + 18 Sort matching Figma)
@@ -164,6 +164,10 @@ const state = {
   ncView: 'shop',
   ncQty: 1,
   ncBundleAdded: false,
+  shipping: null, // { name, phone, street, city, postal } for physical items
+  ncShipment: null,
+  tripBuy: null, // buying an eSIM for a TripSync trip: { tripName, forId, forName, days }
+  tripResume: null, // TripSync screen to resume after checkout
   ncProfiles: structuredClone(INITIAL_NETRA_PROFILES),
   ncSwitchingId: null,
 
@@ -365,9 +369,9 @@ function getDynamicPlansForSelection() {
 
 function generatePlans(sel) {
   const picked = sel.map((id) => getCountry(id));
-  const titleBase = picked.slice(0, 2).map((c) => c.idName).join(' · ') + (picked.length > 2 ? ` +${picked.length - 2}` : '');
+  const titleBase = picked.slice(0, 2).map((c) => c.name).join(' · ') + (picked.length > 2 ? ` +${picked.length - 2}` : '');
   const regionLabel = picked.slice(0, 2).map((c) => c.name).join(' · ') + (picked.length > 2 ? ` +${picked.length - 2}` : '');
-  const countryNames = picked.length <= 2 ? picked.map((c) => c.idName).join(', ') : `${picked.length} negara`;
+  const countryNames = picked.length <= 2 ? picked.map((c) => c.name).join(', ') : `${picked.length} countries`;
   const basePrice = Math.round(
     (picked.reduce((s, c) => s + (c.basePrice || 155000), 0) / picked.length + (picked.length > 1 ? 20000 : 0)) / 5000
   ) * 5000;
@@ -422,10 +426,10 @@ function generatePlans(sel) {
     },
     {
       id: `dyn-${sel.join('-')}-regional`,
-      title: `${primaryRegion} ${regionCount} negara`,
+      title: `${primaryRegion} ${regionCount} countries`,
       regionLabel: `${primaryRegion} ${regionCount} countries`,
       countries: sel.length >= 3 ? sel.slice(0, 3) : ALL_COUNTRIES.filter((c) => c.region === primaryRegion).slice(0, 3).map((c) => c.id),
-      countryNames: `${regionCount} negara`,
+      countryNames: `${regionCount} countries`,
       countryCount: regionCount,
       quotaGB: 10,
       quotaLabel: '10 GB',
@@ -433,8 +437,8 @@ function generatePlans(sel) {
       priceIDR: basePrice + 55000,
       network: '4G/5G',
       networkDetail: '4G / 5G',
-      operators: 'Berbeda di setiap negara',
-      operatorCount: `${regionCount} negara`,
+      operators: 'Varies by country',
+      operatorCount: `${regionCount} countries`,
       hotspot: true,
       topup: true,
       badge: 'Regional',
@@ -464,7 +468,7 @@ function generatePlans(sel) {
     },
     {
       id: `dyn-${sel.join('-')}-5gb`,
-      title: `${titleBase} Hemat`,
+      title: `${titleBase} Saver`,
       regionLabel,
       countries: sel,
       countryNames,
@@ -622,6 +626,53 @@ function renderVoucherTicket(v, mode, opts = {}) {
           : '<span class="badge badge--success">Used</span>'}
       </div>
     </div>`;
+}
+
+function cardLines() {
+  return state.cart.filter((i) => i.selected && i.type === 'Netra Card');
+}
+function needsShipping() {
+  return state.checkoutMode === 'netra-card' || (state.checkoutMode === 'cart' && cardLines().length > 0);
+}
+function orderHasEsim() {
+  if (state.checkoutMode === 'netra-card') return state.ncBundleAdded;
+  if (state.checkoutMode !== 'cart') return true;
+  return state.cart.some((i) => i.selected && (i.type !== 'Netra Card' || i.key === 'netra-card|bundle'));
+}
+
+/* demo "today" is Sun 20 Dec 2026 (day 1 of the Japan–Korea trip) */
+function demoUntil(days) {
+  const d = new Date(2026, 11, 20 + days);
+  return `${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]} ${d.getFullYear()}`;
+}
+
+/* typo domain email yang sering kejadian: disarankan, tidak memblokir */
+const MAIL_TYPOS = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com' };
+function emailSuggestion(value) {
+  const m = String(value || '').trim().toLowerCase().match(/^([^@\s]+)@([^@\s]+)$/);
+  if (!m) return '';
+  const fixed = MAIL_TYPOS[m[2]] || m[2].replace(/\.(con|cmo|ocm|comm|vom|xom|cpm)$/, '.com');
+  return fixed === m[2] ? '' : `${m[1]}@${fixed}`;
+}
+function mailHint(value, inputId) {
+  const s = emailSuggestion(value);
+  return s ? `Did you mean <strong>${escapeHtml(s)}</strong>? <button type="button" class="link-btn" data-action="fix-email" data-input="${inputId}" data-value="${escapeHtml(s)}">Use it</button>` : '';
+}
+function showMailHint(input) {
+  const box = document.querySelector(`[data-mail-hint="${input.id}"]`);
+  if (box) box.innerHTML = mailHint(input.value, input.id);
+  return emailSuggestion(input.value);
+}
+/* peringatkan sekali; tekan tombol lagi berarti emailnya memang itu */
+const mailAccepted = new Set();
+function mailNeedsCheck(input) {
+  const value = input.value.trim().toLowerCase();
+  if (!showMailHint(input) || mailAccepted.has(value)) return false;
+  mailAccepted.add(value);
+  input.focus();
+  input.scrollIntoView({ block: 'center' });
+  showToast('Check the email address. Press again to keep it.');
+  return true;
 }
 
 function getCheckoutSummary() {
@@ -955,6 +1006,8 @@ function navigate(screen, params = {}, direction = 'forward') {
   if (top) top.scroll = viewport.scrollTop;
   const origin = direction === 'forward' ? takeOrigin() : null;
   if (direction === 'tab' || direction === 'reset') {
+    state.tripBuy = null;
+    state.tripResume = null;
     state.stack = [{ screen, params }];
   } else {
     state.stack.push({ screen, params, origin });
@@ -1474,11 +1527,11 @@ function renderSearch() {
 
   const regionGroups = [
     { name: 'Asia', color: '#f05136' },
-    { name: 'Eropa', color: '#3b5bdb' },
-    { name: 'Timur Tengah', color: '#e8960c' },
-    { name: 'Amerika', color: '#0e8a45' },
-    { name: 'Oseania', color: '#0089d0' },
-    { name: 'Afrika', color: '#7c3aed' },
+    { name: 'Europe', color: '#3b5bdb' },
+    { name: 'Middle East', color: '#e8960c' },
+    { name: 'Americas', color: '#0e8a45' },
+    { name: 'Oceania', color: '#0089d0' },
+    { name: 'Africa', color: '#7c3aed' },
   ];
 
   const filteredCountries = ALL_COUNTRIES.filter((c) => {
@@ -1499,7 +1552,7 @@ function renderSearch() {
   return `
     <div class="nav-bar">
       <button type="button" class="icon-btn" aria-label="Back" data-action="back">${ICONS.chevronLeft}</button>
-      <div class="nav-title">Cari Destinasi</div>
+      <div class="nav-title">Find a destination</div>
       <div class="nav-spacer"></div>
     </div>
 
@@ -1508,7 +1561,7 @@ function renderSearch() {
         <input
           type="search"
           id="dest-search-input"
-          placeholder="Cari negara atau kawasan"
+          placeholder="Search country or region"
           value="${escapeHtml(state.searchQuery)}"
           autocomplete="off"
         >
@@ -1522,16 +1575,16 @@ function renderSearch() {
             const active = sel.includes(d.id);
             return `
               <button type="button" class="pop-tile ${active ? 'is-selected' : ''}" data-action="toggle-dest-country" data-id="${d.id}">
-                <img src="${d.flag}" alt="${d.idName}" width="36" height="36">
-                <span>${d.idName}</span>
+                <img src="${d.flag}" alt="${d.name}" width="36" height="36">
+                <span>${d.name}</span>
               </button>
             `;
           }).join('')}
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <span class="overline">JELAJAHI KAWASAN</span>
-          ${activeRegion ? `<button type="button" class="link-btn" style="font-size:12.5px" data-action="clear-region-filter">Lihat semua</button>` : ''}
+          <span class="overline">EXPLORE BY REGION</span>
+          ${activeRegion ? `<button type="button" class="link-btn" style="font-size:12.5px" data-action="clear-region-filter">See all</button>` : ''}
         </div>
         <div class="region-carousel">
           ${REGIONS.map((r) => {
@@ -1544,7 +1597,7 @@ function renderSearch() {
                 <strong>${r.name}</strong>
                 <div class="region-meta">
                   <span class="mini-flags">${r.flags.map((f) => `<img src="${f}" alt="">`).join('')}</span>
-                  <span>${r.count} negara</span>
+                  <span>${r.count} countries</span>
                 </div>
               </button>
             `;
@@ -1553,8 +1606,8 @@ function renderSearch() {
       ` : ''}
 
       <div id="country-list-anchor" style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
-        <span class="overline">${q ? `HASIL PENCARIAN · ${filteredCountries.length}` : activeRegion ? `KAWASAN ${activeRegion.toUpperCase()} · ${filteredCountries.length}` : `SEMUA NEGARA · ${filteredCountries.length}`}</span>
-        <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary)">Pilih satu atau beberapa</span>
+        <span class="overline">${q ? `SEARCH RESULTS · ${filteredCountries.length}` : activeRegion ? `${activeRegion.toUpperCase()} · ${filteredCountries.length}` : `ALL COUNTRIES · ${filteredCountries.length}`}</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary)">Pick one or more</span>
       </div>
 
       ${visibleGroups.length > 0 ? visibleGroups.map((grp) => `
@@ -1567,8 +1620,8 @@ function renderSearch() {
             const checked = sel.includes(c.id);
             return `
               <button type="button" class="list-row" data-action="toggle-dest-country" data-id="${c.id}">
-                <img src="${c.flag}" alt="${c.idName}" width="32" height="32" style="border-radius:50%;box-shadow:0 1px 4px rgba(10,26,60,.12)">
-                <span class="row-text"><strong>${c.idName}</strong></span>
+                <img src="${c.flag}" alt="${c.name}" width="32" height="32" style="border-radius:50%;box-shadow:0 1px 4px rgba(10,26,60,.12)">
+                <span class="row-text"><strong>${c.name}</strong></span>
                 <span class="circle-check ${checked ? 'is-checked' : ''}">${ICONS.check}</span>
               </button>
             `;
@@ -1577,9 +1630,9 @@ function renderSearch() {
       `).join('') : `
         <div class="card" style="text-align:center;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:10px">
           <span style="width:52px;height:52px;border-radius:16px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center">${ICONS.globe}</span>
-          <h3 style="font-size:17px;font-weight:800">Tidak ditemukan hasil untuk “${escapeHtml(state.searchQuery)}”</h3>
-          <p style="font-size:14px;color:var(--text-secondary)">Mau ke beberapa negara sekaligus? Rakit paket sendiri dengan TripMix.</p>
-          <button type="button" class="btn btn--primary btn--sm" data-action="go" data-target="tripmix"><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center">${tripmixIcon(17)}</span> Buka TripMix</button>
+          <h3 style="font-size:17px;font-weight:800">No results for “${escapeHtml(state.searchQuery)}”</h3>
+          <p style="font-size:14px;color:var(--text-secondary)">Visiting several countries? Build your own plan with TripMix.</p>
+          <button type="button" class="btn btn--primary btn--sm" data-action="go" data-target="tripmix"><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center">${tripmixIcon(17)}</span> Open TripMix</button>
         </div>
       `}
     </div>
@@ -1593,15 +1646,15 @@ function renderSearch() {
             return `
               <span class="selected-country-chip">
                 <img src="${c.flag}" alt="">
-                <span>${c.idName}</span>
-                <button type="button" class="chip-x" aria-label="Hapus ${c.idName}" data-action="toggle-dest-country" data-id="${id}">${ICONS.x}</button>
+                <span>${c.name}</span>
+                <button type="button" class="chip-x" aria-label="Remove ${c.name}" data-action="toggle-dest-country" data-id="${id}">${ICONS.x}</button>
               </span>
             `;
           }).join('')}
         </div>
       ` : ''}
       <button type="button" class="btn btn--primary btn--full" ${sel.length ? '' : 'disabled'} data-action="go" data-target="plans">
-        ${sel.length ? `Lihat paket untuk ${sel.length} negara` : 'Pilih minimal 1 negara'}
+        ${sel.length ? `See plans for ${plural(sel.length, 'country', 'countries')}` : 'Pick at least 1 country'}
       </button>
     </div>
   `;
@@ -1628,8 +1681,8 @@ function renderPlans() {
   };
 
   const titleLabel = state.selectedCountries.length
-    ? state.selectedCountries.slice(0, 2).map((id) => getCountry(id).idName).join(' + ') + (state.selectedCountries.length > 2 ? ` +${state.selectedCountries.length - 2}` : '')
-    : 'Jepang + Taiwan';
+    ? state.selectedCountries.slice(0, 2).map((id) => getCountry(id).name).join(' + ') + (state.selectedCountries.length > 2 ? ` +${state.selectedCountries.length - 2}` : '')
+    : 'Japan + Taiwan';
 
   const exactIds = getExactPlanIds();
   const minePlans = list.filter((p) => exactIds.has(p.id));
@@ -1658,7 +1711,7 @@ function renderPlans() {
         <div class="plan-card-main">
           <div class="plan-quota">
             <strong>${p.quotaLabel}</strong>
-            <span>${p.days} hari</span>
+            <span>${plural(p.days, 'day')}</span>
           </div>
           <span class="plan-price">${formatPrice(p.priceIDR)}</span>
         </div>
@@ -1670,9 +1723,9 @@ function renderPlans() {
         ${!state.compareMode ? `
           <div class="plan-card-footer">
             <button type="button" class="link-btn" data-action="open-plan" data-plan-id="${p.id}">
-              Lihat detail ${ICONS.chevronRight}
+              View details ${ICONS.chevronRight}
             </button>
-            ${p.countryCount > 2 ? `<button type="button" class="link-btn" style="font-size:12.5px;color:var(--text-secondary)" data-action="open-countries-sheet" data-plan-id="${p.id}">Lihat ${p.countryCount} negara</button>` : ''}
+            ${p.countryCount > 2 ? `<button type="button" class="link-btn" style="font-size:12.5px;color:var(--text-secondary)" data-action="open-countries-sheet" data-plan-id="${p.id}">See ${p.countryCount} countries</button>` : ''}
           </div>
         ` : ''}
       </div>
@@ -1687,9 +1740,10 @@ function renderPlans() {
     </div>
 
     <div class="screen-body screen-body--with-cta">
+      ${renderTripBuyNote()}
       ${!state.compareMode ? `
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:14px;color:var(--text-secondary)">${list.length} paket untuk pilihan negara</span>
+          <span style="font-size:14px;color:var(--text-secondary)">${plural(list.length, 'plan')} for your destinations</span>
           <button type="button" class="filter-pill" style="height:34px;padding:0 12px" data-action="open-sheet" data-sheet="currency">
             ${state.currency} ${ICONS.chevronDown}
           </button>
@@ -1711,10 +1765,10 @@ function renderPlans() {
         <div class="compare-dark-banner">
           <span class="compare-dark-icon">${ICONS.scale}</span>
           <div style="flex:1;min-width:0">
-            <strong style="display:block;font-size:14.5px;font-weight:800">Pilih 2 paket untuk dibandingkan</strong>
-            <small style="display:block;font-size:12.5px;opacity:.75">Ketuk kartu paket · ${pickedPlans.length}/2 dipilih</small>
+            <strong style="display:block;font-size:14.5px;font-weight:800">Pick 2 plans to compare</strong>
+            <small style="display:block;font-size:12.5px;opacity:.75">Tap a plan card · ${pickedPlans.length}/2 picked</small>
           </div>
-          <button type="button" class="compare-cancel-btn" data-action="toggle-compare-mode">Batal</button>
+          <button type="button" class="compare-cancel-btn" data-action="toggle-compare-mode">Cancel</button>
         </div>
       ` : ''}
 
@@ -1724,22 +1778,22 @@ function renderPlans() {
         </button>
       </div>
 
-      ${minePlans.length ? `<div class="overline">PAKET ${escapeHtml(titleLabel.toUpperCase())}</div>` : ''}
+      ${minePlans.length ? `<div class="overline">${escapeHtml(titleLabel.toUpperCase())} PLANS</div>` : ''}
       ${twinPlans.length > 1 && !state.compareMode ? `
           <div class="twin-banner">
             <span style="color:var(--brand-primary-strong);flex-shrink:0">${ICONS.scale}</span>
             <div style="flex:1;min-width:0">
-              <strong style="display:block;font-size:15px;font-weight:800">Ada ${twinPlans.length} paket 10 GB · 15 hari</strong>
-              <small style="display:block;font-size:12.5px;color:var(--text-secondary)">Diurutkan dari yang termurah.</small>
-              <button type="button" class="link-btn" style="font-size:12.5px;margin-top:2px" data-action="open-sheet" data-sheet="compare">Mengapa harganya berbeda?</button>
+              <strong style="display:block;font-size:15px;font-weight:800">${twinPlans.length} plans with 10 GB · 15 days</strong>
+              <small style="display:block;font-size:12.5px;color:var(--text-secondary)">Sorted from the lowest price.</small>
+              <button type="button" class="link-btn" style="font-size:12.5px;margin-top:2px" data-action="open-sheet" data-sheet="compare">Why are the prices different?</button>
             </div>
-            <button type="button" class="btn btn--primary btn--xs" data-action="toggle-compare-mode">Bandingkan</button>
+            <button type="button" class="btn btn--primary btn--xs" data-action="toggle-compare-mode">Compare</button>
           </div>
       ` : ''}
       ${minePlans.map(renderPlanRow).join('')}
 
       ${widerPlans.length && !state.compareMode ? `
-        <div class="overline" style="margin-top:4px">${oneCountry ? 'SEKALIAN KE NEGARA LAIN' : 'CAKUPAN LEBIH LUAS'}</div>
+        <div class="overline" style="margin-top:4px">${oneCountry ? 'ADD MORE COUNTRIES' : 'WIDER COVERAGE'}</div>
         ${widerPlans.map(renderPlanRow).join('')}
       ` : ''}
     </div>
@@ -1749,8 +1803,8 @@ function renderPlans() {
         <button type="button" class="tripmix-floating-card" data-action="go" data-target="tripmix">
           <span style="width:44px;height:44px;border-radius:14px;background:var(--brand-primary-soft);display:grid;place-items:center;flex-shrink:0">${tripmixIcon(26)}</span>
           <span style="flex:1;min-width:0">
-            <strong style="display:block;font-size:15px;font-weight:900;color:var(--text-ink)">Buat paket datamu sendiri</strong>
-            <small style="display:block;font-size:12.5px;color:var(--text-secondary)">Dengan TripMix, atur negara, kuota, dan durasi sesukamu.</small>
+            <strong style="display:block;font-size:15px;font-weight:900;color:var(--text-ink)">Build your own data plan</strong>
+            <small style="display:block;font-size:12.5px;color:var(--text-secondary)">With TripMix, choose countries, data and days.</small>
           </span>
           <span style="color:var(--brand-primary-strong);display:grid;flex-shrink:0">${ICONS.chevronRight}</span>
         </button>
@@ -1760,14 +1814,14 @@ function renderPlans() {
     ${state.compareMode ? `
       <div class="sticky-cta compare-tray">
         <div class="compare-tray-head">
-          <strong>Bandingkan paket</strong>
-          <span class="${pickedPlans.length === 2 ? 'is-ready' : ''}">${pickedPlans.length}/2 dipilih</span>
+          <strong>Compare plans</strong>
+          <span class="${pickedPlans.length === 2 ? 'is-ready' : ''}">${pickedPlans.length}/2 picked</span>
         </div>
         <div class="compare-slots">
           ${[0, 1].map((idx) => {
             const sp = pickedPlans[idx];
             if (!sp) {
-              return `<div class="compare-slot-empty">+ Pilih ${pickedPlans.length === 0 && idx === 0 ? 'paket 1' : '1 paket lagi'}</div>`;
+              return `<div class="compare-slot-empty">+ Add ${pickedPlans.length === 0 && idx === 0 ? 'plan 1' : '1 more plan'}</div>`;
             }
             return `
               <div class="compare-slot-chip">
@@ -1776,18 +1830,18 @@ function renderPlans() {
                   <strong>${escapeHtml(sp.title)}</strong>
                   <small>${formatPrice(sp.priceIDR)}</small>
                 </span>
-                <button type="button" class="slot-x" aria-label="Hapus ${escapeHtml(sp.title)}" data-action="toggle-compare-id" data-plan-id="${sp.id}">${ICONS.x}</button>
+                <button type="button" class="slot-x" aria-label="Remove ${escapeHtml(sp.title)}" data-action="toggle-compare-id" data-plan-id="${sp.id}">${ICONS.x}</button>
               </div>
             `;
           }).join('')}
         </div>
         ${pickedPlans.length === 2 ? `
           <button type="button" class="btn btn--primary btn--full" data-action="open-sheet" data-sheet="compare">
-            Bandingkan 2 paket
+            Compare 2 plans
           </button>
         ` : `
           <button type="button" class="btn btn--soft-disabled btn--full" disabled>
-            Pilih ${2 - pickedPlans.length} paket lagi
+            Pick ${2 - pickedPlans.length} more
           </button>
         `}
       </div>
@@ -1798,6 +1852,19 @@ function renderPlans() {
 // ============================================================================
 // 04 · PLAN DETAILS
 // ============================================================================
+function renderTripBuyNote() {
+  const t = state.tripBuy;
+  if (!t) return '';
+  return `
+    <div style="display:flex;align-items:center;gap:10px;background:var(--brand-primary-soft);border-radius:16px;padding:12px 14px">
+      <span style="display:grid;color:var(--brand-primary-strong);flex-shrink:0">${t.forName ? ICONS.gift : ICONS.compass}</span>
+      <div style="min-width:0">
+        <strong style="display:block;font-size:14px;font-weight:800">${t.forName ? `Gift for ${escapeHtml(t.forName)}` : 'eSIM for your trip'}</strong>
+        <small style="font-size:12.5px;color:var(--text-secondary)">${escapeHtml(t.tripName)} · ${plural(t.days, 'day')}</small>
+      </div>
+    </div>`;
+}
+
 function renderPlanDetail() {
   const p = getPlan();
   return `
@@ -1831,8 +1898,8 @@ function renderPlanDetail() {
       <button type="button" style="background:var(--status-success-soft);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;width:100%" data-action="go" data-target="phone-check">
         <span style="width:38px;height:38px;border-radius:19px;background:var(--status-success);color:#fff;display:grid;place-items:center;flex-shrink:0">${ICONS.phone}</span>
         <div>
-          <strong style="display:block;font-size:14.5px;font-weight:800;color:var(--text-ink)">Bisa dipakai di HP kamu</strong>
-          <small style="font-size:13px;color:var(--text-secondary)">HP kamu mendukung eSIM. Siap dipakai.</small>
+          <strong style="display:block;font-size:14.5px;font-weight:800;color:var(--text-ink)">Works on your phone</strong>
+          <small style="font-size:13px;color:var(--text-secondary)">Your phone supports eSIM.</small>
         </div>
       </button>
 
@@ -1862,17 +1929,18 @@ function renderPlanDetail() {
     </div>
 
     <div class="sticky-cta">
-      <div class="sticky-cta-row">
-        <div class="cta-price-col">
-          <small>Total</small>
-          <strong>${formatPrice(p.priceIDR)}</strong>
-        </div>
-        <button type="button" class="btn btn--secondary btn--sm" data-action="add-plan-to-cart">Add to cart</button>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 2px">
+        <small style="font-size:13px;font-weight:700;color:var(--text-secondary)">Total</small>
+        <strong style="font-size:20px;font-weight:900;color:var(--text-ink)">${formatPrice(p.priceIDR)}</strong>
       </div>
-      <div class="active-esim-actions">
-        <button type="button" class="btn btn--secondary" data-action="gift-plan">${ICONS.gift} Send as a gift</button>
-        <button type="button" class="btn btn--primary" data-action="buy-plan-now">Buy now</button>
-      </div>
+      ${state.tripBuy ? (state.tripBuy.forName
+        ? `<button type="button" class="btn btn--primary btn--full" data-action="gift-plan">${ICONS.gift} Send to ${escapeHtml(state.tripBuy.forName)}</button>`
+        : '<button type="button" class="btn btn--primary btn--full" data-action="buy-plan-now">Buy now</button>') : `
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn--secondary" style="flex:1 1 0;min-width:0;padding:0 8px;font-size:15px;white-space:nowrap" data-action="gift-plan">${ICONS.gift} Send as a gift</button>
+        <button type="button" class="btn btn--primary" style="flex:1 1 0;min-width:0;padding:0 8px;font-size:15px" data-action="buy-plan-now">Buy now</button>
+        <button type="button" class="btn btn--secondary" style="flex:none;width:54px;padding:0" data-action="add-plan-to-cart" aria-label="Add to cart" title="Add to cart">${ICONS.bag}</button>
+      </div>`}
     </div>
   `;
 }
@@ -1911,6 +1979,7 @@ function renderGiftDetails() {
             <label for="gift-email-${i}">Email</label>
             <input id="gift-email-${i}" type="email" class="input-box" data-gift-field="email" data-index="${i}" required value="${escapeHtml(r.email)}" placeholder="name@email.com">
             <span class="field-error">Enter a valid email that isn’t already on this list.</span>
+            <span class="mail-hint" data-mail-hint="gift-email-${i}">${mailHint(r.email, `gift-email-${i}`)}</span>
           </div>
           ${r.labelOpen || r.label ? `
             <div class="field-group">
@@ -2045,6 +2114,23 @@ function renderCheckout() {
         </button>
       `}
 
+      ${needsShipping() ? `
+        <h2 style="font-size:17px;font-weight:800">Ship to</h2>
+        <button type="button" class="card card--interactive" style="display:flex;align-items:center;gap:12px;text-align:left" data-action="open-sheet" data-sheet="shipping">
+          <span style="width:40px;height:40px;border-radius:12px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center;flex-shrink:0">${ICONS.truck}</span>
+          <span style="flex:1;min-width:0">
+            ${state.shipping ? `
+              <strong style="display:block;font-size:15px;font-weight:800">${escapeHtml(state.shipping.name)} · ${escapeHtml(state.shipping.phone)}</strong>
+              <small style="display:block;font-size:13px;color:var(--text-secondary)">${escapeHtml(state.shipping.street)}, ${escapeHtml(state.shipping.city)} ${escapeHtml(state.shipping.postal)}</small>
+            ` : `
+              <strong style="display:block;font-size:15px;font-weight:800">Add shipping address</strong>
+              <small style="display:block;font-size:13px;color:var(--text-secondary)">Needed to send your Netra Card</small>
+            `}
+          </span>
+          <span class="link-btn">${state.shipping ? 'Change' : 'Add'}</span>
+        </button>
+      ` : ''}
+
       <h2 style="font-size:17px;font-weight:800">Pay with</h2>
       <button type="button" class="card card--interactive" style="display:flex;align-items:center;gap:12px;text-align:left" data-action="open-sheet" data-sheet="payment-method">
         <div class="pay-logo-box">${pm.logo ? `<img src="${pm.logo}" alt="${pm.name}">` : ICONS.card}</div>
@@ -2064,7 +2150,7 @@ function renderCheckout() {
       </div>
 
       <p style="padding:0 4px;text-align:center;font-size:13px;line-height:1.45;color:var(--text-secondary)">
-        By paying, you agree to the <strong style="color:var(--brand-primary-strong)">Terms of Service</strong>. eSIMs can’t be refunded once installed.
+        By paying, you agree to the <strong style="color:var(--brand-primary-strong)">Terms of Service</strong>.${orderHasEsim() ? ' eSIMs can’t be refunded once installed.' : ''}
       </p>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--text-secondary)">
@@ -2218,7 +2304,7 @@ function renderPayment() {
       <div class="countdown-card">
         <span style="display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--brand-primary-strong)">${ICONS.clock} Pay within</span>
         <div class="countdown-digits" id="live-countdown">${formatHMS(state.countdownSec)}</div>
-        <small style="font-size:13px;color:var(--text-secondary)">Before Tue, 22 Dec · 11:59 WIB</small>
+        <small style="font-size:13px;color:var(--text-secondary)">Before Mon, 21 Dec · 13:29 WIB</small>
       </div>
 
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
@@ -2309,7 +2395,7 @@ function renderSuccess() {
           : isTopup ? (order.topupFor
             ? `Extra data added to ${escapeHtml(order.topupFor.who)}’s eSIM${order.topupFor.tag ? ` (${escapeHtml(order.topupFor.tag)})` : ''}. Nothing to install.`
             : `Extra data has been added directly to your active eSIM — no reinstall needed.`)
-          : isCard ? `Your Netra Card adapter is being packed and will ship via JNE.`
+          : isCard ? `We’re packing it now. It arrives in 2–3 days with JNE.`
           : `Your ${escapeHtml(order.title)} eSIM is ready. Install it now while you are on Wi-Fi.`
       }</p>
     </div>
@@ -2319,6 +2405,11 @@ function renderSuccess() {
         <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install now</button>
         <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:-6px">About 1 minute · use Wi-Fi</p>
         ${order.mode === 'tripmix' ? renderTripHandoff(ICONS, state.tripmix) : ''}
+        ${order.trip ? `<button type="button" class="btn btn--secondary btn--full" data-action="back-to-trip">Back to ${escapeHtml(order.trip)}</button>` : ''}
+      ` : order.trip ? `
+        <button type="button" class="btn btn--primary btn--full" data-action="back-to-trip">Back to ${escapeHtml(order.trip)}</button>
+      ` : isCard ? `
+        <button type="button" class="btn btn--primary btn--full" data-action="track-nc-order">Track order</button>
       ` : `
         <button type="button" class="btn btn--primary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
       `}
@@ -2340,12 +2431,21 @@ function renderSuccess() {
       ` : ''}
 
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
-        <strong style="font-size:16px;font-weight:800">${isGift || order.topupFor ? 'Your order' : 'Before you fly'}</strong>
+        <strong style="font-size:16px;font-weight:800">${isGift || order.topupFor || isCard ? 'Your order' : 'Before you fly'}</strong>
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--status-success);color:#fff;display:grid;place-items:center;flex-shrink:0">${ICONS.check}</span>
-          <div><h4>Bought ${escapeHtml(order.spec)}</h4><p>Order ${order.id} · ${formatPrice(order.total)}</p></div>
+          <div><h4>${isCard ? `Paid · ${escapeHtml(order.title)}` : `Bought ${escapeHtml(order.spec)}`}</h4><p>Order ${order.id} · ${formatPrice(order.total)}</p></div>
         </div>
-        ${isGift || order.topupFor ? '' : `
+        ${isCard ? `
+        <div class="step-row">
+          <span style="width:32px;height:32px;border-radius:16px;background:var(--surface-bg);color:var(--text-ink);display:grid;place-items:center;flex-shrink:0">${ICONS.truck}</span>
+          <div><h4>Ships with JNE Regular</h4><p>${order.shipping ? escapeHtml(`${order.shipping.name}, ${order.shipping.street}, ${order.shipping.city} ${order.shipping.postal}`) : '2–3 days'}</p></div>
+        </div>
+        <div class="step-row">
+          <span style="width:32px;height:32px;border-radius:16px;background:var(--surface-bg);color:var(--text-ink);display:grid;place-items:center;flex-shrink:0">${ICONS.sim}</span>
+          <div><h4>When it arrives</h4><p>Put it in your Android phone, then add eSIMs from the Netra Card tab.</p></div>
+        </div>
+        ` : isGift || order.topupFor ? '' : `
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--surface-bg);color:var(--text-ink);display:grid;place-items:center;flex-shrink:0">${ICONS.wifi}</span>
           <div><h4>Install it on Wi-Fi</h4><p>Do it today, it takes a minute</p></div>
@@ -2388,19 +2488,19 @@ function renderInstall() {
         </div>
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--status-success-soft);color:var(--status-success);display:grid;place-items:center;flex-shrink:0">${ICONS.check}</span>
-          <div><h4>HP mendukung eSIM</h4><p>Pasang langsung dari app, atau pakai QR / kode manual.</p></div>
+          <div><h4>Phone supports eSIM</h4><p>Install from the app, or use a QR or manual code.</p></div>
         </div>
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center;flex-shrink:0">${ICONS.plane}</span>
           <div><h4>Install now, use later</h4><p>Your ${esim.daysTotal} days start when it first connects, not today.</p></div>
         </div>
       </div>
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.45">Sekitar 1 menit. HP kamu akan menanyakan beberapa pengaturan, kami pandu pilihannya.</p>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.45">About 1 minute. Your phone asks a few questions and we tell you what to pick.</p>
     </div>
 
     <div class="sticky-cta">
-      <button type="button" class="btn btn--primary btn--full" data-action="start-ios-install">Pasang sekarang</button>
-      <button type="button" class="btn btn--secondary btn--full" data-action="open-sheet" data-sheet="install-qr">Pakai QR code</button>
+      <button type="button" class="btn btn--primary btn--full" data-action="start-ios-install">Install now</button>
+      <button type="button" class="btn btn--secondary btn--full" data-action="open-sheet" data-sheet="install-qr">Use a QR code</button>
       <button type="button" class="link-btn" style="justify-content:center" data-action="open-sheet" data-sheet="install-manual">Install manually</button>
     </div>
   `;
@@ -2836,11 +2936,21 @@ function renderMyEsim() {
           ${labelBadge(DINDA_GIFT.label, DINDA_GIFT.color)}
           <p style="font-size:13.5px;color:var(--text-secondary)">Japan · Taiwan 10 GB · 15 days · dinda@email.com</p>
           <div style="background:var(--brand-lime-soft);border-radius:12px;padding:10px 12px;font-size:13px">
-            <strong>Dinda replied:</strong> “Makasih banyak ya Raka! Langsung nyala pas mendarat 🙌”
+            <strong>Dinda replied:</strong> “Thanks so much, Raka! It connected as soon as I landed 🙌”
           </div>
           <button type="button" class="btn btn--lime btn--sm btn--full" data-action="sent-topup" data-id="dinda">+ Top up</button>
         </div>
       ` : `
+        ${state.ncShipment ? `
+          <div class="card" style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong style="font-size:16px">Netra Card × ${state.ncShipment.qty}</strong>
+              <span class="badge badge--blue">${ICONS.truck} On its way</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary)">Order ${state.ncShipment.id} · JNE Regular · arrives in 2–3 days</p>
+            <p style="font-size:13.5px;color:var(--text-secondary)">To ${escapeHtml(state.ncShipment.name)}, ${escapeHtml(state.ncShipment.city)}</p>
+          </div>
+        ` : ''}
         <div class="card esim-card-clickable" role="button" tabindex="0" data-action="open-nc-manage" style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="font-size:16px">Netra Card Adapter</strong>
@@ -2868,8 +2978,8 @@ function renderEsimDetail() {
     ? `${esim.name} · Indonesia`
     : (esim.countries || ['jp']).map((c) => getCountry(c).name).join(' · ');
   const pricePaid = isLocal ? 35000 : esim.id === 'esim-jp-1' ? 180000 : 215000;
-  const txId = esim.id === 'esim-jp-1' ? 'MT-20261218-58213' : esim.id === 'esim-tsel-4' ? 'MT-20261218-58104' : 'MT-20261221-59011';
-  const ordId = esim.id === 'esim-jp-1' ? 'NTX-20261218-0042' : esim.id === 'esim-tsel-4' ? 'NTX-20261218-0039' : 'NTX-20261221-0098';
+  const txId = esim.id === 'esim-jp-1' ? 'MT-20261218-58213' : esim.id === 'esim-tsel-4' ? 'MT-20261218-58104' : 'MT-20261220-59011';
+  const ordId = esim.id === 'esim-jp-1' ? 'NTX-20261218-0042' : esim.id === 'esim-tsel-4' ? 'NTX-20261218-0039' : 'NTX-20261220-0098';
 
   return `
     <div class="nav-bar">
@@ -2951,7 +3061,7 @@ function renderEsimDetail() {
             <strong style="font-size:16px;font-weight:800">Install</strong>
             <span class="badge ${isLocal ? 'badge--success' : 'badge--warn'}">${isLocal ? 'Installed' : 'Not installed yet'}</span>
           </div>
-          ${!isLocal ? `<button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Pasang sekarang</button>` : ''}
+          ${!isLocal ? `<button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install now</button>` : ''}
           <div class="active-esim-actions">
             <button type="button" class="btn btn--soft btn--sm" data-action="open-sheet" data-sheet="qr-code">${ICONS.qrSm} Show QR code</button>
             <button type="button" class="btn btn--soft btn--sm" data-action="go" data-target="install">${ICONS.phone} Setup guide</button>
@@ -3061,7 +3171,7 @@ function renderReceivedDetail() {
 
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
         <strong style="font-size:16px;font-weight:800">Install</strong>
-        <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Pasang sekarang</button>
+        <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install now</button>
         <div class="active-esim-actions">
           <button type="button" class="btn btn--soft btn--sm" data-action="open-sheet" data-sheet="qr-code">${ICONS.qrSm} Show QR code</button>
           <button type="button" class="btn btn--soft btn--sm" data-action="go" data-target="install">${ICONS.phone} Setup guide</button>
@@ -3071,7 +3181,7 @@ function renderReceivedDetail() {
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
         <strong style="font-size:16px;font-weight:800">Gift details</strong>
         <div class="purchase-row"><span>Order ID</span><strong>NTX-20261218-0042</strong></div>
-        <div class="purchase-row"><span>Received on</span><strong>Wed, 18 Dec 2026</strong></div>
+        <div class="purchase-row"><span>Received on</span><strong>Fri, 18 Dec 2026</strong></div>
         <div class="purchase-row"><span>Paid by</span><strong>Budi Santoso</strong></div>
       </div>
     </div>
@@ -3122,7 +3232,7 @@ function renderSentDetail() {
       <div class="card" style="display:flex;flex-direction:column;gap:12px">
         <strong style="font-size:16px;font-weight:800">Purchase details</strong>
         <div class="purchase-row"><span>Transaction ID</span><strong>MT-20261218-58213</strong></div>
-        <div class="purchase-row"><span>Bought on</span><strong>Wed, 18 Dec 2026</strong></div>
+        <div class="purchase-row"><span>Bought on</span><strong>Fri, 18 Dec 2026</strong></div>
         <div class="purchase-row"><span>Paid with</span><strong>GoPay</strong></div>
         <div class="purchase-row"><span>Total</span><strong>${formatPrice(185000)}</strong></div>
       </div>
@@ -3449,10 +3559,10 @@ function saveGiftToCart() {
   const same = state.cart.find((i) => i.key === key);
   if (same) {
     Object.assign(same, line, { selected: true });
-    return 'Already in your cart. Gift updated.';
+    return 'Gift updated in cart';
   }
   state.cart.unshift({ id: `c-${Date.now()}`, selected: true, ...line });
-  return `${line.tag} added to cart`;
+  return 'Gift added to cart';
 }
 
 // Satu baris riwayat "Sent" per penerima; label ikut sampai ke top up
@@ -3496,15 +3606,16 @@ function addToCart(line) {
   return item;
 }
 
-function toastAddedToCart(item, added, name) {
-  showToast(item.qty > added ? `${name} ×${item.qty} in your cart` : `${name} added to cart`, { actionLabel: 'View cart', onAction: () => navigate('cart') });
+// pesan pendek supaya toast tetap satu baris
+function toastAddedToCart(item, added) {
+  showToast(item.qty > added ? `Added to cart (×${item.qty})` : 'Added to cart', { actionLabel: 'View cart', onAction: () => navigate('cart') });
 }
 
 function addPlanToCart() {
   const p = getPlan();
   const base = planBase(p);
   const item = addToCart({ ...base, whoFor: 'me', key: `${base.planId}|me|`, tag: 'For me', tagClass: 'badge--blue', label: '', primary: true, qty: 1 });
-  toastAddedToCart(item, 1, `${p.regionLabel} ${p.quotaLabel}`);
+  toastAddedToCart(item, 1);
 }
 
 function renderCartButton() {
@@ -3557,7 +3668,7 @@ function fulfilCartOrder(lines) {
           usedTodayMB: 0,
           daysTotal: line.days,
           daysLeft: line.days,
-          until: '5 Jan 2027',
+          until: demoUntil(line.days),
           iccid: '8981 0020 2721 8840 019',
           category: 'for-me',
         },
@@ -3613,12 +3724,14 @@ function renderCartSuccess(order) {
         <button type="button" class="btn btn--primary btn--full" data-action="go" data-target="install">Install eSIM</button>
         <p style="text-align:center;font-size:13px;color:var(--text-secondary);margin-top:-6px">About 1 minute · use Wi-Fi</p>
         <button type="button" class="btn btn--secondary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
+      ` : cards.length && !gifts.length ? `
+        <button type="button" class="btn btn--primary btn--full" data-action="track-nc-order">Track order</button>
       ` : `
         <button type="button" class="btn btn--primary btn--full" data-tab-jump="my-esim">Go to My eSIM</button>
       `}
       ${section('Your eSIMs', mine, (i) => `${i.spec}${i.label ? ` · ${i.label}` : ''} · Ready to install`)}
       ${section('Gifts', gifts, (i) => `${i.spec} · ${giftNote(i)}`)}
-      ${section('Shipping', cards, () => 'JNE Regular · arrives in 2–3 days')}
+      ${section('Shipping', cards, () => `JNE Regular · arrives in 2–3 days${order.shipping ? ` · to ${order.shipping.name}, ${order.shipping.city}` : ''}`)}
       <p style="text-align:center;font-size:13px;color:var(--text-secondary)">Order ${order.id} · ${formatPrice(order.total)}</p>
       <button type="button" class="link-btn" style="justify-content:center;padding:10px" data-action="jump-home">Back to home</button>
     </div>
@@ -3763,7 +3876,7 @@ function renderNetraCard() {
         <button type="button" style="background:var(--status-warn-soft);border-radius:18px;padding:14px;display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%" data-action="open-sheet" data-sheet="android-only">
           <span style="width:38px;height:38px;border-radius:19px;background:#b45309;color:#fff;display:grid;place-items:center;flex-shrink:0">${ICONS.phone}</span>
           <div>
-            <strong style="display:block;font-size:14.5px;font-weight:800;color:var(--text-ink)">Hanya untuk HP Android</strong>
+            <strong style="display:block;font-size:14.5px;font-weight:800;color:var(--text-ink)">Android phones only</strong>
             <small style="display:block;font-size:13px;color:var(--text-secondary);margin:2px 0 4px">Works in Android phones, tablets, modems and MiFi with a SIM slot.</small>
             <span class="link-btn" style="font-size:13px">Check my device</span>
           </div>
@@ -3930,13 +4043,6 @@ function renderPromoCode() {
         ` : ''}
 
         <small style="font-size:12px;color:var(--text-tertiary)">Find promo codes on our brochures, flyers, and partner materials.</small>
-
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:2px">
-          <small style="font-size:11.5px;font-weight:700;color:var(--text-secondary)">Quick test:</small>
-          <button type="button" class="chip" style="font-size:11.5px;padding:3px 9px" data-action="promo-fill" data-code="Netra111">Netra111 (Free eSIM)</button>
-          <button type="button" class="chip" style="font-size:11.5px;padding:3px 9px" data-action="promo-fill" data-code="NATARU20">NATARU20</button>
-          <button type="button" class="chip" style="font-size:11.5px;padding:3px 9px;color:#b91c1c;background:#fef2f2" data-action="promo-fill" data-code="WRONG999">Invalid test</button>
-        </div>
       </form>
 
       <div class="section-head" style="margin-top:4px">
@@ -4034,8 +4140,8 @@ function renderProfile() {
         </button>
         <div class="list-row">
           <span class="row-icon">${ICONS.shield}</span>
-          <span class="row-text"><strong>Kunci biometrik</strong><small>Confirm payments and open NETRA</small></span>
-          <input type="checkbox" class="toggle-switch" aria-label="Kunci biometrik" data-action="toggle-biometric" ${state.biometricLock ? 'checked' : ''}>
+          <span class="row-text"><strong>Biometric lock</strong><small>Confirm payments and open NETRA</small></span>
+          <input type="checkbox" class="toggle-switch" aria-label="Biometric lock" data-action="toggle-biometric" ${state.biometricLock ? 'checked' : ''}>
         </div>
       </div>
 
@@ -4196,7 +4302,7 @@ function renderHowItWorks() {
       <h2 style="font-size:17px;font-weight:800">Before you buy</h2>
       <button type="button" class="card card--interactive" style="display:flex;align-items:center;gap:12px;text-align:left" data-action="go" data-target="phone-check">
         <span style="width:42px;height:42px;border-radius:21px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center;flex-shrink:0">${ICONS.phone}</span>
-        <span style="flex:1"><strong style="display:block;font-size:15.5px">Check your phone first</strong><small style="font-size:13px;color:var(--text-secondary)">See if HP kamu supports eSIM before you pay.</small></span>
+        <span style="flex:1"><strong style="display:block;font-size:15.5px">Check your phone first</strong><small style="font-size:13px;color:var(--text-secondary)">See if your phone supports eSIM before you pay.</small></span>
         <span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
       </button>
 
@@ -4237,17 +4343,17 @@ function renderPhoneCheck() {
       <div style="width:86px;height:86px;border-radius:43px;background:var(--status-success-soft);color:var(--status-success);display:grid;place-items:center;margin-top:8px">
         ${ICONS.phone}
       </div>
-      <h1 style="font-size:27px;font-weight:900;letter-spacing:-0.02em">HP kamu siap pakai eSIM</h1>
-      <p style="font-size:14.5px;color:var(--text-secondary);max-width:320px;line-height:1.45">Kami sudah cek: HP kamu mendukung eSIM dan masih bisa menambah eSIM baru.</p>
+      <h1 style="font-size:27px;font-weight:900;letter-spacing:-0.02em">Your phone is ready for eSIM</h1>
+      <p style="font-size:14.5px;color:var(--text-secondary);max-width:320px;line-height:1.45">We checked: your phone supports eSIM and has room for a new one.</p>
 
       <div class="card" style="width:100%;text-align:left;display:flex;flex-direction:column;gap:16px">
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--status-success-soft);color:var(--status-success);display:grid;place-items:center;flex-shrink:0">${ICONS.check}</span>
-          <div><h4>Supports eSIM</h4><p>Terdeteksi dari HP kamu</p></div>
+          <div><h4>Supports eSIM</h4><p>Detected from your phone</p></div>
         </div>
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--status-success-soft);color:var(--status-success);display:grid;place-items:center;flex-shrink:0">${ICONS.check}</span>
-          <div><h4>Room for another eSIM</h4><p>Bisa simpan lebih dari 1 eSIM</p></div>
+          <div><h4>Room for another eSIM</h4><p>It can store more than one eSIM</p></div>
         </div>
         <div class="step-row">
           <span style="width:32px;height:32px;border-radius:16px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center;flex-shrink:0">${ICONS.info}</span>
@@ -4255,7 +4361,7 @@ function renderPhoneCheck() {
         </div>
       </div>
 
-      <p style="font-size:13px;color:var(--text-secondary);text-align:left;line-height:1.45">Beli HP dari operator luar negeri? Cek di pengaturan HP, cari “SIM lock” atau “Carrier lock”, pastikan statusnya tidak terkunci.</p>
+      <p style="font-size:13px;color:var(--text-secondary);text-align:left;line-height:1.45">Bought your phone from a carrier abroad? In Settings, look for “SIM lock” or “Carrier lock” and make sure it’s unlocked.</p>
     </div>
 
     <div class="sticky-cta">
@@ -4465,8 +4571,8 @@ function openNamedSheet(sheetName, extra = {}) {
     const cur = state.tempTheme;
     const opts = [
       ['default', 'Default', 'Biru bersih, terang dan flat.'],
-      ['glass', 'Glass', 'Efek kaca transparan yang lembut.'],
-      ['dark', 'Dark', 'Gelap, nyaman di mata saat malam.'],
+      ['glass', 'Glass', 'A soft, see-through glass look.'],
+      ['dark', 'Dark', 'Dark and easy on the eyes at night.'],
     ];
     html = `
       <div class="sheet-head">
@@ -4504,7 +4610,7 @@ function openNamedSheet(sheetName, extra = {}) {
         </button>
       </div>
       <div style="background:var(--surface-bg);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--text-secondary);margin-bottom:16px">
-        IDR bisa dibayar dengan semua metode. USD hanya bisa dibayar pakai kartu kredit.
+        IDR works with every payment method. USD can only be paid by credit card.
       </div>
       <button type="button" class="btn btn--primary btn--full" data-action="apply-currency">Save</button>
     `;
@@ -4571,10 +4677,10 @@ function openNamedSheet(sheetName, extra = {}) {
       return `<div style="display:inline-flex;align-items:center;justify-content:center">${renderFlags(p.countries)}${extraCount > 0 ? `<span class="flag-more-pill">+${extraCount}</span>` : ''}</div>`;
     };
     const renderCountryCell = (p) => p.countryCount > 2
-      ? `<strong>${p.countryCount} negara</strong><button type="button" class="link-btn" style="font-size:12px" data-action="open-countries-sheet" data-plan-id="${p.id}" data-from-compare="1">Lihat detail ${ICONS.chevronRight}</button>`
-      : `<strong>${escapeHtml(p.countryNames)}</strong><small style="font-size:11.5px;color:var(--text-secondary)">${p.countryCount} negara</small>`;
+      ? `<strong>${p.countryCount} countries</strong><button type="button" class="link-btn" style="font-size:12px" data-action="open-countries-sheet" data-plan-id="${p.id}" data-from-compare="1">View details ${ICONS.chevronRight}</button>`
+      : `<strong>${escapeHtml(p.countryNames)}</strong><small style="font-size:11.5px;color:var(--text-secondary)">${p.countryCount} countries</small>`;
     const renderOpCell = (p) => p.countryCount > 2
-      ? `<strong>${escapeHtml(p.operators)}</strong><button type="button" class="link-btn" style="font-size:12px" data-action="open-countries-sheet" data-plan-id="${p.id}" data-from-compare="1">Lihat detail ${ICONS.chevronRight}</button>`
+      ? `<strong>${escapeHtml(p.operators)}</strong><button type="button" class="link-btn" style="font-size:12px" data-action="open-countries-sheet" data-plan-id="${p.id}" data-from-compare="1">View details ${ICONS.chevronRight}</button>`
       : `<strong>${escapeHtml(p.operators)}</strong>`;
 
     const sameParts = [];
@@ -4585,8 +4691,8 @@ function openNamedSheet(sheetName, extra = {}) {
     html = `
       <div class="sheet-head">
         <div>
-          <h1 id="sheet-title">Bandingkan Paket</h1>
-          <small style="font-size:13px;color:var(--text-secondary)">2 paket pilihan kamu</small>
+          <h1 id="sheet-title">Compare plans</h1>
+          <small style="font-size:13px;color:var(--text-secondary)">Your 2 picks</small>
         </div>
         <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
       </div>
@@ -4613,33 +4719,33 @@ function openNamedSheet(sheetName, extra = {}) {
         <div class="compare-cell is-col" style="color:${p1.quotaLabel === p2.quotaLabel ? 'var(--text-secondary)' : 'var(--text-ink);font-weight:800'}">${p1.quotaLabel}</div>
         <div class="compare-cell is-col" style="color:${p1.quotaLabel === p2.quotaLabel ? 'var(--text-secondary)' : 'var(--text-ink);font-weight:800'}">${p2.quotaLabel}</div>
 
-        <div class="compare-cell is-label ${diff(p1.days, p2.days)}">Masa aktif</div>
-        <div class="compare-cell is-col"><strong>${p1.days} hari</strong></div>
-        <div class="compare-cell is-col"><strong>${p2.days} hari</strong></div>
+        <div class="compare-cell is-label ${diff(p1.days, p2.days)}">Validity</div>
+        <div class="compare-cell is-col"><strong>${plural(p1.days, 'day')}</strong></div>
+        <div class="compare-cell is-col"><strong>${plural(p2.days, 'day')}</strong></div>
 
-        <div class="compare-cell is-label ${diff(p1.network, p2.network)}">Jaringan</div>
+        <div class="compare-cell is-label ${diff(p1.network, p2.network)}">Network</div>
         <div class="compare-cell is-col"><strong>${p1.network}</strong></div>
         <div class="compare-cell is-col"><strong>${p2.network}</strong></div>
 
         <div class="compare-cell is-label ${diff(p1.hotspot, p2.hotspot)}">Hotspot</div>
-        <div class="compare-cell is-col" style="color:${p1.hotspot ? '#0e8a45' : '#dc2626'};font-weight:800">${p1.hotspot ? '✓ Bisa' : '✕ Tidak dapat'}</div>
-        <div class="compare-cell is-col" style="color:${p2.hotspot ? '#0e8a45' : '#dc2626'};font-weight:800">${p2.hotspot ? '✓ Bisa' : '✕ Tidak dapat'}</div>
+        <div class="compare-cell is-col" style="color:${p1.hotspot ? '#0e8a45' : '#dc2626'};font-weight:800">${p1.hotspot ? '✓ Yes' : '✕ No'}</div>
+        <div class="compare-cell is-col" style="color:${p2.hotspot ? '#0e8a45' : '#dc2626'};font-weight:800">${p2.hotspot ? '✓ Yes' : '✕ No'}</div>
 
         <div class="compare-cell is-label ${diff(p1.topup, p2.topup)}">Top-up</div>
-        <div class="compare-cell is-col" style="color:${p1.topup ? '#0e8a45' : '#dc2626'};font-weight:800">${p1.topup ? '✓ Bisa' : '✕ Tidak dapat'}</div>
-        <div class="compare-cell is-col" style="color:${p2.topup ? '#0e8a45' : '#dc2626'};font-weight:800">${p2.topup ? '✓ Bisa' : '✕ Tidak dapat'}</div>
+        <div class="compare-cell is-col" style="color:${p1.topup ? '#0e8a45' : '#dc2626'};font-weight:800">${p1.topup ? '✓ Yes' : '✕ No'}</div>
+        <div class="compare-cell is-col" style="color:${p2.topup ? '#0e8a45' : '#dc2626'};font-weight:800">${p2.topup ? '✓ Yes' : '✕ No'}</div>
 
         <div class="compare-cell is-label ${diff(p1.operators, p2.operators)}">Operator</div>
         <div class="compare-cell is-col">${renderOpCell(p1)}</div>
         <div class="compare-cell is-col">${renderOpCell(p2)}</div>
 
-        <div class="compare-cell is-label">Mulai aktif</div>
-        <div class="compare-cell is-col" style="color:var(--text-secondary);font-size:11.5px;line-height:1.35">Saat tersambung di negara tujuan</div>
-        <div class="compare-cell is-col" style="color:var(--text-secondary);font-size:11.5px;line-height:1.35">Saat tersambung di negara tujuan</div>
+        <div class="compare-cell is-label">Starts</div>
+        <div class="compare-cell is-col" style="color:var(--text-secondary);font-size:11.5px;line-height:1.35">When you connect abroad</div>
+        <div class="compare-cell is-col" style="color:var(--text-secondary);font-size:11.5px;line-height:1.35">When you connect abroad</div>
 
         <div class="compare-cell is-label is-foot"></div>
-        <div class="compare-cell is-col is-foot"><button type="button" class="compare-pick-btn" data-action="open-plan" data-plan-id="${p1.id}">Pilih paket</button></div>
-        <div class="compare-cell is-col is-foot"><button type="button" class="compare-pick-btn" data-action="open-plan" data-plan-id="${p2.id}">Pilih paket</button></div>
+        <div class="compare-cell is-col is-foot"><button type="button" class="compare-pick-btn" data-action="open-plan" data-plan-id="${p1.id}">Choose plan</button></div>
+        <div class="compare-cell is-col is-foot"><button type="button" class="compare-pick-btn" data-action="open-plan" data-plan-id="${p2.id}">Choose plan</button></div>
       </div>
 
       <p style="font-size:12px;color:var(--text-secondary);margin-top:12px;display:flex;align-items:center;gap:5px">
@@ -4663,7 +4769,7 @@ function openNamedSheet(sheetName, extra = {}) {
       rows = pool.map((c) => {
         const ops = (c.carrier || '5G Partner').split(' · ').map((name) => ({ name: name.trim(), tech: '4G/5G' }));
         return {
-          country: c.idName,
+          country: c.name,
           flag: c.flag,
           net: `${ops[0].name} · 4G/5G`,
           operators: ops.length > 1 ? ops : null,
@@ -4677,20 +4783,20 @@ function openNamedSheet(sheetName, extra = {}) {
     html = `
       <div class="sheet-head">
         <div>
-          <h1 id="sheet-title">${p.countryCount} negara</h1>
-          <small style="font-size:13px;color:var(--text-secondary)">${escapeHtml(p.title)} · ${p.quotaLabel} · ${p.days} hari</small>
+          <h1 id="sheet-title">${p.countryCount} countries</h1>
+          <small style="font-size:13px;color:var(--text-secondary)">${escapeHtml(p.title)} · ${p.quotaLabel} · ${plural(p.days, 'day')}</small>
         </div>
         <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
       </div>
 
       <div class="cb06-summary-box">
-        <div>${ICONS.check}<span>Kuota ${p.quotaLabel} digunakan bersama di semua negara.</span></div>
-        <div>${ICONS.check}<span>Masa aktif ${p.days} hari dimulai saat tersambung di negara tujuan pertama.</span></div>
+        <div>${ICONS.check}<span>The ${p.quotaLabel} is shared across all countries.</span></div>
+        <div>${ICONS.check}<span>Your ${plural(p.days, 'day')} start when you first connect abroad.</span></div>
       </div>
 
       <div style="position:relative;margin-bottom:12px">
         <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-tertiary);display:grid;pointer-events:none">${ICONS.search}</span>
-        <input id="cb06-country-search" type="search" class="input-box" style="height:44px;border-radius:14px;background:var(--surface-bg);padding-left:42px" placeholder="Cari negara" value="${escapeHtml(state.cb06Search)}" autocomplete="off">
+        <input id="cb06-country-search" type="search" class="input-box" style="height:44px;border-radius:14px;background:var(--surface-bg);padding-left:42px" placeholder="Search country" value="${escapeHtml(state.cb06Search)}" autocomplete="off">
       </div>
 
       <div class="list-card" style="max-height:360px;overflow-y:auto">
@@ -4722,11 +4828,11 @@ function openNamedSheet(sheetName, extra = {}) {
             </div>
           `;
         }).join('') : `
-          <div style="padding:24px;text-align:center;color:var(--text-secondary);font-size:13.5px">Negara “${escapeHtml(state.cb06Search)}” tidak ada dalam paket ini.</div>
+          <div style="padding:24px;text-align:center;color:var(--text-secondary);font-size:13.5px">“${escapeHtml(state.cb06Search)}” isn’t covered by this plan.</div>
         `}
       </div>
 
-      <button type="button" class="link-btn" style="width:100%;justify-content:center;padding:14px 0 4px;font-size:15px" ${state.cb06FromCompare ? 'data-action="back-to-compare-sheet"' : 'data-sheet-close'}>Tutup</button>
+      <button type="button" class="link-btn" style="width:100%;justify-content:center;padding:14px 0 4px;font-size:15px" ${state.cb06FromCompare ? 'data-action="back-to-compare-sheet"' : 'data-sheet-close'}>Close</button>
     `;
   } else if (sheetName === 'coverage') {
     // Exact Figma 20 · Network & speed sheet
@@ -4754,9 +4860,9 @@ function openNamedSheet(sheetName, extra = {}) {
   } else if (sheetName === 'ios-install') {
     // Exact Figma IN-02 · iOS System Sheet with Lime Coachmark Tip!
     const steps = [
-      { tip: 'Tap Continue. Nothing is charged here; you already paid.', title: 'Tambah eSIM', desc: '“NETRA Japan” akan ditambahkan ke HP ini. SIM kamu yang sekarang tetap jalan.', btn: 'Continue' },
-      { tip: 'Pilih label “Japan Trip” supaya mudah dibedakan dari kartu utama.', title: 'Label Paket Seluler', desc: 'Pilih nama untuk garis seluler baru ini agar gampang dikenali di Pengaturan.', btn: 'Continue' },
-      { tip: 'Pilih SIM Utama untuk Telepon & WhatsApp, NETRA untuk Data Seluler.', title: 'Data Seluler', desc: 'Gunakan NETRA Japan untuk data saat mendarat, dan aktifkan Data Roaming.', btn: 'Done' },
+      { tip: 'Tap Continue. Nothing is charged here; you already paid.', title: 'Add eSIM', desc: '“NETRA Japan” will be added to this phone. Your current SIM keeps working.', btn: 'Continue' },
+      { tip: 'Pick the label “Japan Trip” so it’s easy to tell apart from your main SIM.', title: 'Cellular Plan Label', desc: 'Choose a name for this new line so you can find it in Settings.', btn: 'Continue' },
+      { tip: 'Keep your main SIM for calls and WhatsApp, and NETRA for Cellular Data.', title: 'Cellular Data', desc: 'Use NETRA Japan for data when you land, and turn on Data Roaming.', btn: 'Done' },
     ];
     const s = steps[Math.min(state.installStep, steps.length - 1)];
     html = `
@@ -4868,11 +4974,11 @@ function openNamedSheet(sheetName, extra = {}) {
     `;
   } else if (sheetName === 'android-only') {
     html = `
-      <div class="sheet-head"><h1 id="sheet-title">Hanya untuk HP Android</h1><button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button></div>
+      <div class="sheet-head"><h1 id="sheet-title">Android phones only</h1><button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button></div>
       <p style="font-size:14.5px;line-height:1.5;color:var(--text-secondary);margin-bottom:16px">
-        Netra Card menggunakan aplikasi Android untuk menulis dan mengganti profil eSIM pada chip SIM fisik. Tidak kompatibel dengan iPhone (iOS membatasi akses tulis SIM).
+        Netra Card uses an Android app to write and switch eSIM profiles on the physical SIM chip. It doesn’t work with iPhone, because iOS blocks SIM write access.
       </p>
-      <button type="button" class="btn btn--primary btn--full" data-sheet-close>Mengerti</button>
+      <button type="button" class="btn btn--primary btn--full" data-sheet-close>Got it</button>
     `;
   } else if (sheetName === 'invoice') {
     const tx = state.transactions.find((t) => t.id === extra.txId) || state.transactions[0];
@@ -4897,7 +5003,7 @@ function openNamedSheet(sheetName, extra = {}) {
     const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const firstDayIdx = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const todayIso = '2026-12-21';
+    const todayIso = '2026-12-20';
     const isPrevDisabled = year < 2026 || (year === 2026 && month <= 11);
 
     let cellsHtml = '';
@@ -4981,12 +5087,33 @@ function openNamedSheet(sheetName, extra = {}) {
         <button type="submit" class="btn btn--primary btn--full">Save label</button>
       </form>
     `;
+  } else if (sheetName === 'shipping') {
+    const a = state.shipping || { name: state.user.name, phone: '', street: '', city: '', postal: '' };
+    const field = (id, label, value, attrs, error) => `
+        <div class="field-group">
+          <label for="${id}">${label}</label>
+          <input id="${id}" class="input-box" required ${attrs} value="${escapeHtml(value)}">
+          <span class="field-error">${error}</span>
+        </div>`;
+    html = `
+      <div class="sheet-head"><h1 id="sheet-title">Shipping address</h1><button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button></div>
+      <form id="shipping-form" style="display:flex;flex-direction:column;gap:12px">
+        ${field('ship-name', 'Full name', a.name, 'minlength="2" autocomplete="name"', 'Enter the recipient’s name.')}
+        ${field('ship-phone', 'Mobile number', a.phone, 'type="tel" inputmode="tel" pattern="[0-9+ ]{9,16}" autocomplete="tel" placeholder="0812 3456 7890"', 'Enter a mobile number the courier can call.')}
+        ${field('ship-street', 'Street address', a.street, 'minlength="8" autocomplete="street-address" placeholder="Street, number, district"', 'Enter the street, number and district.')}
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px">
+          ${field('ship-city', 'City', a.city, 'minlength="3" autocomplete="address-level2"', 'Enter the city.')}
+          ${field('ship-postal', 'Postal code', a.postal, 'inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code"', 'Enter 5 digits.')}
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Save address</button>
+      </form>
+    `;
   } else if (sheetName === 'edit-profile') {
     html = `
       <div class="sheet-head"><h1 id="sheet-title">Edit profile</h1><button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button></div>
       <form id="edit-profile-form" style="display:flex;flex-direction:column;gap:12px">
         <div class="field-group"><label for="pf-name">Full name</label><input id="pf-name" class="input-box" required minlength="2" value="${escapeHtml(state.user.name)}"></div>
-        <div class="field-group"><label for="pf-email">Email</label><input id="pf-email" type="email" class="input-box" required value="${escapeHtml(state.user.email)}"></div>
+        <div class="field-group"><label for="pf-email">Email</label><input id="pf-email" type="email" class="input-box" required value="${escapeHtml(state.user.email)}"><span class="mail-hint" data-mail-hint="pf-email"></span></div>
         <button type="submit" class="btn btn--primary btn--full">Save changes</button>
       </form>
     `;
@@ -4996,7 +5123,7 @@ function openNamedSheet(sheetName, extra = {}) {
       esimNumber: '081234567890',
       data: '3GB',
       validity: '30 Days',
-      activateBefore: 'Oct 31, 2026',
+      activateBefore: 'Jan 31, 2027',
     };
     html = `
       <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px">
@@ -5160,6 +5287,7 @@ function initBannerCarousel() {
 
 function render() {
   const { screen } = currentRoute();
+  if (isTripSyncScreen(screen)) state.tripBuy = null;
 
   statusbar.dataset.theme = LIGHT_STATUSBAR_SCREENS.has(screen) ? 'light' : 'dark';
   homeIndicator.dataset.theme = screen === 'splash' ? 'light' : 'dark';
@@ -5208,11 +5336,11 @@ function render() {
     install: renderInstall,
     tripmix: renderTripMix,
     'tripmix-match': renderTripMixMatch,
-    tripsync: () => renderTripSyncEmbed('tripsync'),
-    'tripsync-trip': () => renderTripSyncEmbed('tripsync-trip'),
-    'tripsync-invite': () => renderTripSyncEmbed('tripsync-invite'),
-    'tripsync-lock': () => renderTripSyncEmbed('tripsync-lock'),
-    'tripsync-new': () => renderTripSyncEmbed('tripsync-new'),
+    tripsync: () => renderTripSyncEmbed('tripsync', state.tripResume === 'tripsync'),
+    'tripsync-trip': () => renderTripSyncEmbed('tripsync-trip', state.tripResume === 'tripsync-trip'),
+    'tripsync-invite': () => renderTripSyncEmbed('tripsync-invite', state.tripResume === 'tripsync-invite'),
+    'tripsync-lock': () => renderTripSyncEmbed('tripsync-lock', state.tripResume === 'tripsync-lock'),
+    'tripsync-new': () => renderTripSyncEmbed('tripsync-new', state.tripResume === 'tripsync-new'),
     indonesia: renderIndonesia,
     'pick-number': renderPickNumber,
     'my-esim': renderMyEsim,
@@ -5264,7 +5392,7 @@ function render() {
 // ============================================================================
 function completePayment() {
   const sum = getCheckoutSummary();
-  const orderId = `NTX-20261221-${String(Math.floor(1000 + Math.random() * 8999))}`;
+  const orderId = `NTX-20261220-${String(Math.floor(1000 + Math.random() * 8999))}`;
   state.lastOrder = { id: orderId, title: sum.title, spec: sum.spec, total: sum.total, mode: state.checkoutMode };
   if (state.checkoutMode === 'gift' && state.pw.buyFor === 'Yoga') { state.pw.yoga = 'paid'; state.pw.buyFor = null; }
   state.transactions.unshift({
@@ -5278,6 +5406,11 @@ function completePayment() {
     method: getPaymentMethod().name,
     statusClass: 'badge--success',
   });
+  if (needsShipping() && state.shipping) {
+    const qty = state.checkoutMode === 'netra-card' ? state.ncQty : cartUnits(cardLines());
+    state.lastOrder.shipping = { ...state.shipping };
+    state.ncShipment = { id: orderId, qty, ...state.shipping };
+  }
   if (state.checkoutMode === 'topup') {
     const esim = getActiveEsim();
     const opt = getTopupOption();
@@ -5328,7 +5461,7 @@ function completePayment() {
       usedTodayMB: 0,
       daysTotal: isTm ? (state.tripmix.days + 1) : p.days,
       daysLeft: isTm ? (state.tripmix.days + 1) : p.days,
-      until: '5 Jan 2027',
+      until: demoUntil(isTm ? state.tripmix.days + 1 : p.days),
       iccid: '8981 0020 2721 8840 019',
       category: 'for-me',
     };
@@ -5337,6 +5470,18 @@ function completePayment() {
     state.esims.forEach((x) => { x.primary = false; });
     state.esims.unshift(newEsim);
     state.activeEsimId = newEsim.id;
+  }
+  // bought from a TripSync trip: remember it so the trip can show the new status
+  const trip = state.tripBuy;
+  const mode = state.checkoutMode;
+  if (trip && ((mode === 'single' && !trip.forName) || (mode === 'gift' && trip.forName))) {
+    state.lastOrder.trip = trip.tripName;
+    if (mode === 'single') {
+      const mine = state.esims.find((e) => e.id === state.lastOrder.esimId);
+      if (mine) mine.label = trip.tripName.slice(0, 24);
+    }
+    try { sessionStorage.setItem('netra-ts-bought', JSON.stringify({ who: trip.forId, kind: mode === 'gift' ? 'gift' : 'bought' })); } catch (_) {}
+    state.tripBuy = null;
   }
   navigate('success');
 }
@@ -5365,7 +5510,7 @@ function setTheme(t, { silent = false } = {}) {
     const r = o.querySelector('.opt-radio');
     if (r) r.innerHTML = on ? ICONS.check : '';
   }
-  if (!silent) showToast({ glass: 'Tema Glass aktif', dark: 'Tema Dark aktif', default: 'Tema Default aktif' }[next]);
+  if (!silent) showToast({ glass: 'Glass theme on', dark: 'Dark theme on', default: 'Default theme on' }[next]);
 }
 setTheme(document.documentElement.getAttribute('data-theme') || 'default', { silent: true });
 window.addEventListener('storage', (e) => { if (e.key === 'netra-theme') setTheme(e.newValue, { silent: true }); });
@@ -5489,7 +5634,7 @@ document.addEventListener('click', (e) => {
       openSheet(renderBantuSheet(ICONS));
       break;
     case 'pw-remind':
-      showToast(`Pengingat dikirim ke ${el.dataset.who} lewat WhatsApp`);
+      showToast(`Reminder sent to ${el.dataset.who} on WhatsApp`);
       break;
     case 'pw-buy-for':
       closeSheet();
@@ -5500,7 +5645,7 @@ document.addEventListener('click', (e) => {
       closeSheet();
       state.pw.yoga = 'link';
       render();
-      showToast('Link beli dikirim ke Yoga lewat WhatsApp');
+      showToast('Buy link sent to Yoga on WhatsApp');
       break;
     case 'pw-hide':
       state.pw.hide = el.dataset.on === '1';
@@ -5677,7 +5822,7 @@ document.addEventListener('click', (e) => {
       } else if (state.compareIds.length < 2) {
         state.compareIds.push(pid);
       } else {
-        showToast('Maksimal 2 paket. Hapus salah satu untuk mengganti.');
+        showToast('You can compare 2 plans. Remove one first.');
       }
       render();
       break;
@@ -5692,8 +5837,17 @@ document.addEventListener('click', (e) => {
       navigate('checkout');
       break;
     case 'gift-plan':
-      openGiftFlow(planBase(getPlan()));
+      openGiftFlow(planBase(getPlan()), state.tripBuy?.forName
+        ? { recipients: [{ name: state.tripBuy.forName, email: '', label: state.tripBuy.tripName.slice(0, 20), labelOpen: true }] }
+        : {});
       break;
+    case 'back-to-trip': {
+      const i = state.stack.findIndex((r) => isTripSyncScreen(r.screen));
+      if (i < 0) { navigate('tripsync', {}, 'reset'); break; }
+      state.stack = state.stack.slice(0, i + 1);
+      performTransition(() => { render(); viewport.scrollTop = 0; }, 'backward', null);
+      break;
+    }
     case 'set-new-esim-color': {
       const mine = state.esims.find((e) => e.id === state.lastOrder?.esimId);
       if (mine) mine.labelBg = el.dataset.color;
@@ -5816,6 +5970,7 @@ document.addEventListener('click', (e) => {
       break;
     case 'pay-now':
       if (!state.signedIn) { openNamedSheet('login'); return; }
+      if (needsShipping() && !state.shipping) { openNamedSheet('shipping'); return; }
       navigate('payment');
       break;
     case 'complete-login':
@@ -5823,6 +5978,10 @@ document.addEventListener('click', (e) => {
       closeSheet();
       showToast(`Signed in with ${el.dataset.provider} as ${state.user.firstName}`);
       render();
+      break;
+    case 'track-nc-order':
+      state.myEsimTab = 'netra-card';
+      navigate('my-esim', {}, 'tab');
       break;
     case 'confirm-paid':
       completePayment();
@@ -5894,8 +6053,18 @@ document.addEventListener('click', (e) => {
       state.checkoutMode = 'tripmix';
       navigate('checkout');
       break;
+    case 'fix-email': {
+      const input = document.getElementById(el.dataset.input);
+      if (!input) break;
+      input.value = el.dataset.value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      showMailHint(input);
+      break;
+    }
     case 'share-tripmix':
-      copyText('https://netra.id/tripmix/jp-sg-kr-25gb', 'Share link copied');
+      const tm = state.tripmix;
+      const codes = (tm.countries.length ? tm.countries : ['jp', 'sg', 'kr']).join('-');
+      copyText(`https://netra.id/tripmix/${codes}-${tm.dataGB + 5}gb-${tm.days + 1}d`, 'Share link copied');
       break;
     case 'set-id-carrier':
       state.idCarrierFilter = el.dataset.carrier;
@@ -5968,7 +6137,7 @@ document.addEventListener('click', (e) => {
       const esim = state.esims.find((e) => e.id === el.dataset.esimId);
       if (esim) {
         esim.status = 'Active';
-        esim.until = '20 Jan 2027';
+        esim.until = demoUntil(esim.daysTotal);
         showToast(`${esim.name} is ready and active!`);
         render();
       }
@@ -6021,7 +6190,7 @@ document.addEventListener('click', (e) => {
         const [removed] = state.cart.splice(idx, 1);
         state.removedCartItem = { item: removed, idx };
         render();
-        showToast(`Removed ${removed.title}`, {
+        showToast('Removed from cart', {
           actionLabel: 'Undo',
           onAction: () => {
             if (state.removedCartItem) {
@@ -6061,7 +6230,7 @@ document.addEventListener('click', (e) => {
         key: `netra-card|${state.ncBundleAdded ? 'bundle' : 'plain'}`,
         type: 'Netra Card',
         title: 'Netra Card adapter',
-        spec: state.ncBundleAdded ? 'Adapter + Telkomsel 3 GB' : 'Untuk HP Android tanpa eSIM',
+        spec: state.ncBundleAdded ? 'Adapter + Telkomsel 3 GB' : 'For Android phones without eSIM',
         tag: 'Ships · JNE',
         tagClass: 'badge--blue',
         priceIDR: 350000 + (state.ncBundleAdded ? 35000 : 0),
@@ -6069,7 +6238,7 @@ document.addEventListener('click', (e) => {
       });
       state.ncQty = 1;
       render();
-      toastAddedToCart(item, added, 'Netra Card');
+      toastAddedToCart(item, added);
       break;
     }
     case 'nc-buy-now':
@@ -6267,6 +6436,10 @@ document.addEventListener('input', (e) => {
     if (!person) return;
     person[e.target.dataset.giftField] = e.target.value;
     e.target.setCustomValidity('');
+    if (e.target.dataset.giftField === 'email') {
+      const box = document.querySelector(`[data-mail-hint="${e.target.id}"]`);
+      if (box) box.innerHTML = '';
+    }
     const heading = document.getElementById(`gift-title-${e.target.dataset.index}`);
     if (heading) heading.textContent = person.name.trim() || `Recipient ${Number(e.target.dataset.index) + 1}`;
     refreshGiftPreview();
@@ -6296,6 +6469,7 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('change', (e) => {
+  if (e.target.type === 'email') showMailHint(e.target);
   if (e.target.id === 'new-esim-primary') {
     const { esimId, prevPrimaryId } = state.lastOrder || {};
     const keep = e.target.checked ? esimId : prevPrimaryId;
@@ -6337,6 +6511,7 @@ document.addEventListener('submit', (e) => {
       input.setCustomValidity(emails.indexOf(emails[i]) !== i ? 'This email is already on the list.' : '');
     });
     if (!form.reportValidity()) return;
+    if ([...form.querySelectorAll('[data-gift-field="email"]')].filter(mailNeedsCheck).length) return;
     if ((e.submitter?.value || 'checkout') === 'checkout') {
       state.checkoutMode = 'gift';
       navigate('checkout');
@@ -6345,6 +6520,13 @@ document.addEventListener('submit', (e) => {
     const message = saveGiftToCart();
     goBack();
     showToast(message, { actionLabel: 'View cart', onAction: () => navigate('cart') });
+  } else if (e.target.id === 'shipping-form') {
+    e.preventDefault();
+    if (!e.target.reportValidity()) return;
+    const value = (id) => document.getElementById(id).value.trim();
+    state.shipping = { name: value('ship-name'), phone: value('ship-phone'), street: value('ship-street'), city: value('ship-city'), postal: value('ship-postal') };
+    closeSheet();
+    render();
   } else if (e.target.id === 'card-pay-form') {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
@@ -6389,13 +6571,13 @@ document.addEventListener('submit', (e) => {
         badge: 'REDEEMED',
         title: 'eSIM Telkomsel Perdana 3GB, 30 Hr',
         terms: 'Printed brochure voucher · Free local data eSIM',
-        expiry: 'Must activate before Oct 31, 2026',
+        expiry: 'Must activate before Jan 31, 2027',
         code: raw,
         isFreeEsim: true,
         esimNumber: '081234567890',
         data: '3GB',
         validity: '30 Days',
-        activateBefore: 'Oct 31, 2026',
+        activateBefore: 'Jan 31, 2027',
       };
       state.promo.status = 'applied';
       state.promo.errorMsg = '';
@@ -6419,7 +6601,7 @@ document.addEventListener('submit', (e) => {
           daysTotal: 30,
           daysLeft: 30,
           phoneNumber: '0812 3456 7890',
-          until: '31 Oct 2026',
+          until: demoUntil(30),
           category: 'for-me',
         });
       }
@@ -6446,6 +6628,7 @@ document.addEventListener('submit', (e) => {
   } else if (e.target.id === 'edit-profile-form') {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
+    if (mailNeedsCheck(document.getElementById('pf-email'))) return;
     const name = document.getElementById('pf-name').value.trim();
     const email = document.getElementById('pf-email').value.trim();
     state.user.name = name;
@@ -6484,6 +6667,16 @@ window.addEventListener('message', (e) => {
   if (!frame || e.source !== frame.contentWindow) return;
   if (!e.data) return;
   if (e.data.type === 'tripsync-exit') goBack();
+  if (e.data.type === 'tripsync-buy' && e.data.buy) {
+    const b = e.data.buy;
+    const screen = currentRoute().screen;
+    state.tripBuy = { tripName: String(b.tripName), forId: String(b.forId), forName: b.forName ? String(b.forName) : null, days: Number(b.days) || 1 };
+    state.tripResume = screen;
+    state.selectedCountries = b.countries.map(String);
+    state.compareMode = false;
+    state.pw.buyFor = state.tripBuy.forId === 'Y' && state.tripBuy.forName ? 'Yoga' : null;
+    navigate('plans');
+  }
   // NETRA Power: aksi dari kartu eSIM squad di TripSync
   if (e.data.type === 'power-buy-for') {
     state.pw.buyFor = 'Yoga';

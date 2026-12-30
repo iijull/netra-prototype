@@ -1,6 +1,6 @@
 /* ================= DATE PICKER gaya iPhone ================= */
-const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const HARI=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const ROW=40; /* tinggi satu baris roda */
 const toIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const todayIso=()=>toIso(new Date());
@@ -8,16 +8,16 @@ const todayIso=()=>toIso(new Date());
 const dpNow=()=>{const n=new Date();return S.form&&S.form.edit&&S.form.start&&dt(S.form.start)<n?dt(S.form.start):n;};
 const span=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const dShort=s=>`${dt(s).getDate()} ${MON[dt(s).getMonth()]}`;
-const dLong=s=>s?`${DAYNAME[dt(s).getDay()]}, ${dShort(s)} ${dt(s).getFullYear()}`:'Pilih tanggal';
-const lama=(a,b)=>{const n=span(a,b);return n?`${n+1} hari · ${n} malam`:'1 hari';};
+const dLong=s=>s?`${DAYNAME[dt(s).getDay()]}, ${dShort(s)} ${dt(s).getFullYear()}`:'Pick a date';
+const lama=(a,b)=>{const n=span(a,b);return n?`${n+1} days · ${n} malam`:'1 day';};
 const years=()=>{const y=new Date().getFullYear();return [y,y+1,y+2,y+3];};
 
 /* kartu tanggal di form */
 function dateField(){const f=S.form;
  if(f.tpl){const e=f.start?addDays(f.start,f.tn-1):'';
-  return `<div class="field"><label>Tanggal trip</label><div class="datecard"><button data-act="openDates" data-v="start"><small>Berangkat</small><b>${f.start?dShort(f.start):'Pilih'}</b><small>${f.start?HARI[dt(f.start).getDay()]+' · '+dt(f.start).getFullYear():'tanggal'}</small></button><span class="nights">${f.tn} hari</span><div style="flex:1;text-align:right;padding:8px 12px"><small>Pulang</small><b style="${e?'':'color:var(--tertiary)'}">${e?dShort(e):'Otomatis'}</b><small>${e?HARI[dt(e).getDay()]+' · '+dt(e).getFullYear():'ikut durasi'}</small></div></div><div class="t-cap c2" style="margin-top:6px">Lama trip mengikuti template (${f.tn} hari). Pilih tanggal berangkat saja.</div></div>`;}
- const side=(k,label)=>`<button data-act="openDates" data-v="${k}"><small>${label}</small><b>${f[k]?dShort(f[k]):'Pilih'}</b><small>${f[k]?HARI[dt(f[k]).getDay()]+' · '+dt(f[k]).getFullYear():'tanggal'}</small></button>`;
- return `<div class="field"><label>Tanggal trip</label><div class="datecard">${side('start','Berangkat')}<span class="nights">${f.start&&f.end?span(f.start,f.end)+1+' hari':ic(P.cal,'#0072b1',16)}</span>${side('end','Pulang')}</div></div>`;}
+  return `<div class="field"><label>Trip dates</label><div class="datecard"><button data-act="openDates" data-v="start"><small>Depart</small><b>${f.start?dShort(f.start):'Pick'}</b><small>${f.start?HARI[dt(f.start).getDay()]+' · '+dt(f.start).getFullYear():'date'}</small></button><span class="nights">${f.tn} days</span><div style="flex:1;text-align:right;padding:8px 12px"><small>Return</small><b style="${e?'':'color:var(--tertiary)'}">${e?dShort(e):'Automatic'}</b><small>${e?HARI[dt(e).getDay()]+' · '+dt(e).getFullYear():'ikut durasi'}</small></div></div><div class="t-cap c2" style="margin-top:6px">Trip length follows the template (${f.tn} days). Just pick your departure date.</div></div>`;}
+ const side=(k,label)=>`<button data-act="openDates" data-v="${k}"><small>${label}</small><b>${f[k]?dShort(f[k]):'Pick'}</b><small>${f[k]?HARI[dt(f[k]).getDay()]+' · '+dt(f[k]).getFullYear():'date'}</small></button>`;
+ return `<div class="field"><label>Trip dates</label><div class="datecard">${side('start','Depart')}<span class="nights">${f.start&&f.end?span(f.start,f.end)+1+' days':ic(P.cal,'#0072b1',16)}</span>${side('end','Return')}</div></div>`;}
 
 function dpGrid(){const p=S.dp,min=toIso(dpNow()),first=new Date(p.y,p.m,1).getDay(),len=new Date(p.y,p.m+1,0).getDate();
  const range=p.start&&p.end&&p.start!==p.end;let cells='';
@@ -32,13 +32,13 @@ function dpWheel(){return `<div class="wheel"><div class="band"></div>
  <div class="col" data-wheel="y">${years().map((x,i)=>`<button data-act="dpSpin" data-v="${i}">${x}</button>`).join('')}</div></div>`;}
 
 SH.dates=()=>{const p=S.dp,now=dpNow(),atMin=p.y*12+p.m<=now.getFullYear()*12+now.getMonth();
- const end=(k,label)=>S.form.tpl&&k==='end'?`<button class="" disabled style="opacity:.6"><small>${label} · otomatis</small><b>${p.end?dLong(p.end):'Ikut durasi'}</b></button>`:`<button class="${p.mode===k?'on':''}" data-act="dpMode" data-v="${k}"><small>${label}</small><b>${dLong(p[k])}</b></button>`;
- return {title:p.mode==='start'?'Kapan berangkat?':'Kapan pulang?',sub:p.start&&p.end?lama(p.start,p.end):p.start?'Sekarang pilih tanggal pulang':'Pilih tanggal berangkat',body:`
- <div class="dp-ends">${end('start','Berangkat')}${end('end','Pulang')}</div>
+ const end=(k,label)=>S.form.tpl&&k==='end'?`<button class="" disabled style="opacity:.6"><small>${label} · auto</small><b>${p.end?dLong(p.end):'Set by length'}</b></button>`:`<button class="${p.mode===k?'on':''}" data-act="dpMode" data-v="${k}"><small>${label}</small><b>${dLong(p[k])}</b></button>`;
+ return {title:p.mode==='start'?'When do you leave?':'When do you come back?',sub:p.start&&p.end?lama(p.start,p.end):p.start?'Now pick your return date':'Pick your departure date',body:`
+ <div class="dp-ends">${end('start','Depart')}${end('end','Return')}</div>
  <div class="dp-bar"><button class="dp-title ${p.wheel?'open':''}" data-act="dpToggle" aria-expanded="${p.wheel}"><span id="dpTitle">${BULAN[p.m]} ${p.y}</span>${ic(P.chev,'#0089d0',18,3)}</button>
-  ${p.wheel?'':`<button class="dp-nav" data-act="dpNav" data-v="-1" ${atMin?'disabled':''} aria-label="Bulan sebelumnya">${ic(P.back,'#0089d0',22,2.6)}</button><button class="dp-nav" data-act="dpNav" data-v="1" aria-label="Bulan berikutnya">${ic(P.chev,'#0089d0',22,2.6)}</button>`}</div>
+  ${p.wheel?'':`<button class="dp-nav" data-act="dpNav" data-v="-1" ${atMin?'disabled':''} aria-label="Previous month">${ic(P.back,'#0089d0',22,2.6)}</button><button class="dp-nav" data-act="dpNav" data-v="1" aria-label="Next month">${ic(P.chev,'#0089d0',22,2.6)}</button>`}</div>
  <div class="dp-body">${p.wheel?dpWheel():dpGrid()}</div>
- ${bp('Simpan tanggal','data-act="dpApply"',!(p.start&&p.end))}`};};
+ ${bp('Save dates','data-act="dpApply"',!(p.start&&p.end))}`};};
 
 /* ---------- roda bulan & tahun ---------- */
 function paintWheel(col){const at=col.scrollTop/ROW;[...col.children].forEach((b,i)=>{const d=i-at;

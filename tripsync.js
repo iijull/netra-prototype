@@ -14,22 +14,22 @@ export const TRIPSYNC_ENTRY = {
 };
 export const isTripSyncScreen = (screen) => Object.hasOwn(TRIPSYNC_ENTRY, screen);
 
-const SRC = 'tripsync-app/index.html?embed=1&v=261230083429';
+const SRC = 'tripsync-app/index.html?embed=1&v=261230101058';
 
-export function renderTripSyncEmbed(screen) {
+export function renderTripSyncEmbed(screen, resume = false) {
   const hash = TRIPSYNC_ENTRY[screen] || '#trips';
-  return `<iframe class="ts-embed" id="ts-embed" src="${SRC}${hash}" title="NETRA TripSync" allow="clipboard-write"></iframe>`;
+  return `<iframe class="ts-embed" id="ts-embed" src="${SRC}${resume ? '&resume=1' : ''}${hash}" title="NETRA TripSync" allow="clipboard-write"></iframe>`;
 }
 
 /* Trip yang sedang berjalan. Satu trip → kartu biasa; lebih dari satu → carousel. */
 const LIVE_TRIPS = [
   {
-    title: 'Trip Jepang–Korea', day: 1, next: 'Senso-ji · 14.00', place: 'Kumpul di Kaminarimon Gate', live: 3, checkin: 1,
+    title: 'Japan–Korea Trip', day: 1, next: 'Senso-ji · 14.00', place: 'Meet at Kaminarimon Gate', live: 3, checkin: 1,
     people: [['R', '#0089d0'], ['D', '#e8453c'], ['B', '#0ea672'], ['S', '#e8890c'], ['Y', '#6c47e8']],
     tone: '',
   },
   {
-    title: 'Weekend Bali', day: 2, next: 'Sunset di Uluwatu · 17.30', place: 'Kumpul di Parkiran Pura Uluwatu', live: 4, checkin: 2,
+    title: 'Weekend Bali', day: 2, next: 'Sunset at Uluwatu · 17.30', place: 'Meet at Uluwatu Temple parking', live: 4, checkin: 2,
     people: [['A', '#e8890c'], ['N', '#6c47e8'], ['K', '#0ea672'], ['M', '#e8453c']],
     tone: 'is-teal',
   },
@@ -39,14 +39,14 @@ function liveTripCard(t, ICONS, single) {
   return `
     <button type="button" class="ts-home-widget ${t.tone} ${single ? '' : 'ts-live-slide'}" data-action="go" data-target="tripsync-trip">
       <div class="ts-home-widget-top">
-        <span class="ts-live-pill"><i></i> LIVE TRIPSYNC · HARI ${t.day}</span>
+        <span class="ts-live-pill"><i></i> LIVE TRIPSYNC · DAY ${t.day}</span>
         <span class="ts-avatar-stack">${t.people.slice(0, 4).map(([n, c]) => `<i style="background:${c}">${n}</i>`).join('')}</span>
       </div>
       <strong class="ts-home-widget-title">${t.title}</strong>
       <div class="ts-home-widget-next">
         <span style="display:grid;color:var(--brand-lime)">${ICONS.compass}</span>
         <div style="flex:1;min-width:0;text-align:left">
-          <strong>Berikutnya: ${t.next}</strong>
+          <strong>Next: ${t.next}</strong>
           <small>${t.place} · ${t.live} Live, ${t.checkin} Check-in</small>
         </div>
         <span style="color:rgba(255,255,255,.7)">${ICONS.chevronRight}</span>
@@ -58,9 +58,9 @@ function liveTripCard(t, ICONS, single) {
 export function renderHomeTripSyncWidget(ICONS) {
   if (LIVE_TRIPS.length < 2) return liveTripCard(LIVE_TRIPS[0], ICONS, true);
   return `
-    <div class="ts-live-carousel" role="region" aria-roledescription="carousel" aria-label="Trip yang sedang berjalan">
+    <div class="ts-live-carousel" role="region" aria-roledescription="carousel" aria-label="Trips happening now">
       <div class="ts-live-track">${LIVE_TRIPS.map((t) => liveTripCard(t, ICONS, false)).join('')}</div>
-      <div class="ts-live-dots" role="tablist" aria-label="Pilih trip">
+      <div class="ts-live-dots" role="tablist" aria-label="Choose trip">
         ${LIVE_TRIPS.map((t, i) => `<button type="button" class="${i === 0 ? 'is-active' : ''}" data-live-dot="${i}" aria-label="${t.title}"></button>`).join('')}
       </div>
     </div>`;

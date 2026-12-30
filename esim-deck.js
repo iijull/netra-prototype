@@ -2,10 +2,10 @@
    Pembeli hanya melihat pemakaian (sisa kuota, masa aktif, status), tanpa lokasi atau aplikasi.
    Penerima diberi tahu dan bisa berhenti berbagi kapan saja. */
 const GIFTS = [
-  { id: 'rafi', labelColor: '#60b7eb', label: 'Cousin', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '28 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
-  { id: 'sasa', labelColor: '#f472b6', label: 'Family', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '2 Jan 2027', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
-  { id: 'nadia', labelColor: '#fbbf24', label: 'Work', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Nadia', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '24 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
-  { id: 'bima', labelColor: '#a4ea6b', label: 'College friend', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '30 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
+  { id: 'rafi', labelColor: '#60b7eb', label: 'Cousin', pkg: 'Korea eSIM', bg: '#e0f2fe', countries: ['kr'], daysTotal: 10, used: 180, name: 'Rafi', title: 'Korea Trip', total: 5, left: 2.9, days: 6, until: '26 Dec 2026', cover: 'South Korea', order: 'NTR-47102', since: '12 Dec' },
+  { id: 'sasa', labelColor: '#f472b6', label: 'Family', pkg: 'Taiwan eSIM', bg: '#fef3c7', countries: ['tw'], daysTotal: 15, used: 640, name: 'Sasa', title: 'Taiwan Trip', total: 20, left: 15.5, days: 11, until: '31 Dec 2026', cover: 'Taiwan', order: 'NTR-47955', since: '18 Dec' },
+  { id: 'nadia', labelColor: '#fbbf24', label: 'Work', extra: true, pkg: 'Singapore eSIM', bg: '#dcfce7', countries: ['sg'], daysTotal: 7, used: 310, name: 'Nadia', title: 'Singapore Trip', total: 5, left: 0.8, days: 2, until: '22 Dec 2026', cover: 'Singapore', order: 'NTR-47310', since: '15 Dec' },
+  { id: 'bima', labelColor: '#a4ea6b', label: 'College friend', extra: true, pkg: 'Malaysia eSIM', bg: '#fce7f3', countries: ['my'], daysTotal: 10, used: 220, name: 'Bima', title: 'Malaysia Trip', total: 10, left: 7.2, days: 8, until: '28 Dec 2026', cover: 'Malaysia', order: 'NTR-47620', since: '16 Dec' },
 ];
 /* Badge label pembeli: warna pilihan sebagai titik dan latar tipis */
 export const labelBadge = (label, color = '#a4ea6b') => (label
@@ -36,11 +36,11 @@ function moreTile(deck, ICONS, p, action) {
   if (!deck || deck.hidden < 1) return '';
   return `
     <div class="ed-more" role="group" aria-label="More eSIMs">
-      <button type="button" class="ed-more-btn" data-action="${action}" aria-label="Lihat semua eSIM (${deck.total})">
+      <button type="button" class="ed-more-btn" data-action="${action}" aria-label="See all eSIMs (${deck.total})">
         <span class="ed-more-ico">${ICONS.chevronRight}</span>
-        <strong>Lihat semua</strong>
+        <strong>See all</strong>
         <span class="ed-more-count">(${deck.total})</span>
-        <span class="ed-more-chip">+${deck.hidden} lagi</span>
+        <span class="ed-more-chip">+${deck.hidden} more</span>
         ${deck.attention ? `<span class="ed-more-warn"><i></i>${deck.attention} hampir habis</span>` : ''}
       </button>
     </div>`;
