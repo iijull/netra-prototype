@@ -18,14 +18,14 @@ import {
   HOW_IT_WORKS_FAQS,
 } from '../data.js';
 import { allGifts, giftById, labelBadge } from '../esim-deck.js';
-import { ICONS } from '../icons.js';
+import { ICONS } from '../icons.js?v=261230140435';
 
 import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230135938';
-import { createLocale } from './locale.js?v=261230135938';
+} from './gift.js?v=261230140435';
+import { createLocale } from './locale.js?v=261230140435';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);
@@ -726,8 +726,8 @@ function requestLogin(resume = null) {
     <div class="row"><img src="../assets/netra2027-logo.png" height="24" alt="NETRA"><button class="d-close-btn" data-modal-close aria-label="Tutup">${ICONS.x}</button></div>
     <h1 id="d-modal-title">Masuk atau daftar</h1>
     <p>${state.page === 'checkout' ? 'Masuk untuk melanjutkan pembayaran. Pilihan paket dan vouchermu tetap tersimpan.' : 'Kelola eSIM, isi ulang, dan lihat pesananmu. Kamu tetap bisa mencari paket sebagai tamu.'}</p>
-    <button class="btn btn--secondary btn--full" data-action="login-provider" data-provider="Google">Lanjutkan dengan Google</button>
-    <button class="btn btn--navy btn--full" data-action="login-provider" data-provider="Apple">Lanjutkan dengan Apple</button>
+    <button class="btn btn--secondary btn--full" data-action="login-provider" data-provider="Google">${ICONS.google}Lanjutkan dengan Google</button>
+    <button class="btn btn--navy btn--full" data-action="login-provider" data-provider="Apple">${ICONS.apple}Lanjutkan dengan Apple</button>
 ${state.biometric ? `<button class="btn btn--soft" data-action="login-provider" data-provider="${esc(state.lastProvider)}">${lang('Login biometrik · Simulasi', 'Biometric login · Simulation')}</button>` : ''}
     <small>Simulasi NETRA 2027 · Menggunakan akun demo tanpa mengakses akun Google atau Apple kamu.</small>
     <button class="link-btn" data-modal-close>Kembali sebagai tamu</button>
