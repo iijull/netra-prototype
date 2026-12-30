@@ -1,16 +1,37 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NETRA 2027 — Web Desktop</title>
+    <link
+      rel="preload"
+      href="./fonts/poppins-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/poppins-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./world-hero.jpg"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..900;1,6..12,400..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,700..900&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./desktop.css?v=shop2" />
+    <link rel="stylesheet" href="../gift-reveal.css?v=261230101058" />
+    <link rel="stylesheet" href="./desktop.css?v=261230101058" />
     <script>
       try {
         var q = new URLSearchParams(location.search).get('theme');
@@ -54,6 +75,6 @@
       aria-atomic="true"
     ></div>
 
-    <script type="module" src="./desktop.js?v=shop2"></script>
+    <script type="module" src="./desktop.js?v=261230101058"></script>
   </body>
 </html>
