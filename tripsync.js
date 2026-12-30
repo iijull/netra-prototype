@@ -14,7 +14,7 @@ export const TRIPSYNC_ENTRY = {
 };
 export const isTripSyncScreen = (screen) => Object.hasOwn(TRIPSYNC_ENTRY, screen);
 
-const SRC = 'tripsync-app/index.html?embed=1&v=261230110418';
+const SRC = 'tripsync-app/index.html?embed=1&v=261230110806';
 
 export function renderTripSyncEmbed(screen, resume = false) {
   const hash = TRIPSYNC_ENTRY[screen] || '#trips';
