@@ -24,8 +24,8 @@ import {
   createGiftFlow,
   newGift,
   showReveal,
-} from './gift.js?v=261230113558';
-import { createLocale } from './locale.js?v=261230113558';
+} from './gift.js?v=261230133722';
+import { createLocale } from './locale.js?v=261230133722';
 const locale = createLocale(ALL_COUNTRIES);
 // Hari demo, sama dengan app: hari pertama trip Jepang–Korea.
 const DEMO_TODAY = new Date(2026, 11, 20, 12);

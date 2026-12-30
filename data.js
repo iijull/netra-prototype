@@ -591,11 +591,11 @@ export const PAYMENT_METHODS = [
 
 // Exact Figma VC-02 Vouchers
 export const VOUCHERS = [
-  { code: 'NATARU20', stub: '20%', stubStyle: 'blue', title: 'eSIM Japan – 20% off', meta: 'Max. IDR 50.000 · Min. IDR 150.000 · Ends 5 Jan', percent: 20, discountIDR: 50000, minSpend: 150000 },
-  { code: 'NETRA10', stub: '10K', stubStyle: 'blue', title: 'IDR 10.000 off travel eSIMs', meta: 'Min. IDR 100.000 · Ends 31 Dec', discountIDR: 10000, minSpend: 100000 },
-  { code: 'GIFTDAY', stub: '25K', stubStyle: 'lime', title: 'IDR 25.000 off gifts', meta: 'Min. IDR 150.000 · Ends 15 Jan', discountIDR: 25000, minSpend: 150000 },
-  { code: 'FREEONGKIR', stub: 'FREE', stubStyle: 'lime', title: 'NETRA Card – Free delivery', meta: 'Max. IDR 25.000 · All NETRA Card orders · Ends 31 Dec', note: 'Order a NETRA Card to use this', discountIDR: 25000, minSpend: 0, requiresNetraCard: true },
-  { code: 'LOCAL15', stub: '15%', stubStyle: 'muted', title: '15% off eSIM Indonesia', meta: 'Min. IDR 50.000 · Ends 31 Dec', note: 'Add an eSIM Indonesia to use this', discountIDR: 15000, minSpend: 50000, requiresIndonesia: true },
+  { code: 'NATARU20', stub: '20%', stubStyle: 'blue', title: 'eSIM Japan – 20% off', appliesTo: (l) => l.type === 'Travel' && l.countries.includes('jp'), note: 'For Japan travel eSIMs only', meta: 'Max. IDR 50.000 · Min. IDR 150.000 · Ends 5 Jan', percent: 20, discountIDR: 50000, minSpend: 150000 },
+  { code: 'NETRA10', stub: '10K', stubStyle: 'blue', title: 'IDR 10.000 off travel eSIMs', appliesTo: (l) => l.type === 'Travel', note: 'For travel eSIMs only', meta: 'Min. IDR 100.000 · Ends 31 Dec', discountIDR: 10000, minSpend: 100000 },
+  { code: 'GIFTDAY', stub: '25K', stubStyle: 'lime', title: 'IDR 25.000 off gifts', appliesTo: (l) => l.gift, note: 'Send a gift to use this', meta: 'Min. IDR 150.000 · Ends 15 Jan', discountIDR: 25000, minSpend: 150000 },
+  { code: 'FREEONGKIR', stub: 'FREE', stubStyle: 'lime', title: 'NETRA Card – Free delivery', meta: 'Max. IDR 25.000 · All NETRA Card orders · Ends 31 Dec', note: 'Order a NETRA Card to use this', discountIDR: 25000, minSpend: 0, appliesTo: (l) => l.type === 'Netra Card' },
+  { code: 'LOCAL15', stub: '15%', stubStyle: 'muted', title: '15% off eSIM Indonesia', meta: 'Min. IDR 50.000 · Ends 31 Dec', note: 'Add an eSIM Indonesia to use this', discountIDR: 15000, minSpend: 50000, appliesTo: (l) => l.type === 'Indonesia' },
 ];
 
 /* Satu sumber voucher untuk halaman Promo Code dan sheet Vouchers (checkout). */
@@ -641,7 +641,7 @@ export const INITIAL_ESIMS = [
     id: 'esim-kr-3',
     name: 'Korea eSIM',
     label: 'Sis',
-    labelBg: '#ede9fe',
+    labelBg: '#e5e0fe',
     countries: ['kr'],
     primary: false,
     status: 'Preparing',
@@ -656,7 +656,7 @@ export const INITIAL_ESIMS = [
     id: 'esim-tsel-4',
     name: 'Telkomsel',
     label: 'Home',
-    labelBg: '#e3f8f0',
+    labelBg: '#dbeafe',
     logo: './assets/logo-telkomsel.png',
     countries: ['id'],
     primary: false,

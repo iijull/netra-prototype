@@ -4,8 +4,8 @@ import {
   paletteFor,
   syncGiftPreview,
   updateGiftPreview,
-} from '../gift-card.js?v=261230113558';
-import { openGiftReveal } from '../gift-reveal.js?v=261230113558';
+} from '../gift-card.js?v=261230133722';
+import { openGiftReveal } from '../gift-reveal.js?v=261230133722';
 
 export const MAX_RECIPIENTS = 10;
 export const LABEL_COLORS = [

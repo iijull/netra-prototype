@@ -3,16 +3,16 @@ import {
   TRAVEL_PLANS, INDONESIA_PLANS, PAYMENT_METHODS, VOUCHERS, voucherDiscount,
   INITIAL_ESIMS, INITIAL_NETRA_PROFILES, INITIAL_CART,
   TRANSACTIONS, NOTIFICATIONS, NETRA_CARD_FAQS, HOW_IT_WORKS_FAQS,
-} from './data.js?v=261230113558';
-import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230113558';
-import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230113558';
+} from './data.js?v=261230133722';
+import { openGiftReveal, syncGiftReveal } from './gift-reveal.js?v=261230133722';
+import { THEMES, paletteFor, syncGiftPreview, updateGiftPreview } from './gift-card.js?v=261230133722';
 import { ICONS } from './icons.js';
 // TripMix brand icon (Figma gis:search-map), inlined so the lens and pin can animate separately (see .tmx-* in styles.css)
 const TMX_INNER = `<g class="tmx-lens"><path d="M8.17965 2.03916C6.08305 2.03916 3.98623 2.83622 2.39167 4.43056C-0.797224 7.61969 -0.797224 12.8176 2.39167 16.0065C5.37685 18.9915 10.1134 19.1671 13.3226 16.5625L14.1093 17.3494C14.0648 17.5094 14.0545 17.6633 14.079 17.8006C14.1035 17.9378 14.1624 18.0551 14.2514 18.1443L19.9606 23.8535C20.1239 24.0167 20.3781 24.0755 20.6673 24.0171C20.9565 23.9587 21.257 23.7878 21.5028 23.542C21.7486 23.2962 21.9195 22.9956 21.978 22.7064C22.0364 22.4172 21.9775 22.163 21.8144 21.9998L16.1054 16.2906C16.0161 16.2014 15.8988 16.1425 15.7614 16.118C15.6241 16.0934 15.47 16.1038 15.3098 16.1484L14.5231 15.3615C17.1277 12.1524 16.9526 7.41575 13.9674 4.43078C12.3731 2.836 10.2762 2.03916 8.17965 2.03916ZM8.17965 3.8469C9.80699 3.8469 11.4345 4.47038 12.6815 5.71713C13.2743 6.30737 13.7447 7.00888 14.0657 7.7814C14.3866 8.55392 14.5519 9.38223 14.5519 10.2188C14.5519 11.0553 14.3866 11.8836 14.0657 12.6561C13.7447 13.4287 13.2743 14.1302 12.6815 14.7204C12.0913 15.3132 11.3898 15.7836 10.6172 16.1046C9.84472 16.4256 9.01641 16.5908 8.17987 16.5908C7.34333 16.5908 6.51502 16.4256 5.7425 16.1046C4.96999 15.7836 4.26847 15.3132 3.67823 14.7204C3.08542 14.1302 2.61503 13.4287 2.29406 12.6561C1.97309 11.8836 1.80786 11.0553 1.80786 10.2188C1.80786 9.38223 1.97309 8.55392 2.29406 7.7814C2.61503 7.00888 3.08542 6.30737 3.67823 5.71713C4.92497 4.47038 6.55253 3.8469 8.17965 3.8469Z" fill="#3e3567"/><path d="M14.079 17.8006C14.0545 17.6634 14.0648 17.5094 14.1093 17.3495L15.3098 16.1485C15.47 16.1039 15.624 16.0935 15.7614 16.118C15.8988 16.1425 16.0161 16.2014 16.1054 16.2906L21.8144 21.9998C21.9775 22.1631 22.0364 22.4172 21.978 22.7064C21.9195 22.9957 21.7486 23.2962 21.5028 23.542C21.257 23.7878 20.9565 23.9587 20.6673 24.0172C20.378 24.0756 20.1239 24.0167 19.9606 23.8535L14.2514 18.1443C14.1624 18.0551 14.1035 17.9379 14.079 17.8006Z" fill="#5233fd"/><path d="M6.54 13.4407L4.27664 14.1836C5.2344 15.1092 6.48991 15.6643 7.81908 15.7498L6.54 13.4407ZM13.7483 11.0757L8.14358 12.9149L9.61868 15.5769C10.4118 15.3681 11.1497 14.9886 11.7808 14.465C12.8222 13.6079 13.5205 12.4049 13.7483 11.0757ZM2.56834 9.5636C2.45768 10.6784 2.68293 11.8008 3.21514 12.7866L5.30954 12.0995L2.56834 9.5636ZM13.2005 7.53212L12.0338 9.89316L13.7754 9.32204C13.6858 8.69731 13.4914 8.09218 13.2005 7.53212Z" fill="#AFCB27"/></g><g class="tmx-pin"><path d="M7.98093 0C5.67696 0 3.78955 1.88191 3.78955 4.17934C3.78955 5.06956 4.07333 5.89717 4.55456 6.57721L7.46909 10.5309C7.87739 11.0641 8.14948 10.9629 8.48898 10.5027L11.7045 6.11697C11.7679 5.9985 11.8213 5.87492 11.8641 5.74754C12.0626 5.26253 12.1726 4.7328 12.1726 4.17934C12.1726 1.88191 10.2852 0 7.98093 0ZM7.98093 1.95827C9.22166 1.95827 10.2089 2.94205 10.2089 4.17934C10.2089 5.41663 9.22166 6.40144 7.98093 6.40144C6.74019 6.40144 5.75332 5.41663 5.75332 4.17934C5.75332 2.94205 6.74054 1.95827 7.98093 1.95827Z" fill="#FF4D4D"/></g>`;
 const tripmixIcon = (h = 24) => `<svg class="tmx-icon" viewBox="0 0 22 24.0392" width="${Math.round(h * 22 / 24)}" height="${h}" aria-hidden="true" focusable="false">${TMX_INNER}</svg>`;
 
-import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry, isTripSyncScreen } from './tripsync.js?v=261230113558';
-import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230113558';
+import { renderTripSyncEmbed, renderHomeTripSyncWidget, setNewTripHash, setTripEntry, isTripSyncScreen } from './tripsync.js?v=261230133722';
+import { renderPhaseDemo, renderPhaseHero, phaseHeadline, renderTripHandoff, renderBantuSheet, newTripHash, esimDeck, renderGiftCard, esimCarousel, giftEsim, giftById, labelBadge, allGifts, renderSentGift } from './power.js?v=261230133722';
 
 // ============================================================================
 // APP STATE
@@ -75,7 +75,7 @@ const state = {
   // BC-20 Cari Destinasi (multi-select matching Figma)
   searchQuery: '',
   selectedRegion: null, // null | 'Asia' | 'Europe' | 'Middle East'
-  selectedCountries: ['jp', 'tw'],
+  selectedCountries: [],
 
   // Plans & Filters (12 Filters + 18 Sort matching Figma)
   planFilterDataMin: 0,      // 0, 3, 5, 10, 20, 50
@@ -155,7 +155,8 @@ const state = {
   myEsimTab: 'for-me',
   myEsimFilter: 'Active',
   activeEsimId: 'esim-jp-1',
-  selectedTopupPlan: 'same', // 'same' | '5gb' | '20gb'
+  selectedTopupPlan: 'same', // 'same' atau id paket
+  topupShowAll: null,
 
   // Install eSIM
   installStep: 0,
@@ -567,18 +568,59 @@ function getFilteredPlans() {
   return list;
 }
 
+// Top up hanya menawarkan paket yang mencakup SEMUA negara di eSIM itu (eSIM-nya tetap sama)
+function topupChoices(esim) {
+  const countries = esim.countries?.length ? esim.countries : ['id'];
+  const { exact, wider } = getPlanSections(countries);
+  const plans = [...exact, ...wider].filter((p) => p.topup !== false).sort((a, b) => a.priceIDR - b.priceIDR);
+  const gb = esim.lastPlan?.gb ?? esim.quotaTotalGB;
+  const days = esim.lastPlan?.days ?? esim.daysTotal;
+  const matches = exact.filter((p) => p.quotaGB === gb && p.days === days);
+  const same = { gb, days, price: esim.lastPlan?.price ?? (matches.find((p) => p.network === '5G') || matches[0] || plans[0])?.priceIDR ?? 185000, label: `${gb} GB · ${days} days` };
+  const others = plans.filter((p) => !(p.quotaGB === gb && p.days === days));
+  const picks = [others.find((p) => p.quotaGB < gb), others.find((p) => p.quotaGB > gb)].filter(Boolean);
+  others.forEach((p) => { if (picks.length < 2 && !picks.includes(p)) picks.push(p); });
+  return { same, picks, others };
+}
+
 function getTopupOption() {
-  if (state.selectedTopupPlan === '5gb') return { gb: 5, days: 15, price: 149000, label: '5 GB · 15 days' };
-  if (state.selectedTopupPlan === '20gb') return { gb: 20, days: 30, price: 489000, label: '20 GB · 30 days' };
-  return { gb: 10, days: 15, price: 185000, label: '10 GB · 15 days' };
+  const { same, others } = topupChoices(getActiveEsim());
+  const p = others.find((x) => x.id === state.selectedTopupPlan);
+  return p ? { gb: p.quotaGB, days: p.days, price: p.priceIDR, label: `${p.quotaGB} GB · ${p.days} days` } : same;
 }
 
 // Voucher: satu data & satu tampilan untuk halaman Promo Code dan sheet Vouchers
-function isVoucherUsable(v) {
-  if (v.requiresIndonesia && state.checkoutMode !== 'indonesia') return false;
-  if (v.requiresNetraCard && state.checkoutMode !== 'netra-card') return false;
-  return true;
+// Isi checkout saat ini, untuk mengecek syarat voucher. amount null = seluruh subtotal
+function checkoutLines() {
+  const mode = state.checkoutMode;
+  if (mode === 'cart') {
+    return state.cart.filter((i) => i.selected).map((i) => ({ type: i.type, gift: i.whoFor === 'gift', countries: i.countries || ['id'], amount: i.priceIDR * i.qty }));
+  }
+  const line = (type, countries, gift = false) => [{ type, countries, gift, amount: null }];
+  if (mode === 'indonesia') return line('Indonesia', ['id']);
+  if (mode === 'netra-card') return line('Netra Card', []);
+  if (mode === 'topup') {
+    const esim = getActiveEsim();
+    const local = esim.countries.join() === 'id';
+    return line(local ? 'Indonesia' : 'Travel', esim.countries, Boolean(esim.gift));
+  }
+  if (mode === 'tripmix') return line('Travel', state.tripmix.countries.length ? state.tripmix.countries : ['jp', 'sg', 'kr']);
+  if (mode === 'gift') {
+    const draft = state.giftDraft || planBase(getPlan());
+    return line(draft.type || 'Travel', draft.countries || ['id'], true);
+  }
+  return line('Travel', getPlan().countries);
 }
+
+// Bagian dari subtotal yang memenuhi syarat voucher (0 = voucher tidak berlaku di pesanan ini)
+function voucherBase(v, subtotal) {
+  return checkoutLines().filter(v.appliesTo).reduce((sum, l) => sum + (l.amount ?? subtotal), 0);
+}
+const isVoucherUsable = (v) => checkoutLines().some(v.appliesTo);
+const voucherSaving = (v, subtotal) => {
+  const base = voucherBase(v, subtotal);
+  return base > 0 && base >= v.minSpend ? voucherDiscount(v, base) : 0;
+};
 
 // mode: 'select' (sheet checkout) | 'copy' (Promo, tersedia) | 'claimed' (Promo, sudah dipakai)
 function renderVoucherTicket(v, mode, opts = {}) {
@@ -746,7 +788,7 @@ function getCheckoutSummary() {
   const pm = getPaymentMethod();
   const paymentFee = pm.feeIDR;
   const voucherObj = VOUCHERS.find((v) => v.code === state.appliedVoucher);
-  const discount = voucherObj && isVoucherUsable(voucherObj) && subtotal >= voucherObj.minSpend ? voucherDiscount(voucherObj, subtotal) : 0;
+  const discount = voucherObj ? voucherSaving(voucherObj, subtotal) : 0;
   const total = Math.max(0, subtotal + serviceFee + paymentFee - discount);
 
   return { subtotal, serviceFee, paymentFee, voucherObj, discount, total, title, spec, flags, tags };
@@ -1016,14 +1058,6 @@ function navigate(screen, params = {}, direction = 'forward') {
     render();
     viewport.scrollTop = 0;
   }, direction === 'reset' ? 'tab' : direction, origin);
-
-  if (screen === 'indonesia') {
-    setTimeout(() => {
-      if (currentRoute().screen === 'indonesia' && !sheetDialog.open) {
-        openNamedSheet('wni-notice');
-      }
-    }, 320);
-  }
 }
 
 function goBack() {
@@ -1267,7 +1301,7 @@ function renderOnboarding() {
 }
 
 /* Perangkat terdeteksi (simulasi prototype — browser tidak bisa membaca dukungan eSIM sungguhan) */
-const DEVICE = { name: 'Device ini', esim: true };
+const DEVICE = { name: 'This phone', esim: true };
 
 function renderHome() {
   if (!state.deviceChipSeen && !state.deviceChipTimer) {
@@ -1334,6 +1368,10 @@ function renderHome() {
               ${cartCount > 0 ? `<span class="icon-badge">${cartCount}</span>` : ''}
             </button>
           ` : `
+            <button type="button" class="icon-btn icon-btn--glass" aria-label="Cart" data-action="go" data-target="cart">
+              ${ICONS.bag}
+              ${cartCount > 0 ? `<span class="icon-badge">${cartCount}</span>` : ''}
+            </button>
             <button type="button" class="btn btn--xs" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;padding:0 16px;border-radius:999px" data-action="open-sheet" data-sheet="login">Sign in</button>
           `}
         </div>
@@ -1347,7 +1385,7 @@ function renderHome() {
         <div class="device-chip-clip">
           <div class="device-chip is-new">
             <span class="device-chip-icon">${ICONS.phone}<i>${ICONS.check}</i></span>
-            <span class="device-chip-text"><strong>${DEVICE.name}</strong> mendukung eSIM</span>
+            <span class="device-chip-text"><strong>${DEVICE.name}</strong> supports eSIM</span>
             <span class="device-chip-timer" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="trk" cx="12" cy="12" r="9" pathLength="100"/><circle class="bar" cx="12" cy="12" r="9" pathLength="100"/></svg></span>
           </div>
         </div>
@@ -1363,22 +1401,14 @@ function renderHome() {
       ${state.signedIn ? `
         ${esimDeckHtml}
       ` : `
-        <!-- Exact Figma 16 · Home Signed Out 3-step pill card -->
-        <button type="button" class="active-esim-card" style="padding:18px 14px;text-align:center" data-action="go" data-target="how-it-works">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-              <span style="width:44px;height:44px;border-radius:14px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center">${ICONS.globe}</span>
-              <span style="font-size:12.5px;font-weight:700">Pick a place</span>
-            </div>
-            <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-              <span style="width:44px;height:44px;border-radius:14px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center">${ICONS.card}</span>
-              <span style="font-size:12.5px;font-weight:700">Pay in IDR</span>
-            </div>
-            <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-              <span style="width:44px;height:44px;border-radius:14px;background:var(--brand-lime);color:var(--text-ink);display:grid;place-items:center">${ICONS.phone}</span>
-              <span style="font-size:12.5px;font-weight:700">Install in 1 tap</span>
-            </div>
-          </div>
+        <!-- Home signed out: satu kartu, tiga langkah berurutan -->
+        <button type="button" class="active-esim-card guest-how" data-action="go" data-target="how-it-works">
+          <span class="guest-how-head">How it works <span class="guest-how-more">See details ${ICONS.chevronRight}</span></span>
+          <span class="guest-how-steps">
+            <span><b>1</b>Pick a place</span>
+            <span><b>2</b>Pay in IDR</span>
+            <span><b>3</b>Install in 1 tap</span>
+          </span>
         </button>
       `}
 
@@ -1463,7 +1493,7 @@ function renderHome() {
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="section-head">
           <h2>Popular plans</h2>
-          <button type="button" class="link-btn" data-action="go" data-target="plans">Compare</button>
+          <button type="button" class="link-btn" data-action="go" data-target="plans" data-countries="jp,tw">Compare</button>
         </div>
         ${[TRAVEL_PLANS[1], TRAVEL_PLANS[3], TRAVEL_PLANS[5]].map((p) => renderHomePlanCard(p)).join('')}
       </div>
@@ -1569,7 +1599,7 @@ function renderSearch() {
       </div>
 
       ${!q ? `
-        <div class="overline">POPULER</div>
+        <div class="overline">POPULAR</div>
         <div class="pop-grid">
           ${POPULAR_DESTINATIONS.map((d) => {
             const active = sel.includes(d.id);
@@ -2108,7 +2138,7 @@ function renderCheckout() {
           <span style="width:40px;height:40px;border-radius:12px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center">${ICONS.tag}</span>
           <div style="flex:1">
             <strong style="display:block;font-size:15px;font-weight:800">Add a voucher</strong>
-            <small style="font-size:13px;color:var(--text-secondary)">${VOUCHERS.length} vouchers available</small>
+            <small style="font-size:13px;color:var(--text-secondary)">${VOUCHERS.some((v) => voucherSaving(v, sum.subtotal) > 0) ? `${plural(VOUCHERS.filter((v) => voucherSaving(v, sum.subtotal) > 0).length, 'voucher')} for this order` : 'See what you can use later'}</small>
           </div>
           <span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
         </button>
@@ -2368,7 +2398,7 @@ function renderPayment() {
 // ============================================================================
 // 10 · SUCCESS & IN-01 / IN-02 INSTALL eSIM
 // ============================================================================
-const ESIM_LABEL_COLORS = ['#c9f3e4', '#e3f8f0', '#fce7f3', '#ede9fe', '#e5e0fe', '#fef3c7'];
+const ESIM_LABEL_COLORS = ['#c9f3e4', '#dbeafe', '#fce7f3', '#e5e0fe', '#fef3c7', '#ffe4d6'];
 
 function renderSuccess() {
   const order = state.lastOrder || {
@@ -2977,9 +3007,12 @@ function renderEsimDetail() {
   const heroRegion = isLocal
     ? `${esim.name} · Indonesia`
     : (esim.countries || ['jp']).map((c) => getCountry(c).name).join(' · ');
-  const pricePaid = isLocal ? 35000 : esim.id === 'esim-jp-1' ? 180000 : 215000;
-  const txId = esim.id === 'esim-jp-1' ? 'MT-20261218-58213' : esim.id === 'esim-tsel-4' ? 'MT-20261218-58104' : 'MT-20261220-59011';
-  const ordId = esim.id === 'esim-jp-1' ? 'NTX-20261218-0042' : esim.id === 'esim-tsel-4' ? 'NTX-20261218-0039' : 'NTX-20261220-0098';
+  const receipt = esim.receipt || {};
+  const pricePaid = receipt.total ?? (isLocal ? 35000 : esim.id === 'esim-jp-1' ? 180000 : 215000);
+  const boughtAt = receipt.boughtAt || 'Fri, 18 Dec 2026 · 10:24';
+  const paidWith = receipt.paidWith || (esim.id === 'esim-jp-1' ? 'BCA Virtual Account' : 'GoPay');
+  const txId = receipt.txId || (esim.id === 'esim-jp-1' ? 'MT-20261218-58213' : esim.id === 'esim-tsel-4' ? 'MT-20261218-58104' : 'MT-20261220-59011');
+  const ordId = receipt.orderId || (esim.id === 'esim-jp-1' ? 'NTX-20261218-0042' : esim.id === 'esim-tsel-4' ? 'NTX-20261218-0039' : 'NTX-20261220-0098');
 
   return `
     <div class="nav-bar">
@@ -3113,9 +3146,9 @@ function renderEsimDetail() {
           <span>Order ID</span>
           <span class="purchase-val">${ordId} <button type="button" style="color:var(--brand-primary-strong);display:grid" aria-label="Copy Order ID" data-action="copy" data-copy="${ordId}" data-label="Order ID copied">${ICONS.copy}</button></span>
         </div>
-        <div class="purchase-row"><span>Bought on</span><strong>Fri, 18 Dec 2026 · 10:24</strong></div>
-        <div class="purchase-row"><span>Paid with</span><strong>GoPay</strong></div>
-        <div class="purchase-row"><span>Total</span><strong>${formatPrice(pricePaid)}</strong></div>
+        <div class="purchase-row"><span>Bought on</span><strong>${boughtAt}</strong></div>
+        <div class="purchase-row"><span>Paid with</span><strong>${escapeHtml(paidWith)}</strong></div>
+        <div class="purchase-row"><span>${receipt.partOfOrder ? 'Item price' : 'Total'}</span><strong>${formatPrice(pricePaid)}</strong></div>
         `}
         <button type="button" class="link-btn" style="align-self:flex-start;margin-top:2px" data-action="download-invoice">${ICONS.download} Download receipt</button>
       </div>
@@ -3325,6 +3358,9 @@ function renderUsage() {
 function renderTopup() {
   const esim = getActiveEsim();
   const chosen = getTopupOption();
+  const { same, picks, others } = topupChoices(esim);
+  const shown = state.topupShowAll === esim.id ? others : picks;
+  const picked = others.some((p) => p.id === state.selectedTopupPlan) ? state.selectedTopupPlan : 'same';
 
   return `
     <div class="nav-bar">
@@ -3351,58 +3387,44 @@ function renderTopup() {
       </div>
 
       <h2 style="font-size:17px;font-weight:800">Same plan again</h2>
-      <button type="button" class="sheet-option ${state.selectedTopupPlan === 'same' ? 'is-selected' : ''}" style="flex-direction:column;align-items:stretch;gap:12px;padding:18px" data-action="select-topup" data-plan="same">
+      <button type="button" class="sheet-option ${picked === 'same' ? 'is-selected' : ''}" style="flex-direction:column;align-items:stretch;gap:12px;padding:18px" data-action="select-topup" data-plan="same">
         <div style="display:flex;align-items:center;gap:12px">
           <span class="opt-icon" style="background:var(--brand-lime)">${ICONS.refresh}</span>
           <span class="opt-text">
-            <strong style="font-size:19px;font-weight:900">10 GB · 15 days</strong>
-            <small>Adds 10 GB and gives you 15 more days</small>
+            <strong style="font-size:19px;font-weight:900">${same.label}</strong>
+            <small>Adds ${same.gb} GB and gives you ${same.days} more days</small>
           </span>
-          <span class="opt-radio">${state.selectedTopupPlan === 'same' ? ICONS.check : ''}</span>
+          <span class="opt-radio">${picked === 'same' ? ICONS.check : ''}</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px">
           <small style="color:var(--text-secondary);font-size:13px">Your last plan</small>
-          <strong style="font-size:20px;font-weight:900">${formatPrice(185000)}</strong>
+          <strong style="font-size:20px;font-weight:900">${formatPrice(same.price)}</strong>
         </div>
       </button>
 
+      ${shown.length ? `
       <div class="section-head">
         <h2>Other plans for these countries</h2>
-        <button type="button" class="link-btn" data-action="go" data-target="plans">See all</button>
-      </div>
+        ${others.length > shown.length ? `<button type="button" class="link-btn" data-action="topup-see-all">See all</button>` : ''}
+      </div>` : ''}
 
-      <button type="button" class="plan-card ${state.selectedTopupPlan === '5gb' ? 'is-selected' : ''}" data-action="select-topup" data-plan="5gb">
+      ${shown.map((p) => `
+      <button type="button" class="plan-card ${picked === p.id ? 'is-selected' : ''}" data-action="select-topup" data-plan="${p.id}">
         <div class="plan-card-top">
-          ${renderFlags(['jp', 'kr', 'cn'])}
-          <span class="plan-region">Japan · South Korea · China</span>
-          <span class="badge badge--lime">Just a little more</span>
+          ${renderFlags(p.countries)}
+          <span class="plan-region">${escapeHtml(p.regionLabel)}</span>
+          ${p.quotaGB < same.gb ? '<span class="badge badge--lime">Just a little more</span>' : ''}
         </div>
         <div class="plan-card-main">
-          <div class="plan-quota"><strong>5 GB</strong><span>· 15 days</span></div>
-          <span class="plan-price">${formatPrice(149000)}</span>
+          <div class="plan-quota"><strong>${p.quotaGB} GB</strong><span>· ${p.days} days</span></div>
+          <span class="plan-price">${formatPrice(p.priceIDR)}</span>
         </div>
         <div class="plan-chips">
-          <span class="chip">${ICONS.zap} 5G</span>
-          <span class="chip">${ICONS.wifi} Hotspot</span>
+          <span class="chip">${ICONS.zap} ${p.network}</span>
+          ${p.hotspot ? `<span class="chip">${ICONS.wifi} Hotspot</span>` : ''}
           <span class="chip">${ICONS.refresh} Top-up</span>
         </div>
-      </button>
-
-      <button type="button" class="plan-card ${state.selectedTopupPlan === '20gb' ? 'is-selected' : ''}" data-action="select-topup" data-plan="20gb">
-        <div class="plan-card-top">
-          ${renderFlags(['jp', 'kr', 'cn'])}
-          <span class="plan-region">Japan · South Korea · China</span>
-        </div>
-        <div class="plan-card-main">
-          <div class="plan-quota"><strong>20 GB</strong><span>· 30 days</span></div>
-          <span class="plan-price">${formatPrice(489000)}</span>
-        </div>
-        <div class="plan-chips">
-          <span class="chip">${ICONS.zap} 5G</span>
-          <span class="chip">${ICONS.wifi} Hotspot</span>
-          <span class="chip">${ICONS.refresh} Top-up</span>
-        </div>
-      </button>
+      </button>`).join('')}
     </div>
 
     <div class="sticky-cta">
@@ -3447,7 +3469,7 @@ function previewGiftReveal() {
 
 // ---- Send as a gift: satu alur untuk 1 orang atau lebih ----
 const MAX_GIFT_RECIPIENTS = 10;
-const LABEL_COLORS = ['#7ee2be', '#7960eb', '#c084fc', '#f472b6', '#fbbf24', '#6ee7b7'];
+const LABEL_COLORS = ['#7ee2be', '#7960eb', '#38bdf8', '#f472b6', '#fbbf24', '#fb923c'];
 const GIFT_MESSAGES = Object.fromEntries(THEMES.map((t) => [t.name, t.msg]));
 
 const firstName = (r) => (r.name || '').trim().split(' ')[0];
@@ -3592,7 +3614,7 @@ function filterSent() {
 
 // ---- Cart: barang yang sama digabung (qty naik), bukan jadi baris baru ----
 const cartUnits = (items) => items.reduce((s, i) => s + i.qty, 0);
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
 
 function addToCart(line) {
   const same = state.cart.find((i) => i.key === line.key);
@@ -3648,7 +3670,7 @@ function renderOrderLines() {
 }
 
 // Setelah bayar: eSIM "For me" benar-benar masuk My eSIM, hadiah masuk tab Sent
-function fulfilCartOrder(lines) {
+function fulfilCartOrder(lines, receipt) {
   const created = [];
   lines.filter((i) => i.type === 'Travel' && i.whoFor === 'me').forEach((line) => {
     for (let n = 0; n < line.qty; n += 1) {
@@ -3671,6 +3693,8 @@ function fulfilCartOrder(lines) {
           until: demoUntil(line.days),
           iccid: '8981 0020 2721 8840 019',
           category: 'for-me',
+          receipt: receipt && { ...receipt, total: line.priceIDR, partOfOrder: true },
+          lastPlan: { gb: line.quotaGB, days: line.days, price: line.priceIDR },
         },
       });
     }
@@ -3774,12 +3798,12 @@ function renderCart() {
             <input type="checkbox" class="custom-check" data-action="cart-select-all" ${allSelected ? 'checked' : ''}>
             ${cartUnits(selectedItems)} of ${plural(cartUnits(state.cart), 'item')} selected
           </label>
-          ${selectedItems.length ? `<button type="button" style="font-size:13.5px;font-weight:700;color:var(--status-danger)" data-action="cart-remove-selected">Remove selected</button>` : ''}
+          ${selectedItems.length ? `<button type="button" style="font-size:13.5px;font-weight:700;color:var(--status-danger)" data-action="cart-remove-selected" class="cart-text-btn">Remove selected</button>` : ''}
         </div>
 
         ${visible.map((item) => `
           <div class="card" style="display:flex;gap:12px;align-items:flex-start">
-            <input type="checkbox" class="custom-check" data-action="cart-toggle" data-id="${item.id}" ${item.selected ? 'checked' : ''} style="margin-top:2px">
+            <label class="check-hit"><input type="checkbox" class="custom-check" data-action="cart-toggle" data-id="${item.id}" ${item.selected ? 'checked' : ''} style="margin-top:2px" aria-label="Select ${escapeHtml(item.title)}"></label>
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                 <div style="display:flex;align-items:center;gap:7px;min-width:0">
@@ -3852,7 +3876,7 @@ function renderNetraCard() {
       <h1 style="font-size:24px;font-weight:900">Netra Card</h1>
       <div class="segmented-tabs" style="width:186px" role="tablist">
         <button type="button" class="seg-tab" role="tab" aria-selected="${state.ncView === 'shop'}" data-action="set-nc-view" data-view="shop">Buy card</button>
-        <button type="button" class="seg-tab" role="tab" aria-selected="${state.ncView === 'manage'}" data-action="set-nc-view" data-view="manage">eSIM Profiles (3/5)</button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="${state.ncView === 'manage'}" data-action="set-nc-view" data-view="manage">eSIM Profiles${state.signedIn ? ' (3/5)' : ''}</button>
       </div>
     </div>
 
@@ -3925,6 +3949,8 @@ function renderNetraCard() {
           `).join('')}
         </section>
       </div>
+    ` : !state.signedIn ? `
+      <div class="screen-body">${signInCard('Sign in to manage profiles', 'The eSIM profiles on your Netra Card are saved to your account.')}</div>
     ` : `
       <!-- Exact Figma AD-01 · 3 of 5 profiles -->
       <div class="screen-body" style="padding-bottom:136px">
@@ -4108,11 +4134,11 @@ function renderProfile() {
       <div class="list-card">
         <button type="button" class="list-row" data-tab-jump="my-esim">
           <span class="row-icon">${ICONS.sim}</span><span class="row-text"><strong>My eSIMs</strong></span>
-          <span class="row-val">${state.esims.filter((e) => e.status === 'Active').length} active</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
+          <span class="row-val">${state.signedIn ? `${state.esims.filter((e) => e.status === 'Active').length} active` : ''}</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
         </button>
         <button type="button" class="list-row" data-action="go" data-target="transactions">
           <span class="row-icon">${ICONS.receipt}</span><span class="row-text"><strong>Transactions &amp; invoices</strong></span>
-          <span class="row-val">${state.transactions.length}</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
+          <span class="row-val">${state.signedIn ? state.transactions.length : ''}</span><span style="color:var(--text-tertiary)">${ICONS.chevronRight}</span>
         </button>
         <button type="button" class="list-row" data-action="go" data-target="promo">
           <span class="row-icon">${ICONS.tag}</span><span class="row-text"><strong>Promo Code &amp; Vouchers</strong></span>
@@ -4373,6 +4399,21 @@ function renderPhoneCheck() {
 // ============================================================================
 // BOTTOM SHEET DIALOG RENDERERS (1:1 FIGMA PARITY!)
 // ============================================================================
+function continuePay() {
+  if (needsShipping() && !state.shipping) openNamedSheet('shipping');
+  else navigate('payment');
+}
+
+async function finishLogin(message) {
+  const resume = state.resumePayAt === currentRoute();
+  state.resumePayAt = null;
+  setSignedIn(true);
+  render();
+  showToast(message);
+  await closeSheet();
+  if (resume) continuePay(); // tadi sudah menekan Pay now, jangan disuruh mengulang
+}
+
 function openNamedSheet(sheetName, extra = {}) {
   let html = '';
 
@@ -4614,7 +4655,9 @@ function openNamedSheet(sheetName, extra = {}) {
     `;
   } else if (sheetName === 'vouchers') {
     // Exact Figma VC-02 · Ticket-Stub Vouchers sheet
-    const activeV = VOUCHERS.find((v) => v.code === state.tempVoucher) || VOUCHERS.find((v) => v.code === 'NETRA10');
+    const subtotalNow = getCheckoutSummary().subtotal;
+    const activeV = [VOUCHERS.find((v) => v.code === state.tempVoucher), ...VOUCHERS].find((v) => v && voucherSaving(v, subtotalNow) > 0);
+    state.tempVoucher = activeV?.code || null;
     html = `
       <div class="sheet-head" style="margin-bottom:4px">
         <h1 id="sheet-title">Vouchers</h1>
@@ -4630,9 +4673,9 @@ function openNamedSheet(sheetName, extra = {}) {
         ${VOUCHERS.map((v) => renderVoucherTicket(v, 'select')).join('')}
       </div>
       <div class="sheet-cta-sticky">
-        <button type="button" class="btn btn--primary btn--full" data-action="apply-voucher" data-code="${activeV.code}">
-          Use ${activeV.code} · save ${formatPrice(voucherDiscount(activeV, getCheckoutSummary().subtotal))}
-        </button>
+        ${activeV ? `<button type="button" class="btn btn--primary btn--full" data-action="apply-voucher" data-code="${activeV.code}">
+          Use ${activeV.code} · save ${formatPrice(voucherSaving(activeV, subtotalNow))}
+        </button>` : '<button type="button" class="btn btn--primary btn--full" disabled>No voucher for this order</button>'}
       </div>
     `;
   } else if (sheetName === 'payment-method') {
@@ -4682,9 +4725,9 @@ function openNamedSheet(sheetName, extra = {}) {
       : `<strong>${escapeHtml(p.operators)}</strong>`;
 
     const sameParts = [];
-    if (p1.quotaLabel === p2.quotaLabel) sameParts.push('Kuota');
+    if (p1.quotaLabel === p2.quotaLabel) sameParts.push('data');
     if (p1.topup === p2.topup) sameParts.push('top-up');
-    const sameText = sameParts.length ? ` ${sameParts.join(' dan ')} sama.` : '';
+    const sameText = sameParts.length ? ` Both have the same ${sameParts.join(' and ')}.` : '';
 
     html = `
       <div class="sheet-head">
@@ -4709,11 +4752,11 @@ function openNamedSheet(sheetName, extra = {}) {
           <strong style="font-size:14.5px;font-weight:900;color:var(--text-ink)">${formatPrice(p2.priceIDR)}</strong>
         </div>
 
-        <div class="compare-cell is-label ${diff(p1.countryNames, p2.countryNames)}">Negara</div>
+        <div class="compare-cell is-label ${diff(p1.countryNames, p2.countryNames)}">Countries</div>
         <div class="compare-cell is-col">${renderCountryCell(p1)}</div>
         <div class="compare-cell is-col">${renderCountryCell(p2)}</div>
 
-        <div class="compare-cell is-label ${diff(p1.quotaLabel, p2.quotaLabel)}">Kuota</div>
+        <div class="compare-cell is-label ${diff(p1.quotaLabel, p2.quotaLabel)}">Data</div>
         <div class="compare-cell is-col" style="color:${p1.quotaLabel === p2.quotaLabel ? 'var(--text-secondary)' : 'var(--text-ink);font-weight:800'}">${p1.quotaLabel}</div>
         <div class="compare-cell is-col" style="color:${p1.quotaLabel === p2.quotaLabel ? 'var(--text-secondary)' : 'var(--text-ink);font-weight:800'}">${p2.quotaLabel}</div>
 
@@ -4748,11 +4791,11 @@ function openNamedSheet(sheetName, extra = {}) {
 
       <p style="font-size:12px;color:var(--text-secondary);margin-top:12px;display:flex;align-items:center;gap:5px">
         <span style="color:var(--brand-primary);font-size:16px;line-height:1">•</span>
-        <span>Baris bertanda titik menunjukkan perbedaan.${sameText}</span>
+        <span>Dots mark the differences.${sameText}</span>
       </p>
       <div class="compare-email-note">
         ${ICONS.mail}
-        <span>QR eSIM dikirim ke email setelah pembayaran.</span>
+        <span>Your eSIM QR is emailed after you pay.</span>
       </div>
     `;
   } else if (sheetName === 'countries-detail') {
@@ -4874,6 +4917,19 @@ function openNamedSheet(sheetName, extra = {}) {
         <button type="button" class="btn btn--full" style="background:#007aff;color:#fff;margin-top:6px" data-action="ios-install-step">${s.btn}</button>
       </div>
     `;
+  } else if (sheetName === 'login' && extra.step === 'code') {
+    html = `
+      <div class="sheet-head" style="margin-bottom:6px">
+        <h1 id="sheet-title">Check your email</h1>
+        <button type="button" class="sheet-close-btn" aria-label="Close" data-sheet-close>${ICONS.x}</button>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.45;margin-bottom:16px">We sent a 6-digit code to <strong style="color:var(--text-ink);overflow-wrap:anywhere">${escapeHtml(state.loginEmail)}</strong>. Demo: any 6 digits work.</p>
+      <form id="email-code-form" style="display:flex;flex-direction:column;gap:10px">
+        <input class="input-box" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-label="6-digit code" placeholder="6-digit code" style="font-size:18px;text-align:center;letter-spacing:4px">
+        <button type="submit" class="btn btn--primary btn--full">Verify and continue</button>
+        <button type="button" class="link-btn" style="justify-content:center;min-height:44px" data-action="open-sheet" data-sheet="login">Use another way</button>
+      </form>
+    `;
   } else if (sheetName === 'login') {
     // Exact Figma AU-01 · Log in or sign up sheet
     html = `
@@ -4887,6 +4943,11 @@ function openNamedSheet(sheetName, extra = {}) {
         <button type="button" class="btn btn--secondary btn--full" data-action="complete-login" data-provider="Google">Continue with Google</button>
         <button type="button" class="btn btn--secondary btn--full" data-action="complete-login" data-provider="Discord">Continue with Discord</button>
       </div>
+      <p style="text-align:center;font-size:13px;color:var(--text-tertiary);margin:12px 0">or use your email</p>
+      <form id="email-login-form" style="display:flex;flex-direction:column;gap:10px">
+        <input class="input-box" name="email" type="email" autocomplete="email" required aria-label="Email" placeholder="you@email.com" style="font-size:16px">
+        <button type="submit" class="btn btn--secondary btn--full">Continue with email</button>
+      </form>
       <p style="text-align:center;font-size:12px;color:var(--text-tertiary);margin-top:14px">By continuing you agree to the Terms &amp; conditions and Privacy policy.</p>
     `;
   } else if (sheetName === 'qr-code') {
@@ -4966,7 +5027,7 @@ function openNamedSheet(sheetName, extra = {}) {
           <span>Visiting Indonesia? A travel eSIM works without NIK or KK.</span>
         </div>
 
-        <button type="button" class="btn btn--primary btn--full" data-sheet-close>I have my NIK and KK</button>
+        <button type="button" class="btn btn--primary btn--full" ${extra.next ? 'data-action="wni-ready"' : 'data-sheet-close'}>I have my NIK and KK</button>
         <button type="button" class="link-btn" style="justify-content:center;padding:4px 0 2px;font-size:14.5px" data-action="open-dest" data-dest="id">See travel eSIM for Indonesia</button>
       </div>
     `;
@@ -5292,6 +5353,67 @@ document.addEventListener('mousedown', (e) => {
   if (document.activeElement?.id === 'gift-msg' && e.target.closest?.('[data-action="gift-preview"]')) e.preventDefault();
 });
 
+// ============================================================================
+// GUEST vs AKUN: yang milik akun tidak boleh terlihat saat keluar
+// ============================================================================
+const signInCard = (heading, body) => `
+  <div class="card" style="text-align:center;padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:12px">
+    <span style="width:56px;height:56px;border-radius:18px;background:var(--brand-primary-soft);color:var(--brand-primary-strong);display:grid;place-items:center">${ICONS.user}</span>
+    <h3 style="font-size:18px;font-weight:800">${heading}</h3>
+    <p style="font-size:14px;color:var(--text-secondary)">${body}</p>
+    <button type="button" class="btn btn--primary btn--sm btn--full" data-action="open-sheet" data-sheet="login">Log in or sign up</button>
+  </div>`;
+
+const MY_ESIM_GATE = ['My eSIM', 'Sign in to see your eSIMs', 'Your eSIMs, data usage and gifts show up here after you sign in.'];
+const TRIPSYNC_GATE = ['TripSync', 'Sign in to plan trips', 'Your trips and invitations are saved to your account.'];
+const ACCOUNT_SCREENS = {
+  'my-esim': MY_ESIM_GATE,
+  'esim-detail': MY_ESIM_GATE,
+  'received-detail': MY_ESIM_GATE,
+  'sent-detail': MY_ESIM_GATE,
+  usage: MY_ESIM_GATE,
+  topup: MY_ESIM_GATE,
+  transactions: ['Transactions', 'Sign in to see your orders', 'Receipts and invoices are kept with your account.'],
+  notifications: ['Notifications', 'Sign in to see notifications', 'Order updates and data warnings are sent to your account.'],
+  tripsync: TRIPSYNC_GATE,
+  'tripsync-trip': TRIPSYNC_GATE,
+};
+
+function renderSignInGate([title, heading, body]) {
+  return `
+    <div class="nav-bar">
+      ${state.stack.length > 1 ? `<button type="button" class="icon-btn" aria-label="Back" data-action="back">${ICONS.chevronLeft}</button>` : '<div class="nav-spacer"></div>'}
+      <div class="nav-title">${title}</div>
+      <div class="nav-spacer"></div>
+    </div>
+    <div class="screen-body">${signInCard(heading, body)}</div>`;
+}
+
+// Keranjang, alamat, dan voucher milik akun disimpan saat keluar; guest mulai dari kosong.
+// Saat masuk lagi keduanya digabung, dan hanya pilihan guest yang tetap tercentang
+// supaya total yang tadi dilihat tidak tiba-tiba membengkak.
+let parked = null;
+function setSignedIn(on) {
+  if (on === state.signedIn) return;
+  state.signedIn = on;
+  if (!on) {
+    parked = { cart: state.cart, shipping: state.shipping, lastOrder: state.lastOrder, claimed: state.promo.claimed };
+    state.cart = [];
+    state.shipping = null;
+    state.lastOrder = null;
+    state.promo.claimed = [];
+  } else if (parked) {
+    const guestCart = state.cart;
+    state.cart = parked.cart;
+    if (guestCart.length) state.cart.forEach((i) => { i.selected = false; });
+    [...guestCart].reverse().forEach(addToCart);
+    state.shipping = state.shipping || parked.shipping;
+    state.lastOrder = state.lastOrder || parked.lastOrder;
+    state.promo.claimed = [...state.promo.claimed, ...parked.claimed];
+    parked = null;
+  }
+}
+
 function render() {
   const route = currentRoute();
   const { screen } = route;
@@ -5378,7 +5500,9 @@ function render() {
     state.countdownSec = 582;
   }
 
-  viewport.innerHTML = (renderers[screen] || renderHome)();
+  viewport.innerHTML = !state.signedIn && ACCOUNT_SCREENS[screen]
+    ? renderSignInGate(ACCOUNT_SCREENS[screen])
+    : (renderers[screen] || renderHome)();
   initBannerCarousel();
   filterSent();
   syncGiftPreview(screen === 'gift-details' ? document.getElementById('gift-card-slot') : null, screen === 'gift-details' ? giftCardProps() : null);
@@ -5404,6 +5528,15 @@ function render() {
 // ============================================================================
 // PAYMENT COMPLETION HELPER
 // ============================================================================
+// Struk dicatat saat bayar, supaya detail eSIM menampilkan pembelian yang sebenarnya
+const makeReceipt = (orderId, total) => ({
+  orderId,
+  txId: `MT-20261220-${Math.floor(10000 + Math.random() * 89999)}`,
+  boughtAt: 'Sun, 20 Dec 2026 · 09:41',
+  paidWith: getPaymentMethod().name,
+  total,
+});
+
 function completePayment() {
   const sum = getCheckoutSummary();
   const orderId = `NTX-20261220-${String(Math.floor(1000 + Math.random() * 8999))}`;
@@ -5442,6 +5575,7 @@ function completePayment() {
       esim.quotaTotalGB += opt.gb;
       esim.quotaLeftGB += opt.gb;
       esim.daysLeft += opt.days;
+      esim.lastPlan = { gb: opt.gb, days: opt.days, price: opt.price };
     }
     if (esim.gift) {
       state.lastOrder.topupFor = { who: esim.who, tag: esim.tag };
@@ -5457,7 +5591,7 @@ function completePayment() {
     state.sentGifts.unshift(...giftEntries({ ...draft, recipients: g.recipients, arrives }));
   } else if (state.checkoutMode === 'cart') {
     state.lastOrder.lines = state.cart.filter((i) => i.selected);
-    fulfilCartOrder(state.lastOrder.lines);
+    fulfilCartOrder(state.lastOrder.lines, makeReceipt(orderId, sum.total));
     state.cart = state.cart.filter((i) => !i.selected);
   } else if (state.checkoutMode === 'single' || state.checkoutMode === 'tripmix') {
     const p = getPlan();
@@ -5478,7 +5612,9 @@ function completePayment() {
       until: demoUntil(isTm ? state.tripmix.days + 1 : p.days),
       iccid: '8981 0020 2721 8840 019',
       category: 'for-me',
+      receipt: makeReceipt(orderId, sum.total),
     };
+    newEsim.lastPlan = { gb: newEsim.quotaTotalGB, days: newEsim.daysTotal, price: p.priceIDR };
     state.lastOrder.esimId = newEsim.id;
     state.lastOrder.prevPrimaryId = state.esims.find((x) => x.primary)?.id;
     state.esims.forEach((x) => { x.primary = false; });
@@ -5552,7 +5688,7 @@ document.addEventListener('click', (e) => {
   const protoAct = e.target.closest('[data-proto-action]');
   if (protoAct) {
     if (protoAct.dataset.protoAction === 'toggle-auth') {
-      state.signedIn = !state.signedIn;
+      setSignedIn(!state.signedIn);
       showToast(state.signedIn ? `Signed in as ${state.user.name}` : 'Switched to Guest mode');
       render();
     } else if (protoAct.dataset.protoAction === 'toggle-currency') {
@@ -5671,7 +5807,9 @@ document.addEventListener('click', (e) => {
       break;
     case 'go':
       if (el.dataset.target === 'install') state.installStep = 0;
-      navigate(el.dataset.target);
+      if (el.dataset.countries) state.selectedCountries = el.dataset.countries.split(',');
+      // belum pilih negara? daftar paket belum ada isinya, jadi pilih dulu
+      navigate(el.dataset.target === 'plans' && !state.selectedCountries.length ? 'search' : el.dataset.target);
       break;
     case 'back':
       goBack();
@@ -5975,7 +6113,9 @@ document.addEventListener('click', (e) => {
       const code = el.dataset.code;
       const v = VOUCHERS.find((x) => x.code === code);
       const sum = getCheckoutSummary();
-      if (v && sum.subtotal < v.minSpend) {
+      if (v && !isVoucherUsable(v)) {
+        showToast(v.note || `${code} can't be used for this order`);
+      } else if (v && voucherBase(v, sum.subtotal) < v.minSpend) {
         showToast(`Min. spend ${formatPrice(v.minSpend)} required for ${code}`);
       } else {
         state.appliedVoucher = code;
@@ -5991,15 +6131,11 @@ document.addEventListener('click', (e) => {
       showToast('Voucher removed');
       break;
     case 'pay-now':
-      if (!state.signedIn) { openNamedSheet('login'); return; }
-      if (needsShipping() && !state.shipping) { openNamedSheet('shipping'); return; }
-      navigate('payment');
+      if (!state.signedIn) { state.resumePayAt = currentRoute(); openNamedSheet('login'); return; }
+      continuePay();
       break;
     case 'complete-login':
-      state.signedIn = true;
-      closeSheet();
-      showToast(`Signed in with ${el.dataset.provider} as ${state.user.firstName}`);
-      render();
+      finishLogin(`Signed in with ${el.dataset.provider} as ${state.user.firstName}`);
       break;
     case 'track-nc-order':
       state.myEsimTab = 'netra-card';
@@ -6097,6 +6233,11 @@ document.addEventListener('click', (e) => {
       state.selectedIdNumber = getIdPlan().numbers[0];
       state.idNumSearch = '';
       state.idNumOffset = 0;
+      if (!state.wniOk) openNamedSheet('wni-notice', { next: 'pick-number' });
+      else navigate('pick-number');
+      break;
+    case 'wni-ready':
+      state.wniOk = true;
       navigate('pick-number');
       break;
     case 'set-id-num-filter':
@@ -6176,7 +6317,13 @@ document.addEventListener('click', (e) => {
       break;
     case 'start-topup':
       state.activeEsimId = el.dataset.esimId;
+      state.selectedTopupPlan = 'same';
+      state.topupShowAll = null;
       navigate('topup');
+      break;
+    case 'topup-see-all':
+      state.topupShowAll = getActiveEsim().id;
+      render();
       break;
     case 'select-topup':
       state.selectedTopupPlan = el.dataset.plan;
@@ -6286,7 +6433,7 @@ document.addEventListener('click', (e) => {
       render();
       break;
     case 'toggle-auth':
-      state.signedIn = !state.signedIn;
+      setSignedIn(!state.signedIn);
       showToast(state.signedIn ? 'Signed in' : 'Logged out');
       render();
       break;
@@ -6353,9 +6500,9 @@ document.addEventListener('click', (e) => {
       const n = state.notifications.find((x) => x.id === el.dataset.id);
       if (n) {
         n.unread = false;
-        if (n.action === 'topup') navigate('topup');
+        if (n.action === 'topup') { state.selectedTopupPlan = 'same'; navigate('topup'); }
         else if (n.action === 'payment') navigate('payment');
-        else if (n.action === 'plans') navigate('plans');
+        else if (n.action === 'plans') navigate(state.selectedCountries.length ? 'plans' : 'search');
         else if (n.action === 'netra-card') { state.ncView = 'manage'; navigate('netra-card', {}, 'tab'); }
         else if (n.action === 'vouchers') { render(); openNamedSheet('vouchers'); }
         else navigate('my-esim', {}, 'tab');
@@ -6524,7 +6671,14 @@ document.addEventListener('change', (e) => {
 });
 
 document.addEventListener('submit', (e) => {
-  if (e.target.id === 'gift-form') {
+  if (e.target.id === 'email-login-form') {
+    e.preventDefault();
+    state.loginEmail = e.target.elements.email.value.trim();
+    openNamedSheet('login', { step: 'code' });
+  } else if (e.target.id === 'email-code-form') {
+    e.preventDefault();
+    finishLogin(`Signed in as ${state.user.firstName}`);
+  } else if (e.target.id === 'gift-form') {
     e.preventDefault();
     const form = e.target;
     const emails = state.gift.recipients.map((r) => r.email.trim().toLowerCase());
@@ -6560,7 +6714,7 @@ document.addEventListener('submit', (e) => {
     if (!v) { showToast(`Code “${code || 'empty'}” not found. Try NETRA10 or GIFTDAY.`); return; }
     if (!isVoucherUsable(v)) { showToast(v.note || `${code} can't be used for this order`); return; }
     const sum = getCheckoutSummary();
-    if (sum.subtotal < v.minSpend) { showToast(`Min. spend ${formatPrice(v.minSpend)} not met for ${code}`); return; }
+    if (voucherBase(v, sum.subtotal) < v.minSpend) { showToast(`Min. spend ${formatPrice(v.minSpend)} not met for ${code}`); return; }
     state.appliedVoucher = code;
     closeSheet();
     render();
@@ -6612,7 +6766,7 @@ document.addEventListener('submit', (e) => {
           id: 'esim-promo-tsel',
           name: 'Telkomsel Perdana',
           label: 'Promo Voucher',
-          labelBg: '#e3f8f0',
+          labelBg: '#dbeafe',
           logo: '../assets/logo-telkomsel.png',
           countries: ['id'],
           primary: false,

@@ -633,6 +633,13 @@ html:not([data-theme]) .es-hero{background:linear-gradient(148.5deg,#5233fd 14.3
 html:not([data-theme]) .result-icon{box-shadow:none}
 /* NETRA 2027: tombol top up ikut gradasi */
 html .btn.es-lime-btn, html[data-theme] .btn.es-lime-btn { background: linear-gradient(100deg, #5233fd 0%, #5233fd 54%, #6868fc 74%, #7ee2be 101%); color: #fff; }
+
+/* NETRA 2027 · Dark glass, sama dengan app */
+html[data-theme="dark"]{--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.14)}
+html[data-theme="dark"] .app{background:radial-gradient(90% 46% at 100% 6%,rgba(98,70,255,.42),transparent 70%),radial-gradient(80% 40% at 0% 62%,rgba(126,226,190,.13),transparent 72%),linear-gradient(180deg,#171046 0%,#0e0a27 52%,#09071a 100%)}
+html[data-theme="dark"] :is(.card,.pkg,.list,.tile,.feat>div){background:var(--card);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px -18px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+html[data-theme="dark"] :is(.bottombar,#srCta,.sheet,.tray){background:rgba(22,16,60,.72)!important;-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 -8px 24px rgba(0,0,0,.45)}
+html[data-theme="dark"] :is(.input,input,textarea){background-color:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>

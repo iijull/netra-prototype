@@ -5700,3 +5700,121 @@ html[data-theme="glass"] .btn.btn--secondary:not(:disabled) {
   mask: url("./assets/netra2027-mark.png") center / contain no-repeat;
 }
 html[data-theme="glass"] .floating-tabbar .tab-item[aria-current="page"] { color: #fff; }
+
+/* ---- Target sentuh minimal 44px: tampilan tetap, area sentuhnya yang diperbesar ---- */
+.screen-viewport :is(.link-btn, .btn--xs, .stepper button, .seg-tab, .filter-pill, .chip-x, .swatch-btn, .cart-text-btn, .purchase-val button, .check-hit, .home-user),
+dialog :is(.link-btn, .btn--xs, .stepper button, .seg-tab, .filter-pill, .chip-x, .swatch-btn, .cart-text-btn, .purchase-val button, .check-hit, .home-user) { position: relative; }
+.screen-viewport :is(.link-btn, .btn--xs, .stepper button, .seg-tab, .filter-pill, .chip-x, .swatch-btn, .cart-text-btn, .purchase-val button, .check-hit, .home-user)::after,
+dialog :is(.link-btn, .btn--xs, .stepper button, .seg-tab, .filter-pill, .chip-x, .swatch-btn, .cart-text-btn, .purchase-val button, .check-hit, .home-user)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+.check-hit { display: grid; place-items: start center; align-self: flex-start; cursor: pointer; }
+
+/* ---- Home guest: satu kartu penjelasan, bukan tiga tombol ---- */
+.guest-how { display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 16px 16px 14px; text-align: left; }
+.guest-how-head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 800; color: var(--text-ink); }
+.guest-how-more { display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--brand-primary-strong); }
+.guest-how-more svg { width: 15px; height: 15px; }
+.guest-how-steps { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--text-ink); }
+.guest-how-steps > span { display: flex; flex-direction: column; align-items: center; gap: 7px; position: relative; }
+.guest-how-steps > span + span::before { content: ''; position: absolute; top: 12px; right: calc(50% + 18px); width: calc(100% - 36px); height: 2px; background: var(--surface-border); }
+.guest-how-steps b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--brand-primary-strong); color: var(--brand-primary-strong); font-size: 12.5px; }
+html[data-theme="dark"] .guest-how-more,
+html[data-theme="dark"] .guest-how-steps b { color: var(--brand-lime); border-color: var(--brand-lime); }
+
+/* ==========================================================================
+   NETRA 2027 · DARK GLASS: panel tembus pandang dan blur, tetap gelap
+   ========================================================================== */
+html[data-theme="dark"] .device-shell,
+html[data-theme="dark"] dialog.bottom-sheet {
+  --surface-card: rgba(255, 255, 255, 0.07);
+  --surface-subtle: rgba(255, 255, 255, 0.11);
+  --surface-border: rgba(255, 255, 255, 0.14);
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --soft-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --glass-aurora:
+    radial-gradient(90% 46% at 100% 6%, rgba(98, 70, 255, 0.42), transparent 70%),
+    radial-gradient(80% 40% at 0% 62%, rgba(126, 226, 190, 0.13), transparent 72%),
+    radial-gradient(90% 44% at 92% 96%, rgba(150, 96, 255, 0.24), transparent 72%),
+    linear-gradient(180deg, #171046 0%, #0e0a27 52%, #09071a 100%);
+}
+html[data-theme="dark"] .device-shell,
+html[data-theme="dark"] .screen-viewport,
+html[data-theme="dark"] .screen-ghost,
+html[data-theme="dark"] .ob-screen { background: var(--glass-aurora); }
+
+html[data-theme="dark"] :is(
+  .card, .card--elevated, .list-card, .search-trigger, .active-esim-card, .quick-tile,
+  .dest-card, .plan-card, .feature-cell, .steps-card, .accordion-group, .stat-card,
+  .promo-redeem-card, .promo-dashed-card, .voucher-ticket,
+  .ts-hub-hero-card, .ts-stop-card, .ts-stamp-row, .gift-cal-card, .gift-scheduled-bar,
+  .pop-tile, .region-card, .sheet-option, .input-box, .filter-pill, .compare-pick-btn,
+  .esim-card-clickable, .icon-btn, .chip, .selected-country-chip,
+  .stepper, .flag-more-pill, .promo-code-bar
+):not(.is-active, .is-selected, .is-checked, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--glass-edge), var(--soft-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+html[data-theme="dark"] :is(.card--elevated, .active-esim-card, .plan-card, .search-trigger, .voucher-ticket) { box-shadow: var(--glass-edge), var(--card-shadow); }
+html[data-theme="dark"] :is(.card--interactive, .list-row, .icon-btn):hover { background: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .list-card .list-row { background: transparent; }
+
+html[data-theme="dark"] .nav-bar:not(.nav-bar--blue):not(.nav-bar--transparent) {
+  background: rgba(16, 11, 48, 0.55);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"] .floating-tabbar {
+  background: linear-gradient(180deg, rgba(84, 70, 160, 0.46), rgba(30, 22, 72, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .floating-tabbar .tab-item[aria-current="page"] {
+  background: linear-gradient(180deg, rgba(122, 102, 255, 0.62), rgba(82, 51, 253, 0.5));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+html[data-theme="dark"] .sticky-cta,
+html[data-theme="dark"] #srCta {
+  background: rgba(18, 13, 52, 0.56);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .btn.btn--secondary:not(:disabled) {
+  background: linear-gradient(#1d1749, #1d1749) padding-box, var(--line-grad) border-box;
+}
+html[data-theme="dark"] .home-hero {
+  background:
+    radial-gradient(70% 90% at 90% 0%, rgba(190, 150, 255, 0.34), transparent 62%),
+    radial-gradient(60% 80% at 0% 100%, rgba(126, 226, 190, 0.2), transparent 62%),
+    linear-gradient(148.5deg, rgba(50, 24, 196, 0.82) 10%, rgba(30, 12, 112, 0.78) 90%);
+  box-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="dark"] dialog.bottom-sheet {
+  background: linear-gradient(180deg, rgba(46, 36, 104, 0.82), rgba(20, 15, 54, 0.8));
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.16), 0 -14px 44px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="dark"] dialog.bottom-sheet :is(.sheet-option, .card, .list-card, .input-box, .filter-pill):not(.is-active, .is-selected) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme="dark"] .screen-ghost * { backdrop-filter: none !important; }
