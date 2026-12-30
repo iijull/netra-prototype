@@ -5768,3 +5768,7 @@ html[data-theme="dark"] dialog.bottom-sheet :is(.sheet-option, .card, .list-card
   -webkit-backdrop-filter: none;
 }
 html[data-theme="dark"] .screen-ghost * { backdrop-filter: none !important; }
+
+/* ---- Onboarding: jalan masuk untuk yang sudah punya akun ---- */
+.ob-login { justify-content: center; min-height: 44px; margin-bottom: -12px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.ob-login strong { margin-left: 4px; font-weight: 800; color: var(--brand-primary-strong); }
